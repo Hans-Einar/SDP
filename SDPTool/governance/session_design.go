@@ -10,6 +10,7 @@ import (
 	"github.com/Hans-Einar/SDP/SDPTool/blueprints"
 	"github.com/Hans-Einar/SDP/SDPTool/blueprintstate"
 	"github.com/Hans-Einar/SDP/SDPTool/model"
+	"github.com/Hans-Einar/SDP/SDPTool/projecthistory"
 	"github.com/Hans-Einar/SDP/SystemDesignLanguage/go/blueprint"
 )
 
@@ -61,12 +62,8 @@ func (s *Service) InspectSessionDesign(q SessionDesignRequest) (SessionDesignCon
 func (s *Service) inspectSessionDesign(q SessionDesignRequest, beforeRecheck func()) (SessionDesignContext, error) {
 	out := SessionDesignContext{Schema: SessionSchema, Operation: "session-design-context", InstanceID: q.InstanceID,
 		Revision: q.ExpectedRevision, Status: "blocked", Holds: []string{}, DesignAcceptance: "not-recorded", Dispatch: "unavailable"}
-	if q.Schema != SessionSchema || !uuidPattern.MatchString(q.InstanceID) || q.ExpectedRevision == 0 || !uuidPattern.MatchString(q.AssessmentID) ||
-		!relative(q.ModelArea) || !relative(q.Entry) || !strings.HasSuffix(q.Entry, ".design") || !relative(q.TaskPath) || !strings.HasPrefix(q.WorkRef, "work:") || len(q.WorkRef) > 256 {
-		return out, fail("invalid_request", "exact Session/assessment and contained SDL WORK, entry and task required")
-	}
-	if (q.BlueprintAssignment == "") != (q.BlueprintEvent == "") || (q.BlueprintAssignment != "" && (!blueprintstate.ID.MatchString(q.BlueprintAssignment) || !validLeaderText(q.BlueprintEvent, 4096))) {
-		return out, fail("invalid_request", "canonical Blueprint assignment and event must be supplied together")
+	if err := validDesignInspection(q); err != nil {
+		return out, err
 	}
 	st, head, err := s.load()
 	if err != nil {
@@ -101,14 +98,7 @@ func (s *Service) inspectSessionDesign(q SessionDesignRequest, beforeRecheck fun
 	if last != head {
 		return blocked(fail("stale_revision", "operational state changed during inspection"))
 	}
-	raw, err := json.Marshal(struct {
-		Project, Checkout string
-		Basis             SessionDesignBasis
-	}{s.project, st.CheckoutID, second})
-	if err != nil {
-		return out, err
-	}
-	out.Status, out.Basis, out.ReviewRevision = "current", &second, hash(raw)
+	out.Status, out.Basis, out.ReviewRevision = "current", &second, designRevision(s.project, st.CheckoutID, second)
 	return out, nil
 }
 
@@ -117,9 +107,9 @@ func (s *Service) sessionDesignBasis(st snapshot, i SessionInstance, q SessionDe
 	if !i.Registered || i.Selection == nil || i.Selection.Status != "committed" || len(i.Assessments) == 0 || len(i.Work) > 0 || i.Rebind != nil || i.Advance != nil || i.Disposition != nil {
 		return out, fail("conflict", "design inspection requires a selected, assessed Session before implementation")
 	}
-	a := i.Assessments[len(i.Assessments)-1]
+	a := underlyingAssessment(i)
 	step := selectedSessionStep(i)
-	if a.Request.OperationID != q.AssessmentID || a.Effects.Status != "committed" {
+	if sessionLatestEffects(i).Status != "committed" || a.Request.OperationID != q.AssessmentID || a.Effects.Status != "committed" {
 		return out, fail("stale_revision", "latest committed assessment required")
 	}
 	impact := assessmentImpact(a.Request, step)
@@ -138,6 +128,16 @@ func (s *Service) sessionDesignBasis(st snapshot, i SessionInstance, q SessionDe
 	if err := s.sessionWorkClaims(st, i); err != nil {
 		return out, err
 	}
+	if err := designClaims(st, i, q); err != nil {
+		return out, err
+	}
+	return s.sessionDesignSources(i, q, a, nil)
+}
+
+func (s *Service) sessionDesignSources(i SessionInstance, q SessionDesignRequest, a SessionAssessment, tx *projecthistory.Transaction) (SessionDesignBasis, error) {
+	var out SessionDesignBasis
+	step := selectedSessionStep(i)
+	impact := assessmentImpact(a.Request, step)
 	area := filepath.Join(s.area, filepath.FromSlash(q.ModelArea))
 	if err := safeAbsolute(area); err != nil {
 		return out, err
@@ -146,7 +146,7 @@ func (s *Service) sessionDesignBasis(st snapshot, i SessionInstance, q SessionDe
 	if err != nil {
 		return out, fail("provider_unavailable", err.Error())
 	}
-	if work.Source.Artifact == nil || work.Source.Artifact.Kind != "work" || work.Source.Status != "clean" || work.Source.Artifact.Head == "" || !slices.Contains(work.Targets, q.Entry) {
+	if work.Source.Artifact == nil || work.Source.Artifact.Kind != "work" || q.WorkRef != "work:"+work.Source.Artifact.Name || work.Source.Status != "clean" || work.Source.Artifact.Head == "" || !slices.Contains(work.Targets, q.Entry) {
 		return out, fail("conflict", "committed, conflict-free SDL WORK and validated entry required")
 	}
 	raw, err := readFile(filepath.Join(s.root, filepath.FromSlash(q.TaskPath)), MaxRequest)
@@ -172,7 +172,7 @@ func (s *Service) sessionDesignBasis(st snapshot, i SessionInstance, q SessionDe
 	av.DesignImpact = impact
 	out = SessionDesignBasis{Request: q, BindingDigest: i.Context.BindingDigest, Assessment: *av, Scope: step, Work: work, TaskDigest: hash(raw), Task: task}
 	if q.BlueprintAssignment != "" {
-		provider, err := s.sessionDesignBlueprint(i, out)
+		provider, err := s.sessionDesignBlueprint(i, out, tx)
 		if err != nil {
 			return SessionDesignBasis{}, err
 		}
@@ -181,10 +181,10 @@ func (s *Service) sessionDesignBasis(st snapshot, i SessionInstance, q SessionDe
 	return out, nil
 }
 
-func (s *Service) sessionDesignBlueprint(i SessionInstance, basis SessionDesignBasis) (DesignProviderSnapshot, error) {
+func (s *Service) sessionDesignBlueprint(i SessionInstance, basis SessionDesignBasis, tx *projecthistory.Transaction) (DesignProviderSnapshot, error) {
 	var out DesignProviderSnapshot
 	q := basis.Request
-	views, err := blueprints.AssignmentViews(s.area)
+	views, err := blueprints.AssignmentViewsIn(s.area, q.BlueprintAssignment, tx, s.sessionPendingOwner(i))
 	if err != nil {
 		return out, fail("provider_unavailable", err.Error())
 	}
@@ -223,4 +223,23 @@ func (s *Service) sessionDesignBlueprint(i SessionInstance, basis SessionDesignB
 	}
 	out = DesignProviderSnapshot{AssignmentID: v.ID, EventID: v.EventID, WorkState: v.State.State, Binding: v.Binding, Now: doc.Now, Target: doc.Target, TaskDigest: doc.TaskDigest, Task: basis.Task, Readiness: v.Readiness, Coverage: doc.Analysis.Coverage, Unknowns: doc.Analysis.Unknowns}
 	return out, nil
+}
+
+func validDesignInspection(q SessionDesignRequest) error {
+	if q.Schema != SessionSchema || !uuidPattern.MatchString(q.InstanceID) || q.ExpectedRevision == 0 || !uuidPattern.MatchString(q.AssessmentID) ||
+		!relative(q.ModelArea) || !relative(q.Entry) || !strings.HasSuffix(q.Entry, ".design") || !relative(q.TaskPath) || !strings.HasPrefix(q.WorkRef, "work:") || len(q.WorkRef) > 256 {
+		return fail("invalid_request", "exact Session/assessment and contained SDL WORK, entry and task required")
+	}
+	if (q.BlueprintAssignment == "") != (q.BlueprintEvent == "") || (q.BlueprintAssignment != "" && (!blueprintstate.ID.MatchString(q.BlueprintAssignment) || !validLeaderText(q.BlueprintEvent, 4096))) {
+		return fail("invalid_request", "canonical Blueprint assignment and event must be supplied together")
+	}
+	return nil
+}
+
+func designRevision(project, checkout string, basis SessionDesignBasis) string {
+	raw, _ := json.Marshal(struct {
+		Project, Checkout string
+		Basis             SessionDesignBasis
+	}{project, checkout, basis})
+	return hash(raw)
 }

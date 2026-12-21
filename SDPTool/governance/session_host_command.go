@@ -12,7 +12,7 @@ const SessionHostSchema = "sdp-session-host/0.1"
 const sessionHostStateSchema = "sdp-project-governance-state/0.23"
 
 func sessionRebindProfile(schema string) bool {
-	return schema == sessionRebindStateSchema || schema == sessionHostStateSchema
+	return schema == sessionRebindStateSchema || sessionHostProfile(schema)
 }
 
 type SessionHostRequest struct {
@@ -135,6 +135,11 @@ func (s *Service) sessionHostBasis(st snapshot, q SessionHostRequest) (Run, erro
 	if e := s.sessionWorkClaims(st, i); e != nil {
 		return r, e
 	}
+	if q.Action == "launch" || q.Action == "continue" {
+		if err := s.currentDesign(st, i); err != nil {
+			return r, err
+		}
+	}
 	switch q.Action {
 	case "launch":
 		if r.State != "ready" || len(r.Attempts) != 0 || len(r.Inputs) != 0 {
@@ -216,7 +221,9 @@ func (s *Service) RequestSessionHost(c Caller, q SessionHostRequest) (SessionHos
 		st.SessionHostCommands = map[string]SessionHostCommand{}
 	}
 	st.SessionHostCommands[q.OperationID] = out
-	st.Schema = sessionHostStateSchema
+	if !sessionHostProfile(st.Schema) {
+		st.Schema = sessionHostStateSchema
+	}
 	if e = s.save(st, head); e != nil {
 		return SessionHostCommand{}, e
 	}
@@ -361,7 +368,7 @@ func validateSessionHostCommands(st snapshot) error {
 	if st.SessionHostCommands == nil {
 		return nil
 	}
-	if st.Schema != sessionHostStateSchema || len(st.SessionHostCommands) > 128 {
+	if !sessionHostProfile(st.Schema) || len(st.SessionHostCommands) > 128 {
 		return fail("incompatible_profile", "Session host requests require bounded profile 0.23")
 	}
 	pending := map[string]bool{}

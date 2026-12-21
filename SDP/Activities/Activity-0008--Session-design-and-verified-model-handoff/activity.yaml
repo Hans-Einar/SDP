@@ -1,0 +1,23 @@
+schema: sdp-activity/0.2
+id: ACTIVITY-SDP-0008
+projectId: SDP
+title: Session design and verified model handoff
+owner: project-owner
+mandate: 01-Mandate/Mandate.md
+sourceCards:
+    - KB-SDP-052
+    - KB-SDP-038
+systems:
+    - SDPTOOL
+references:
+    - membership: contribution
+      role: implementation-plan
+      id: PLAN-SDP-0018
+      path: 05--Implementation/SDPTool/ProjectGovernance/Plan.md
+    - membership: contribution
+      role: session
+      id: SESSION-SDP-0007
+      path: Sessions/session-#0007--Project_governance.md
+scope:
+    - SDPTool
+    - SDP

@@ -1,4 +1,4 @@
-# PG completion status — updated T053
+# PG completion status — updated T054
 
 This is a current evidence map for PLAN-SDP-0018, not a new plan or an acceptance
 certificate. The latest PGF2-C1c product candidate is pinned by baseline plus changed
@@ -6,7 +6,7 @@ file hashes in [its evidence](Evidence-PGF2-C1c.md). Earlier increments retain t
 own candidate and evidence limits; native no-design closeout used source 6e236c8.
 The selected full PG goal remains incomplete.
 
-## Bounded deliveries in T048–T053
+## Bounded deliveries in T048–T054
 
 - [PGF1-C2c2b](Evidence-PGF1-C2c2b.md): actual-owner authority boundary, exact-result
   gates, retained failed-result rework, dependency progression and eligible overall
@@ -33,8 +33,12 @@ The selected full PG goal remains incomplete.
   Final-candidate checks and their limits are pinned in the evidence record.
 
 - [PGF3-C1a](Evidence-PGF3-C1a.md), T053: read-only exact Session/SDL WORK/task/Blueprint
-  inspection and pending model-recovery holds; focused adapter checks pass. Actual
-  owner design disposition and design-changing execution/release remain open.
+  inspection with pending model-recovery holds.
+- [PGF3-C1b](Evidence-PGF3-C1b.md), T054. Owner decisions and a bounded Master
+  brief now participate in start, continuation, quiescent replan and verified
+  model disposition. The pg_lab journey performs real Go failure and repair
+  with simulated roles. The [adapter assessment](../../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+  covers executable Blueprints, Linux autonomy and a separate Hub API.
 
 ## Remaining implementation and integration
 
@@ -42,7 +46,7 @@ The selected full PG goal remains incomplete.
 | --- | --- | --- |
 | PGF1 | In-flight remaining-scope disposition and workflow migration | Quiescent reviewed rebind and fully disposed successor transfer are implemented; unfinished selected work, removed steps and an executing/uncertain host still require supported retirement/disposition before replan |
 | PGF2 | Complete goal-fit admission, continuation/stop/restart supervision and the two-Master/conflicting-third native matrix | Explicit leader grants now queue controller-owned host execution and one native chain passes; complete admission, retirement and multi-assignment supervision are not established by that trial |
-| PGF3 | SDL WORK/design handoff, exact owner disposition, compatible WORK integration and model release in Session gates | The Session execution path still admits only explicit no-design/no-Blueprint work; standalone model/Blueprint services are not the complete integrated Session flow |
+| PGF3 | Native SAD handoff and integration acceptance | The local design path and controlled release gates pass fixtures. Real SAD feedback, two independent Sessions, promotion interruption and actual owner disposition remain |
 | PGF4 | Complete normal owner conversation/admission and direct role dialogue | Common terminal operations work, but complex design/evidence inputs still require structured requests and the broader leader-directed conversation is incomplete |
 | PGF5 | Active-host/process loss and full canonical/model/host recovery matrix | Completed-attempt continuation and record fault fixtures do not prove recovery of an actually executing host or interrupted model promotion |
 | PGF6 | Bounded archive/rotation and sustained workload across limits | Existing receipt, attempt, queue and store bounds still apply; no multi-hour workload crossing them or lossless rollover has passed |
@@ -74,15 +78,15 @@ bounded checks already delivered. The normative scenarios remain in
 | PG-A14 | Explicit observed/as-of/gap projections | Final timing/reset/disconnection checks; no full timeline claim |
 | PG-A15 | Actual managed Codex 0.164.0 and MCP operation | Selected available later hosts, full compatibility/recovery workload |
 | PG-A16 | Actual native host completion remains verifying until test/fresh review and checked canonical closeout | Full model-gated closeout and actual reserved owner acceptance where required |
-| PG-A17 | Explicit no-design route; design-changing dispatch refuses | Usable integrated SDL execution path |
+| PG-A17 | Explicit no-design route and approved design route with model checks | Native integrated SDL execution and owner feedback |
 | PG-A18 | Strict CLI/MCP/frame/path/schema bounds | Final full protocol matrix and sustainable bounded storage |
 | PG-A19 | Covered-binding admission; missing coverage refuses | Native goal-fit classification and separate KB/Session/plan creation |
 | PG-A20 | Exact assignment chain and current-source rechecks | Leader supervision and integrated SAD/child paths |
-| PG-A21 | Separate design/Blueprint assessment; conservative holds | Actual SDL WORK/handoff path including justified Blueprint omission |
-| PG-A22 | Persistent local claims and canonical writer reservations | Compatible WORK merge, semantic conflicts, ancestry and two native Masters |
-| PG-A23 | No-design-only completion cannot bypass design/model requirements | Exact accepted model promotion and interrupted-release recovery |
+| PG-A21 | Separate assessment, reviewed WORK, optional or required Blueprint, stale task and event checks | Native SAD review and live changes across independent assignments |
+| PG-A22 | Local claims, known ancestry merge, semantic conflict rejection and checked viewpoints | Two native Sessions with competing contracts and dirty external work |
+| PG-A23 | Exact verified release, predecessor, owner candidate pin and interrupted disposition tested in isolation | Real acceptance, interrupted promotion and recovery across stores |
 | PG-A24 | Named/pinned skill enforced; one native leader loads the skill and checks current coverage/scope before MCP dispatch | Broader admission, interruption, multi-assignment supervision and closeout decisions |
-| PG-A25 | Actual native no-design task, external test, fresh review and checked card/plan/Session closure | Combined native SDL/rework/model-release journey and native successor transfer |
+| PG-A25 | Native no-design closeout plus a separate SDL lab journey with actual Go failure, rework, accepted fixture release and partial-card retention | Combined native design, review, successor and release journey |
 | PG-A26 | Shared CLI/MCP receipts and owner terminal/host entry | Native Project Leader reconnect/dispatch without duplicate work |
 | PG-A27 | Canonical effects/fault matrix and launch-after-commit guard | Actual active-host and model-promotion interruption boundaries |
 | PG-A28 | Own-effect refresh, unrelated append, selected-edit refusal and explicit reviewed quiescent rebind | Complete in-flight reconciliation and final native combined-case evidence |

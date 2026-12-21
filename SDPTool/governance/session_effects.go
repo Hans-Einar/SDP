@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Hans-Einar/SDP/SDPTool/blueprintstate"
 	"github.com/Hans-Einar/SDP/SDPTool/projecthistory"
 )
 
@@ -53,7 +54,8 @@ func (s *Service) sessionEffectOwner(i SessionInstance) string {
 
 // The selection pins the full validated original ledger and accepts only an exact
 // prefix plus unrelated events. Selected documents remain byte-pinned. Unknown
-// Blueprint events conservatively hold until execution claims can be reconciled.
+// Blueprint events hold. Valid provider events are checked against the exact
+// selected assignment and revision at design admission and continuation.
 func (s *Service) selectionCoverage(i SessionInstance) error {
 	sel := sessionLatestEffects(i)
 	if sel.Status != "committed" {
@@ -84,9 +86,25 @@ func (s *Service) selectionCoverage(i SessionInstance) error {
 			if e != nil {
 				return e
 			}
+			var assignments map[string]blueprintstate.State
 			for _, ev := range events {
 				if strings.HasPrefix(fmt.Sprint(ev["eventType"]), "x-blueprint:") {
-					return fail("stale_revision", "new Blueprint history requires scope reconciliation")
+					if assignments == nil {
+						if assignments, _, e = blueprintstate.Replay(raw); e != nil {
+							return fail("stale_revision", "invalid Blueprint history requires reconciliation")
+						}
+					}
+					bp, ok := assignments[fmt.Sprint(ev["subjectId"])]
+					if !ok {
+						return fail("stale_revision", "unknown Blueprint assignment")
+					}
+					if bp.Binding.Plan == i.Context.Binding.Plan.ID && bp.Binding.Milestone == selectedSessionStep(i).Milestone {
+						a := underlyingAssessment(i).Request
+						if assessmentImpact(a, selectedSessionStep(i)) != "changed" && a.Blueprint.Requirement != "required" {
+							return fail("stale_revision", "new selected Blueprint history requires design reconciliation")
+						}
+					}
+					continue
 				}
 				b, _ := json.Marshal(ev)
 				for _, subject := range subjects {

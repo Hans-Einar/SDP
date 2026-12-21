@@ -3,14 +3,13 @@ package governance
 import (
 	"context"
 	"encoding/json"
-	"github.com/Hans-Einar/SDP/SDPTool/blueprints"
-	"github.com/Hans-Einar/SDP/SDPTool/blueprintstate"
 	"os"
 	"path/filepath"
 	"reflect"
-	"strings"
 	"testing"
 
+	"github.com/Hans-Einar/SDP/SDPTool/blueprints"
+	"github.com/Hans-Einar/SDP/SDPTool/blueprintstate"
 	"github.com/Hans-Einar/SDP/SDPTool/model"
 	"github.com/Hans-Einar/SDP/SystemDesignLanguage/go/blueprint"
 )
@@ -20,47 +19,84 @@ func sessionDesignFixture(t *testing.T) (*Service, SessionDesignRequest) {
 }
 func sessionDesignConfigured(t *testing.T, required bool) (*Service, SessionDesignRequest) {
 	t.Helper()
+	return sessionDesignAt(t, required, "", "", false)
+}
+func sessionDesignAt(t *testing.T, required bool, root, state string, integrated bool) (*Service, SessionDesignRequest) {
+	t.Helper()
 	q := SessionDesignRequest{Schema: SessionSchema, ModelArea: "Models", WorkRef: "work:Target", Entry: "System.design", TaskPath: "evidence/design-task.json"}
-	s, a := assessmentConfigured(t, "", "", func(t *testing.T, s *Service, b *SessionBinding) {
+	s, a := assessmentConfigured(t, root, state, func(t *testing.T, s *Service, b *SessionBinding) {
 		multiCardImplementation(t, s, b)
 		area := filepath.Join(s.area, q.ModelArea)
 		if err := os.MkdirAll(area, 0700); err != nil {
 			t.Fatal(err)
 		}
-		w, err := model.CreateWork(area, "Target", "", true)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if err = os.WriteFile(filepath.Join(w.Path, q.Entry), []byte("language design-core version 0.6.\nsystem Example.\nunit Worker.\nExample contains Worker.\n"), 0600); err != nil {
-			t.Fatal(err)
-		}
-		if _, err = model.Commit(area, q.WorkRef, "Pin fixture target", false); err != nil {
-			t.Fatal(err)
+
+		if integrated {
+			b.Steps[0].OwnerAcceptance = "required"
+			b.Steps[0].WritablePaths = []string{"store.go"}
+			b.Steps[0].ProtectedPaths = append(b.Steps[0].ProtectedPaths, "store_test.go")
+			evidenceFile(t, s, "store_test.go", `package store
+import "testing"
+func TestReadAfterWrite(t *testing.T) {
+ var s Store
+ s.WriteCommand("sample")
+ if s.QueryReader()!="sample" {t.Fatal("read after write failed")}
+}
+`)
+			combinedDesignFixture(t, area)
+		} else {
+			w, err := model.CreateWork(area, "Target", "", true)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(filepath.Join(w.Path, q.Entry), []byte("language design-core version 0.6.\nsystem Example.\nunit Worker.\nExample contains Worker.\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			if _, err = model.Commit(area, q.WorkRef, "Pin fixture target", false); err != nil {
+				t.Fatal(err)
+			}
 		}
 		task := blueprint.Task{ID: "session-design-fixture", Intent: "Inspect the Session-owned target before actual owner disposition", AllowedCodePaths: b.Steps[0].WritablePaths}
+		if integrated {
+			task.Intent = "Implement QueryReader and WriteCommand on Store, preserving read-after-write behavior."
+			task.Context = []string{"Example/system/Example"}
+			// Pin only the two unit replacements and their four system membership facts.
+			task.AllowedChanges = []blueprint.Permission{
+				{Element: "Example/unit/Reader", Change: "removed"}, {Element: "Example/unit/Writer", Change: "removed"},
+				{Element: "Example/unit/WriteCommand", Change: "added"}, {Element: "Example/unit/QueryReader", Change: "added"},
+				{Fact: "Example contains QueryReader.", Change: "added"},
+				{Fact: "Example contains WriteCommand.", Change: "added"},
+				{Fact: "Example contains Reader.", Change: "removed"},
+				{Fact: "Example contains Writer.", Change: "removed"},
+			}
+		}
 		raw, _ := json.Marshal(task)
 		evidenceFile(t, s, q.TaskPath, string(raw))
-		if !required {
-			return
-		}
-		// Blueprint assignment creation requires an already active canonical plan.
-		originalLedger := mustFile(t, filepath.Join(s.root, managementLedger))
-		events, err := publicationEvents(mustFile(t, filepath.Join(s.root, managementLedger)))
+	})
+	a.Criteria[0].Impact = "changed"
+	a.Criteria[0].Rationale = "The selected implementation must reflect the reviewed SDL contract."
+	a.Reason = "Review the target implementation contract"
+	a.Blueprint.Rationale = "A single, bounded fixture change with direct model context"
+	if required {
+		a.Blueprint.Requirement = "required"
+		a.Blueprint.Rationale = "Retain the exact design comparison and task for implementation"
+	}
+	r := commitAssessment(t, s, a)
+	q.InstanceID = r.InstanceID
+	q.ExpectedRevision = r.Revision
+	q.AssessmentID = a.OperationID
+	if required {
+		st, _, err := s.load()
 		if err != nil {
 			t.Fatal(err)
 		}
-		lines := []string{}
-		for _, ev := range events {
-			if ev["subjectId"] == b.Plan.ID {
-				ev["payload"].(map[string]any)["to"] = "active"
-			}
-			raw, _ := json.Marshal(ev)
-			lines = append(lines, string(raw))
+		b := st.Sessions[q.InstanceID].Context.Binding
+		area := filepath.Join(s.area, q.ModelArea)
+		from := q.WorkRef
+		if integrated {
+			from = "release:0.1.0"
 		}
-		activeLedger := strings.Join(lines, "\n") + "\n"
-		evidenceFile(t, s, managementLedger, activeLedger)
-
-		bundle, err := blueprints.GenerateRetained(context.Background(), blueprints.Options{Area: area, From: q.WorkRef, To: q.WorkRef, Entry: q.Entry, Task: filepath.Join(s.root, q.TaskPath)}, filepath.Join(s.area, "Blueprints"))
+		bundle, err := blueprints.GenerateRetained(context.Background(), blueprints.Options{Area: area, From: from, To: q.WorkRef, Entry: q.Entry, Task: filepath.Join(s.root, q.TaskPath)}, filepath.Join(s.area, "Blueprints"))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -72,24 +108,13 @@ func sessionDesignConfigured(t *testing.T, required bool) (*Service, SessionDesi
 			t.Fatal("fixture constraints failed", doc.Analysis)
 		}
 		rel, _ := filepath.Rel(s.area, bundle.Path)
-		req := blueprintstate.Request{Schema: blueprintstate.Schema, ID: "BPA-session-design", EventID: "EVT-BPA-SESSION-DESIGN-1", OccurredAt: "2026-10-18T00:00:00Z", Action: "create", Reason: "Retain exact Session design fixture", Binding: &blueprintstate.Binding{Bundle: filepath.ToSlash(rel), Task: doc.TaskID, System: doc.Analysis.System, Revision: bundle.Revision, Retained: bundle.RetainedRevision, Plan: b.Plan.ID, Milestone: b.Steps[0].Milestone, ModelArea: q.ModelArea, From: q.WorkRef, To: q.WorkRef}}
+		req := blueprintstate.Request{Schema: blueprintstate.Schema, ID: "BPA-session-design", EventID: "EVT-BPA-SESSION-DESIGN-1", OccurredAt: "2026-10-18T00:00:00Z", Action: "create", Reason: "Retain exact Session design fixture", Binding: &blueprintstate.Binding{Bundle: filepath.ToSlash(rel), Task: doc.TaskID, System: doc.Analysis.System, Revision: bundle.Revision, Retained: bundle.RetainedRevision, Plan: b.Plan.ID, Milestone: b.Steps[0].Milestone, ModelArea: q.ModelArea, From: from, To: q.WorkRef}}
 		if _, err = blueprints.ApplyAssignment(s.area, blueprintstate.Principal{Actor: "fixture-controller", Authority: "controller"}, req); err != nil {
 			t.Fatal(err)
 		}
-		// Restore the pre-selection synthetic plan state, retaining the provider event.
-		afterLedger := mustFile(t, filepath.Join(s.root, managementLedger))
-		evidenceFile(t, s, managementLedger, string(originalLedger)+string(afterLedger[len(activeLedger):]))
 		q.BlueprintAssignment = req.ID
 		q.BlueprintEvent = req.EventID
-	})
-	a.Criteria[0].Impact = "changed"
-	if required {
-		a.Blueprint.Requirement = "required"
 	}
-	r := commitAssessment(t, s, a)
-	q.InstanceID = r.InstanceID
-	q.ExpectedRevision = r.Revision
-	q.AssessmentID = a.OperationID
 	return s, q
 }
 
@@ -163,6 +188,7 @@ func TestSessionDesignContextRejectsChangedOrIncompleteBasis(t *testing.T) {
 				a.ExpectedRevision = q.ExpectedRevision
 				a.OperationID = newTestID()
 				a.Blueprint.Requirement = "required"
+				a.Blueprint.Rationale = "Retain the exact design comparison and task for implementation"
 				r := commitAssessment(t, s, a)
 				q.ExpectedRevision = r.Revision
 				q.AssessmentID = a.OperationID

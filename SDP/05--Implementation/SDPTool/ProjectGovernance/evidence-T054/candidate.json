@@ -1,0 +1,103 @@
+{
+  "baseline": "863b5926f175ad8c7e7a4bc3fca9f89858054c29",
+  "files": {
+    "SDPTool/README.md": "d04306377a941a23f4369b3648fa21146b89159b686a6a4feaea01bff958c005",
+    "SDPTool/action_process_test.go": "4f0133396305955a681905c012430b736b7e031db7dc4e2ef5e1a8e63b6d5255",
+    "SDPTool/architecture_test.go": "a4d2747b373efc1b8b3de3aabe411df6a351fcdcdd2c81555b165c46f1b5c737",
+    "SDPTool/blueprints/lifecycle.go": "597a4c43a4374243404a3f16e959b19ef1a3a4c973fe4dee83dab4fb92365b4c",
+    "SDPTool/cmd/sdp-controller/session_terminal.go": "ff349f1823b68df77584694ec03e8b0b9f8a53cab8f774604b2b0054cd54d0a2",
+    "SDPTool/governance/README.md": "b2a0681f7bdea2692f848432eb066baa50fad094e219e33c0940a79072e11468",
+    "SDPTool/governance/leader.go": "ba695e12141458452bec955250f7ae4852c6b066b1ae264595cbd5bb3401d2d5",
+    "SDPTool/governance/session.go": "c8c97c86479087860344b07e44dc5f6ca36d2b6ac5bad6282351244ab937c982",
+    "SDPTool/governance/session.schema.json": "0ea3ccbf415797f82b3989325e26b9e3581a5f305a602425cb21492a692637f5",
+    "SDPTool/governance/session_advance.go": "5943bb69e2507f74379c68c238b02b54da0e041416ba43881af95e112710b0ca",
+    "SDPTool/governance/session_assessment.go": "c1090550cb15400cb70b3e5343ba9c255d5785dc8086848272e82becfd73afe2",
+    "SDPTool/governance/session_design.go": "4561c9eb673576d7f5e18768d595f7a25594d2218db6ca698ff31701f0c9839b",
+    "SDPTool/governance/session_design_decision.go": "cc9525f2c0a3491146953344d100b49826125443c5d6e283de3113704785c641",
+    "SDPTool/governance/session_design_decision_test.go": "f031f65990b9886a105cb45e62c0e52d042cfbcef87a97d75d3bf08343aebffe",
+    "SDPTool/governance/session_design_test.go": "61a3fef849ac14351c8788520e9c491bb8fdd6f11db0dbcd7cd8683936b6be72",
+    "SDPTool/governance/session_disposition.go": "2c05324ca77e90266ee8a1457043302000a6eb6ee9b8e8edc1eb407039ea9392",
+    "SDPTool/governance/session_effects.go": "b0e731c0bbf7e16763b563e3e68a1cdf905d20c5a4feb776a3abb428d9382bba",
+    "SDPTool/governance/session_host_command.go": "efeaeb2679bd96e67825f6bd5be9f7d6b134fbcc04894ef4ee75ad5dca890694",
+    "SDPTool/governance/session_mcp_cli_test.go": "a266c41a48b4b167e213905a2f7c8271638da8872dd58bdc1e52a138cb2f9589",
+    "SDPTool/governance/session_model.go": "e1451ecf182e50e20997c866dc0c510925b23410a5a4c7ea894a7d9791ccf521",
+    "SDPTool/governance/session_model_test.go": "0b9118534b3064cb72bd087d1b126534143bb2a9e06538cf3c06d8a5612f10c3",
+    "SDPTool/governance/session_owner.go": "aaf422d9ce6fc6cf5dbc735e2a5bd0d196e3422c1d80710d84fba2c7c0ff525e",
+    "SDPTool/governance/session_result.go": "93e670829b854bee4edffde410d281c021d14f7c54793b9289e6bde527081a96",
+    "SDPTool/governance/session_work.go": "2faa2b9d3185fdc6318f66259d7f5bde4727a3fc7bfea7eefc99ad37bd5c5ba4",
+    "SDPTool/governance/session_work_test.go": "8e792d327fab7fe0f9a1e66e808380ca8edde19756456824c93fb86a679119f2",
+    "SDPTool/governance_cli.go": "ca82d2b2a1ddf165ab942d36f2b86d33d65b5bc7601c76591f49d99dd93ea8cb",
+    "SDPTool/governanceapp/operations.go": "d1c63c6435dc330cec877ac1d5d5bb833033e2f23665d1bf4165f232aa176040",
+    "SDPTool/governancecontroller/controller.go": "4846332857098577619892c6472101ddbd10f6cbcfbf51a996daa422096ef0d9",
+    "SDPTool/governancecontroller/leader.go": "c93049de2e12827591f97db10e80c5f12dd10b34e250bde376ed2bd74b643a7e",
+    "SDPTool/governancemcp/README.md": "def7be87d768a89ceb7468b6282d2257aa3b82281e723e6cbd2d6afa63973828",
+    "SDPTool/governancemcp/session.go": "19e87e229a672d1e06359c5c7183616eabdb98bd747c23ecbc32b1e71abcd46a",
+    "SDPTool/model/promotion.go": "52c481ec8e310f8a6710f9412774a8c17698f1580a2a1c08a8ce50298eedd0a8",
+    "SDPTool/model/promotion_test.go": "2cb02e08894c336eb55c143447fcceaf212c46414d427d40d3cc4a78f4a68dea",
+    "SDPTool/presentation/presentation.go": "f76b3667be5d3a606ae0e0d57cd0c9a11dec6927d4de08a59983cf76832809b9"
+  },
+  "blueprint": {
+    "revision": "356505507060849cf7c34b2745ef36d5efd66b61ef98de3b2b10fdeffcb7dac8",
+    "Now": {
+      "id": "aed8e13c-6764-4b09-b375-20eed09924a4",
+      "kind": "proposal",
+      "head": "aed8e13c-6764-4b09-b375-20eed09924a4:00000",
+      "metadataDigest": "8615113896743853fc5ef263895d2f2bbf3e1b8006907fe114567111a8a08c5b",
+      "sourceDigest": "339cd8889e0217e43118ccf57d1fda85de8508219054962bf628656a258944b9",
+      "preliminary": false
+    },
+    "Target": {
+      "id": "29973936-d34d-4751-b15a-66c2d0f64a2b",
+      "kind": "work",
+      "head": "29973936-d34d-4751-b15a-66c2d0f64a2b:00004",
+      "metadataDigest": "3123fb80b1c1d17f9f4ed9810681e75a3f70718031989e0e0f51e4208449735b",
+      "sourceDigest": "a274d9dad652a83d8f6c7847eaa18a91ded136fd14b4bb80e0d85c4bbc8610ba",
+      "preliminary": true
+    },
+    "taskDigest": "50135222a9fd2c649c7e56df38dde758f654f2fff71fd80638704e813d45baaa"
+  },
+  "SDL": "a472283ecba852c1e40fdef5c31d9af9730c5b0a2a20b9d7c21c9c72de8b051a",
+  "constraintsPass": true,
+  "lab": {
+    "commit": "a2872072dfd5567d2e2e9385309ff2f0d7411604",
+    "fixture": "session-pgf3-t054-verified",
+    "instance": "7ad9178b-1935-48a0-bf10-ec742d4ea6ac",
+    "state": "active",
+    "coverage": "current",
+    "step": "done",
+    "cardDispositions": [
+      {
+        "id": "KB-SDP-001",
+        "outcome": "contribution-completed",
+        "summary": "Implemented selected contribution",
+        "remaining": "Other contributions remain"
+      },
+      {
+        "id": "KB-SDP-002",
+        "outcome": "completed",
+        "summary": "Implemented selected contract",
+        "remaining": ""
+      }
+    ],
+    "modelRelease": {
+      "designRevision": "a1648c008d5d9668912aebbe7ba53e34ba50af046a05084cd426636914eb8ff3",
+      "candidate": {
+        "ref": "candidate:Checked",
+        "id": "798b6c28-828d-4b62-b90a-606e0982e0d3",
+        "head": "798b6c28-828d-4b62-b90a-606e0982e0d3:00000",
+        "metadataDigest": "20b9512462e927e6866a57bc7a66adfc422a24291368ed70c8e9a7496f64a23f"
+      },
+      "release": {
+        "ref": "release:0.2.0",
+        "id": "628dd1b0-5dcc-4d78-812a-824cab0b416d",
+        "head": "628dd1b0-5dcc-4d78-812a-824cab0b416d:00000",
+        "metadataDigest": "2a2f9e26a6f66f2f1d16c972df4cef38d6acfe3183534048cbd2a1104cb9493d"
+      },
+      "predecessor": "91fa2093-8232-43a9-b6e9-46a20c9ae160",
+      "evidence": "verified:6be0370850a7246b67f1478d7d8d63dd02015ce7db2c038f764d67c2c1b5bc25:SDP/Sessions/execution/work/63b29295-451f-457b-bd4e-6d98d3334de7.json"
+    },
+    "blueprint": "326b96de1ff25cfa7074e679778f5d6e418ed4ea0f00f20bbfc5f22337ee24d9",
+    "wireObjects": 12,
+    "limits": "Actual Go test execution and model operations. Simulated host, reviewer and owner. No product acceptance or publication."
+  }
+}

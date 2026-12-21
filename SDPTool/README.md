@@ -236,12 +236,13 @@ disposition, preserving all selected contributions. PGF1-C2c2a completes eligibl
 no-design steps, moves whole cards, records partial contributions and releases claims after checked publication. C2c2b adds trusted owner gates, retained rework/dependency
 progression and eligible whole-plan/Session closure. The explicit Session MCP adapter
 uses the same core; `sdp-controller --instance` resolves the current committed
-assignment and launch skills. Successor transfer/rebind, leader scheduling and
-design/model integration remain open.
-PGF3-C1a adds read-only `governance session-design-context` and JSON/MCP equivalents
-for an exact assessed Session, clean committed SDL WORK, task and required retained
-Blueprint. The review revision grants no design acceptance, start or release; the
-existing no-design start gate remains.
+assignment and launch skills. Successor transfer, quiescent rebind and explicit leader host requests
+have separate checks. [PGF3-C1b](governance/README.md#session-design-decisions-and-model-promotion-pgf3-c1b)
+adds exact owner design decisions, a bounded launch brief, guarded design work,
+replanning and verified model release at Session disposition. Check the current
+assessment with `session-design-context` and verified model evidence with
+`session-model-context`. MCP can inspect both. Only the trusted owner adapter
+may decide a design or confirm the model release.
 Full lifecycle/model gates, integrated verification and independent product review
 remain in PLAN-SDP-0018. Development-source availability does not imply a published
 installer or consuming-project installation.

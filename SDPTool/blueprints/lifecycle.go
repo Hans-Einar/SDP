@@ -354,10 +354,25 @@ func ApplyAssignment(area string, principal blueprintstate.Principal, r blueprin
 	return result, err
 }
 func AssignmentViews(area string) ([]AssignmentView, error) {
-	h, err := projecthistory.Read(filepath.Join(area, "ProjectManagement", "Ledger.ndjson"))
+	return AssignmentViewsIn(area, "", nil, "")
+}
+
+// AssignmentViewsIn reads a selected Blueprint during publication by the
+// holder of the canonical transaction. Foreign pending writers still block.
+func AssignmentViewsIn(area, id string, tx *projecthistory.Transaction, owner string) ([]AssignmentView, error) {
+	var h projecthistory.Snapshot
+	var err error
+	if tx == nil {
+		h, err = projecthistory.Read(filepath.Join(area, "ProjectManagement", "Ledger.ndjson"))
+	} else {
+		h, err = tx.Read(owner)
+	}
 	if err != nil {
 		return nil, err
 	}
+	return assignmentViews(area, h, id)
+}
+func assignmentViews(area string, h projecthistory.Snapshot, selected string) ([]AssignmentView, error) {
 	states, _, err := blueprintstate.Replay(h.Bytes)
 	if err != nil {
 		return nil, err
@@ -367,6 +382,9 @@ func AssignmentViews(area string) ([]AssignmentView, error) {
 	}
 	ids := []string{}
 	for id := range states {
+		if selected != "" && id != selected {
+			continue
+		}
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)

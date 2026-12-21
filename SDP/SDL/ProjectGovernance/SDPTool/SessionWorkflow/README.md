@@ -166,3 +166,17 @@ runtime recovery. [Handoff contract](../../../../04--Design/SDPTool/ProjectGover
 keeps impact assessment, actual design disposition, code verification and accepted
 model release distinct. The phase task for PGF3-C1a passes Blueprint structural
 constraints against proposal:ObservedBaseline; WORK remains preliminary and unreleased.
+
+## T054 Session design handoff
+
+ModelGovernance checkpoint 00004 adds RecordOwnerDesignDisposition,
+RecheckApprovedHandoff and the OwnerDecidesOnInspectedDesign scenario.
+The SessionCoordinator owns the decision. ModelGateAdapter supplies current
+provider facts. The canonical publisher owns record effects. Checked SDL revision
+`a472283ecba852c1e40fdef5c31d9af9730c5b0a2a20b9d7c21c9c72de8b051a` produced
+36 diagrams and 101 static files. Use the
+[T054 task](../../../../05--Implementation/SDPTool/ProjectGovernance/evidence-T054/design-task.json)
+for this comparison against ObservedBaseline. Structural constraints pass.
+[PGF3-C1b evidence](../../../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
+covers the bounded implementation. The SessionWorkflow target remains preliminary
+until its actual review, acceptance and authorized model release.

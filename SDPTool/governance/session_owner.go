@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Hans-Einar/SDP/SDPTool/model"
 	"github.com/Hans-Einar/SDP/SDPTool/projecthistory"
 )
 
@@ -21,17 +22,18 @@ func sessionDispositionProfile(schema string) bool {
 }
 
 type SessionOwnerRequest struct {
-	Schema              string `json:"schema"`
-	ProjectRef          string `json:"projectRef"`
-	CheckoutID          string `json:"checkoutId"`
-	OperationID         string `json:"operationId"`
-	InstanceID          string `json:"instanceId"`
-	ExpectedRevision    uint64 `json:"expectedRevision"`
-	ExpectedRunRevision uint64 `json:"expectedRunRevision"`
-	Action              string `json:"action"`
-	GateID              string `json:"gateId"`
-	ResultID            string `json:"resultId"`
-	Reason              string `json:"reason"`
+	ModelCandidate      *model.PromotionPin `json:"modelCandidate,omitempty"`
+	Schema              string              `json:"schema"`
+	ProjectRef          string              `json:"projectRef"`
+	CheckoutID          string              `json:"checkoutId"`
+	OperationID         string              `json:"operationId"`
+	InstanceID          string              `json:"instanceId"`
+	ExpectedRevision    uint64              `json:"expectedRevision"`
+	ExpectedRunRevision uint64              `json:"expectedRunRevision"`
+	Action              string              `json:"action"`
+	GateID              string              `json:"gateId"`
+	ResultID            string              `json:"resultId"`
+	Reason              string              `json:"reason"`
 }
 type SessionOwnerGate struct {
 	Request SessionOwnerRequest  `json:"request"`
@@ -75,23 +77,40 @@ func ownerGateEligibility(i SessionInstance, q SessionOwnerRequest) error {
 	if w.Effects.Status != "committed" || w.Request.OperationID != q.ResultID || w.Request.ExpectedRunRevision != q.ExpectedRunRevision || (selectedSessionStep(i).Review == "independent" && w.Kind != "review") {
 		return fail("missing_coverage", "exact committed required review/test result required")
 	}
+	if requiresModelRelease(i) != (q.ModelCandidate != nil) || q.ModelCandidate != nil && !validPromotionPin(*q.ModelCandidate, "candidate") {
+		return fail("missing_coverage", "only a design assignment requires an exact frozen model candidate")
+	}
 	g := latestOwnerGate(i)
 	if q.Action == "request" {
 		if g != nil && (g.Effects.Status != "committed" || g.Request.Action == "request" || g.Request.ResultID == q.ResultID) {
 			return fail("conflict", "previous owner gate requires a new reviewed rework result")
 		}
-	} else if g == nil || g.Effects.Status != "committed" || g.Request.Action != "request" || g.Request.GateID != q.GateID || g.Request.ResultID != q.ResultID || g.Request.ExpectedRunRevision != q.ExpectedRunRevision {
+	} else if g == nil || g.Effects.Status != "committed" || g.Request.Action != "request" || !reflect.DeepEqual(g.Request.ModelCandidate, q.ModelCandidate) || g.Request.GateID != q.GateID || g.Request.ResultID != q.ResultID || g.Request.ExpectedRunRevision != q.ExpectedRunRevision {
 		return fail("conflict", "exact committed waiting owner gate required")
 	}
 	return nil
 }
-func (s *Service) ownerGateBasis(st snapshot, i SessionInstance, g SessionOwnerGate) error {
+func (s *Service) ownerGateBasis(st snapshot, i SessionInstance, g SessionOwnerGate, tx *projecthistory.Transaction) error {
 	if e := ownerGateEligibility(i, g.Request); e != nil {
 		return e
 	}
 	r := st.Runs[i.Work[0].Request.OperationID]
 	if r.Revision != g.Request.ExpectedRunRevision {
 		return fail("stale_revision", "owner gate run changed")
+	}
+	if g.Request.Action != "changes-requested" {
+		if pin := g.Request.ModelCandidate; pin != nil {
+			observed, err := s.modelPromotion(i, pin.Ref, "")
+			if err != nil {
+				return err
+			}
+			if observed.Candidate != *pin {
+				return fail("stale_revision", "owner review candidate changed")
+			}
+		}
+		if err := s.currentDesignIn(st, st.Sessions[i.ID], tx); err != nil {
+			return err
+		}
 	}
 	return s.sessionResultSnapshot(st, i, dispositionResult(i))
 }
@@ -346,7 +365,7 @@ func (s *Service) OwnerSession(c Caller, q SessionOwnerRequest) (SessionMutation
 		return SessionMutationResult{}, e
 	}
 	g := SessionOwnerGate{Request: q, Effects: SessionRecordEffects{Status: "prepared", CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}}
-	if e = s.ownerGateBasis(st, i, g); e != nil {
+	if e = s.ownerGateBasis(st, i, g, tx); e != nil {
 		return SessionMutationResult{}, e
 	}
 	if e = s.sessionWorkClaims(st, i); e != nil {
@@ -380,7 +399,7 @@ func (s *Service) applyOwnerGate(st snapshot, i *SessionInstance, tx *projecthis
 	if e := s.sessionWorkClaims(st, prior); e != nil {
 		return e
 	}
-	return s.applySessionRecordEffects(&g.Effects, tx, s.sessionPendingOwner(*i), "session-owner", func() error { return s.ownerGateBasis(st, prior, *g) })
+	return s.applySessionRecordEffects(&g.Effects, tx, s.sessionPendingOwner(*i), "session-owner", func() error { return s.ownerGateBasis(st, prior, *g, tx) })
 }
 func validateSessionOwnerGates(st snapshot) error {
 	seen := map[string]bool{}

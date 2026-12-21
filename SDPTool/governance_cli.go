@@ -17,8 +17,9 @@ const governanceHelp = `Usage: sdptool [PROJECT] governance context|route|bind|s
   --run UUID     run to read (read only)
   --instance UUID  Session instance for session-read
 Session operations: session-definition, session-context, session-successor, session-adopt, session-read,
-session-list, session-design-context, session-rebind-context, session-rebind, session-select, session-assess, session-start, session-progress, session-verify, session-review, session-dispose, session-owner, session-advance, session-resume. Selection prepares checked ready-card effects; resume commits them.
+session-list, session-model-context, session-design-context, session-design-decision, session-rebind-context, session-rebind, session-select, session-assess, session-start, session-progress, session-verify, session-review, session-dispose, session-owner, session-advance, session-resume. Selection prepares checked ready-card effects; resume commits them.
 Record effects commit through session-resume; host launch remains separate.
+session-design-decision requires an actual owner and exact inspection revision.
 session-owner records an actual owner decision or requests a concrete owner review.
   --state DIR    private operational state outside project (defaults to XDG state home)
   --json         machine output; human-readable output is the default

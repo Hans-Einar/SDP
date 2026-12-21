@@ -376,7 +376,8 @@
             "session-dispose",
             "session-owner",
             "session-advance",
-            "session-rebind"
+            "session-rebind",
+            "session-design-decision"
           ]
         },
         "operationId": {
@@ -568,7 +569,10 @@
               "session-advance",
               "session-successor",
               "session-rebind-context",
-              "session-rebind"
+              "session-rebind",
+              "session-design-context",
+              "session-design-decision",
+              "session-model-context"
             ]
           }
         },
@@ -1060,6 +1064,12 @@
             "unchanged",
             "unknown"
           ]
+        },
+        "decision": {
+          "$ref": "#/$defs/designDecisionRequest"
+        },
+        "brief": {
+          "$ref": "#/$defs/designBrief"
         }
       }
     },
@@ -1124,6 +1134,10 @@
           "items": {
             "$ref": "#/$defs/skillPin"
           }
+        },
+        "designRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       }
     },
@@ -1422,6 +1436,9 @@
           },
           "minItems": 1,
           "maxItems": 16
+        },
+        "modelRelease": {
+          "$ref": "#/$defs/modelRelease"
         }
       }
     },
@@ -1490,6 +1507,9 @@
         "gateId": {
           "type": "string",
           "format": "uuid"
+        },
+        "modelCandidate": {
+          "$ref": "#/$defs/promotionPin"
         }
       }
     },
@@ -1565,7 +1585,8 @@
             "disposition",
             "owner",
             "test",
-            "review"
+            "review",
+            "design"
           ]
         },
         "successor": {
@@ -1987,6 +2008,228 @@
         "blueprintEvent": [
           "blueprintAssignment"
         ]
+      }
+    },
+    "designDecisionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "projectRef",
+        "checkoutId",
+        "operationId",
+        "reason",
+        "inspection",
+        "reviewRevision",
+        "decision"
+      ],
+      "properties": {
+        "schema": {
+          "const": "sdp-session-execution/0.1"
+        },
+        "projectRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkoutId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "operationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "inspection": {
+          "$ref": "#/$defs/designContextRequest"
+        },
+        "reviewRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "changes-requested",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "modelContextRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "instanceId",
+        "expectedRevision"
+      ],
+      "properties": {
+        "schema": {
+          "const": "sdp-session-execution/0.1"
+        },
+        "instanceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "candidateRef": {
+          "type": "string",
+          "pattern": "^candidate:.+",
+          "maxLength": 256
+        },
+        "releaseRef": {
+          "type": "string",
+          "pattern": "^release:.+",
+          "maxLength": 256
+        }
+      },
+      "dependentRequired": {
+        "releaseRef": [
+          "candidateRef"
+        ]
+      }
+    },
+    "promotionPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "id",
+        "head",
+        "metadataDigest"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "head": {
+          "type": "string"
+        },
+        "metadataDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "modelRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "designRevision",
+        "candidate",
+        "release",
+        "predecessor",
+        "evidence"
+      ],
+      "properties": {
+        "designRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate": {
+          "$ref": "#/$defs/promotionPin"
+        },
+        "release": {
+          "$ref": "#/$defs/promotionPin"
+        },
+        "predecessor": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "^verified:"
+        }
+      }
+    },
+    "designBrief": {
+      "type": "object",
+      "required": [
+        "task",
+        "intent",
+        "taskDigest",
+        "workHead",
+        "workDigest",
+        "unknownCount",
+        "context",
+        "allowedChanges",
+        "more"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "taskDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "workHead": {
+          "type": "string"
+        },
+        "workDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "unknownCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "context": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "allowedChanges": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "more": {
+          "type": "boolean"
+        },
+        "system": {
+          "type": "string"
+        },
+        "nowRef": {
+          "type": "string"
+        },
+        "nowHead": {
+          "type": "string"
+        },
+        "nowDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "blueprintRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "blueprintIndex": {
+          "type": "string"
+        }
       }
     }
   }

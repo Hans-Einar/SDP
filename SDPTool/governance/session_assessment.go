@@ -40,10 +40,13 @@ type SessionAssessRequest struct {
 	Skills           []SkillInput             `json:"skills"`
 }
 type SessionAssessment struct {
+	Design  *SessionDesignRecord `json:"design,omitempty"`
 	Request SessionAssessRequest `json:"request"`
 	Effects SessionRecordEffects `json:"effects"`
 }
 type SessionAssessmentView struct {
+	Brief        *SessionDesignBrief      `json:"brief,omitempty"`
+	Decision     *SessionDesignDecision   `json:"decision,omitempty"`
 	OperationID  string                   `json:"operationId"`
 	RecordPath   string                   `json:"recordPath"`
 	DesignImpact string                   `json:"designImpact"`
@@ -150,7 +153,7 @@ func assessmentImpact(q SessionAssessRequest, step SessionStepBinding) string {
 func assessmentStage(q SessionAssessRequest, step SessionStepBinding) (string, []string) {
 	switch assessmentImpact(q, step) {
 	case "changed":
-		return "design", []string{"SDL WORK and accepted design handoff required; design dispatch is not implemented"}
+		return "design", []string{"SDL WORK and owner approval of the current design basis required"}
 	case "unknown":
 		return "admission", []string{"design impact is unknown; record a resolved assessment before execution"}
 	}
@@ -158,13 +161,19 @@ func assessmentStage(q SessionAssessRequest, step SessionStepBinding) (string, [
 		return "admission", []string{"Blueprint applicability is unknown; record a resolved assessment before execution"}
 	}
 	if q.Blueprint.Requirement == "required" {
-		return "implementation", []string{"required Blueprint handoff is not yet bound", "Session start/progress integration is not implemented"}
+		return "implementation", []string{"required Blueprint handoff is not yet bound"}
 	}
-	return "implementation", []string{"explicit no-design disposition recorded; Session start/progress integration is not implemented"}
+	return "implementation", []string{"explicit no-design disposition recorded"}
 }
 func assessmentView(a SessionAssessment) *SessionAssessmentView {
 	q := a.Request
-	return &SessionAssessmentView{OperationID: q.OperationID, RecordPath: assessmentPath(q), Blueprint: q.Blueprint, Reason: q.Reason, Criteria: q.Criteria, Evidence: q.Evidence, Skills: q.Skills}
+	var brief *SessionDesignBrief
+	var decision *SessionDesignDecision
+	if a.Design != nil {
+		decision = &a.Design.Decision
+		brief = designBrief(a.Design.Basis)
+	}
+	return &SessionAssessmentView{Brief: brief, Decision: decision, OperationID: q.OperationID, RecordPath: assessmentPath(q), Blueprint: q.Blueprint, Reason: q.Reason, Criteria: q.Criteria, Evidence: q.Evidence, Skills: q.Skills}
 }
 func validateSessionAssessRequest(q SessionAssessRequest) error {
 	if q.Schema != SessionSchema || !uuidPattern.MatchString(q.InstanceID) || !uuidPattern.MatchString(q.OperationID) || q.ExpectedRevision == 0 || !sessionStepPattern.MatchString(q.StepID) || !validLeaderText(q.Reason, 2048) || len(q.Criteria) != len(sessionDesignDomains) || len(q.Evidence) < 1 || len(q.Evidence) > 8 || !ValidSkillInputs(q.Skills) {
@@ -201,6 +210,15 @@ func validateSessionAssessRequest(q SessionAssessRequest) error {
 	return nil
 }
 func assessmentArtifact(a SessionAssessment, i SessionInstance) []byte {
+	if a.Design != nil {
+		b, _ := json.MarshalIndent(struct {
+			Schema      string               `json:"schema"`
+			Attribution string               `json:"attribution"`
+			CreatedAt   string               `json:"createdAt"`
+			Design      *SessionDesignRecord `json:"design"`
+		}{"sdp-session-design-decision/0.1", "owner", a.Effects.CreatedAt, a.Design}, "", "  ")
+		return append(b, '\n')
+	}
 	b, _ := json.MarshalIndent(struct {
 		Schema        string               `json:"schema"`
 		Attribution   string               `json:"attribution"`
@@ -214,10 +232,14 @@ func assessmentArtifact(a SessionAssessment, i SessionInstance) []byte {
 func assessmentJournal(a SessionAssessment, i SessionInstance, path string) string {
 	q := a.Request
 	rel, _ := filepath.Rel(filepath.Dir(path), assessmentPath(q))
+	if a.Design != nil {
+		d := a.Design.Decision
+		return "\n## PG owner design decision " + q.OperationID + "\n\nStep " + q.StepID + " received **" + d.Decision + "** for [review " + d.ReviewRevision + "](" + filepath.ToSlash(rel) + ").\n\n" + publicationProse(d.Reason)
+	}
 	return "\n## PG design assessment " + q.OperationID + "\n\nStep " + q.StepID + "; design impact: " + assessmentImpact(q, selectedSessionStep(i)) + "; Blueprint: " + q.Blueprint.Requirement + ".\n[Attributed assessment and pinned inputs](" + filepath.ToSlash(rel) + ").\nNo host dispatch, implementation result, independent approval or completion.\n\nReason:\n\n" + publicationProse(q.Reason)
 }
-func (s *Service) buildSessionAssessment(i SessionInstance, q SessionAssessRequest) (SessionAssessment, error) {
-	a := SessionAssessment{Request: q, Effects: SessionRecordEffects{Status: "prepared", CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}}
+func (s *Service) buildSessionAssessment(i SessionInstance, q SessionAssessRequest, design *SessionDesignRecord) (SessionAssessment, error) {
+	a := SessionAssessment{Design: design, Request: q, Effects: SessionRecordEffects{Status: "prepared", CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}}
 	files, e := s.publicationFiles()
 	if e != nil {
 		return a, e
@@ -303,6 +325,9 @@ func (s *Service) buildSessionAssessment(i SessionInstance, q SessionAssessReque
 		payload["from"] = payload["to"]
 		payload["fromPath"] = payload["toPath"]
 		payload["reason"] = "Recorded design assessment " + q.OperationID + "; records remain ready/in-progress; no dispatch or completion."
+		if design != nil {
+			payload["reason"] = "Recorded owner design decision " + q.OperationID + " (" + design.Decision.Decision + ") for " + design.Decision.ReviewRevision + "."
+		}
 		prefix, typ := "EVT-PM-"+strings.Split(id, "-")[1]+"-", "x-management:updated"
 		if strings.HasPrefix(id, "KB-") {
 			prefix = "EVT-KB-" + strings.Split(id, "-")[1] + "-"
@@ -379,6 +404,14 @@ func (s *Service) AssessSession(c Caller, q SessionAssessRequest) (SessionMutati
 	if e := validateSessionAssessRequest(q); e != nil {
 		return SessionMutationResult{}, e
 	}
+	return s.recordSessionAssessment(c, q, nil)
+}
+
+func (s *Service) recordSessionAssessment(c Caller, q SessionAssessRequest, d *SessionDesignDecision) (SessionMutationResult, error) {
+	op, digest := "session-assess", requestDigest(q)
+	if d != nil {
+		op, digest = "session-design-decision", requestDigest(*d)
+	}
 	dir, tx, unlock, e := s.lockRecordWriter()
 	if e != nil {
 		return SessionMutationResult{}, e
@@ -391,7 +424,7 @@ func (s *Service) AssessSession(c Caller, q SessionAssessRequest) (SessionMutati
 	if e = s.authorize(c, Schema, q.ProjectRef, q.CheckoutID, q.OperationID, st); e != nil {
 		return SessionMutationResult{}, e
 	}
-	if r, ok, e := sessionRetry(st, q.OperationID, requestDigest(q)); ok {
+	if r, ok, e := sessionRetry(st, q.OperationID, digest); ok {
 		return r, e
 	}
 	if e = tx.Check(""); e != nil {
@@ -407,6 +440,20 @@ func (s *Service) AssessSession(c Caller, q SessionAssessRequest) (SessionMutati
 	if i.Revision != q.ExpectedRevision {
 		return SessionMutationResult{}, fail("stale_revision", "Session revision changed")
 	}
+	var record *SessionDesignRecord
+	if d != nil {
+		basis, err := s.sessionDesignBasis(st, i, d.Inspection)
+		if err != nil {
+			return SessionMutationResult{}, err
+		}
+		if designRevision(s.project, st.CheckoutID, basis) != d.ReviewRevision {
+			return SessionMutationResult{}, fail("stale_revision", "owner decision differs from inspected design")
+		}
+		q = decisionAssessment(underlyingAssessment(i).Request, *d)
+		record = &SessionDesignRecord{*d, basis}
+	} else if downgradesDecision(i, q) {
+		return SessionMutationResult{}, fail("conflict", "cannot waive an owner-reviewed design or Blueprint by reassessment")
+	}
 	if len(i.Work) > 0 || !i.Registered || i.Selection == nil || i.Selection.Status != "committed" || selectedSessionStep(i).ID != q.StepID {
 		return SessionMutationResult{}, fail("conflict", "committed selected step required")
 	}
@@ -419,18 +466,20 @@ func (s *Service) AssessSession(c Caller, q SessionAssessRequest) (SessionMutati
 	if e = s.checkSelectionClaims(i, i.Selection.Request, selectedSessionStep(i)); e != nil {
 		return SessionMutationResult{}, e
 	}
-	a, e := s.buildSessionAssessment(i, q)
+	a, e := s.buildSessionAssessment(i, q, record)
 	if e != nil {
 		return SessionMutationResult{}, e
 	}
 	i.Assessments = append(i.Assessments, a)
 	i.Revision++
 	st.Sessions[i.ID] = i
-	if !sessionWorkProfile(st.Schema) {
+	if d != nil {
+		st.Schema = sessionDesignStateSchema
+	} else if !sessionWorkProfile(st.Schema) {
 		st.Schema = sessionAssessmentStateSchema
 	}
-	out := SessionMutationResult{Schema: SessionSchema, Operation: "session-assess", OperationID: q.OperationID, InstanceID: i.ID, Revision: i.Revision, Registration: "committed", RecordEffects: "prepared"}
-	st.Receipts[q.OperationID] = receipt{requestDigest(q), Result{Schema: Schema, Operation: "session.assess", OperationID: q.OperationID, ProjectRef: s.project, CheckoutID: st.CheckoutID, Session: &out}}
+	out := SessionMutationResult{Schema: SessionSchema, Operation: op, OperationID: q.OperationID, InstanceID: i.ID, Revision: i.Revision, Registration: "committed", RecordEffects: "prepared"}
+	st.Receipts[q.OperationID] = receipt{digest, Result{Schema: Schema, Operation: strings.Replace(op, "-", ".", 1), OperationID: q.OperationID, ProjectRef: s.project, CheckoutID: st.CheckoutID, Session: &out}}
 	if e = s.save(st, head); e != nil {
 		return SessionMutationResult{}, e
 	}
@@ -456,7 +505,18 @@ func validateSessionAssessments(st snapshot) error {
 			seen[q.OperationID] = true
 			previousRevision = q.ExpectedRevision + 1
 			r, ok := st.Receipts[q.OperationID]
-			if !ok || r.Digest != requestDigest(q) || r.Result.Session == nil || r.Result.Session.Operation != "session-assess" || r.Result.Session.RecordEffects != "prepared" || r.Result.Session.Revision != q.ExpectedRevision+1 {
+			prior := i
+			prior.Assessments = i.Assessments[:n]
+			op, digest := "session-assess", requestDigest(q)
+			if a.Design != nil {
+				if st.Schema != sessionDesignStateSchema || !validDesignRecord(prior, a) {
+					return fail("reconciliation_required", "invalid owner design record")
+				}
+				op, digest = "session-design-decision", requestDigest(a.Design.Decision)
+			} else if downgradesDecision(prior, q) {
+				return fail("reconciliation_required", "owner design decision bypassed")
+			}
+			if !ok || r.Digest != digest || r.Result.Session == nil || r.Result.Session.Operation != op || r.Result.Session.RecordEffects != "prepared" || r.Result.Session.Revision != q.ExpectedRevision+1 {
 				return fail("reconciliation_required", "assessment receipt mismatch")
 			}
 			if !slices.Contains([]string{"prepared", "committed"}, p.Status) || (p.Status == "prepared" && (n != len(i.Assessments)-1 || i.Revision != q.ExpectedRevision+1)) || (p.Status == "committed" && i.Revision <= q.ExpectedRevision+1) || len(p.Inputs) > 2048 || len(p.Changes) < 4 || len(p.Changes) > 20 || len(p.Coverage) > 218 || p.LedgerBytes <= 0 {
@@ -546,7 +606,7 @@ func validateSessionAssessments(st snapshot) error {
 		}
 	}
 	for _, r := range st.Receipts {
-		if v := r.Result.Session; v != nil && v.Operation == "session-assess" && !seen[v.OperationID] {
+		if v := r.Result.Session; v != nil && (v.Operation == "session-assess" || v.Operation == "session-design-decision") && !seen[v.OperationID] {
 			return fail("reconciliation_required", "orphan assessment receipt")
 		}
 	}

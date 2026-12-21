@@ -878,5 +878,68 @@ entry, task bytes, target capture and plan/milestone binding must match this bas
 
 A current response supplies the exact sources and `reviewRevision`; a blocked response
 supplies explicit holds. Inspection writes no records and grants no design disposition,
-start, host dispatch or model release. Source changes invalidate the basis; existing
-Session coverage checks still require reconciliation of new Blueprint history.
+start, host dispatch or model release. Source changes invalidate the basis. Replay checks new Blueprint history.
+A changed selected event invalidates continuation, while a validated unrelated
+provider update need not stop other Sessions.
+
+### Session design decisions and model promotion (PGF3-C1b)
+
+State profile 0.24 extends 0.23 on the first design decision. Use the matching
+runtime for subsequent mutations. See [the wire definitions](session.schema.json).
+The Session owns the work throughout. A retained Blueprint is a source of context.
+No independently activated assignment may be attached.
+
+1. Select the step, record impact and Blueprint need separately, and commit the
+   assessment through `session-resume`. Use ModelGovernance to checkpoint the
+   reviewed WORK. For two changes from common ancestry use `model create
+   work:Combined from work:A work:B`. Check the combined SDL, regenerate its
+   viewpoints and regenerate any required retained Blueprint before inspection.
+   A clean text merge alone cannot meet the semantic gate.
+2. Inspect with `session-design-context`. The trusted local owner sends
+   `session-design-decision` with schema, projectRef, checkoutId, new operationId,
+   reason, the complete original request as `inspection`, the returned
+   `reviewRevision` and decision `approved`, `changes-requested` or `rejected`.
+   Resume the prepared mutation. For a new review, retain the underlying
+   assessment ID and inspect at the new Session revision. Changes to the actual
+   assessment require its new ID. The decision record is immutable.
+3. Start using the latest committed assessment view's `operationId` as
+   `assessmentId` (the decision operation on this route), `designRevision`
+   equal to the approved review revision and `outcome` equal to the exact task
+   intent. The ordinary no-design route omits designRevision and requires an
+   explicit unchanged assessment with no required Blueprint. Resume before host
+   launch. Session context includes a small `assessment.brief` with source pins,
+   allowed changes, unknown count and an index into the retained package. Always
+   read the complete decision at recordPath and the referenced obligations.
+4. Drift blocks dependent work. Before start, inspect again and request a new
+   decision. For a committed start, stop and reconcile the affected host. The
+   owner can use `session-advance` with action `rework`, basis `design`, resultId
+   equal to the decision operation ID and the same step. Resume to retire the
+   old run, reselect and reassess. A live or uncertain attempt, pending effects,
+   changed canonical records or an unresolved host request require reconciliation.
+   A failed test or review also has its own existing rework route.
+5. Only a design change requires model promotion. If the assessment explicitly
+   preserves design but requires a Blueprint, retain the same reviewed context
+   through disposition and omit modelCandidate and modelRelease. For changed
+   design, after progress, verification and required review, read `session-model-context`
+   with schema, instanceId and expectedRevision. Use the returned modelArea,
+   workRef, codeDigest and checks. An authorized operator freezes the candidate
+   using `model create candidate:NAME from work:NAME` in that model area.
+   Repeat inspection with `candidateRef`. If the binding requires owner acceptance,
+   supply the returned `candidate` as `modelCandidate` on both `session-owner`
+   request and decision. The terminal carries the pin from the displayed gate.
+   Commit both records individually through resume. A code acceptance grants no
+   automatic release authority.
+6. With explicit authorization the responsible operator uses `model create
+   release:VERSION from candidate:NAME --evidence verified --code-digest DIGEST
+   --checks PATH` with the exact observed values. After any interruption reconcile
+   the provider before continuing. Read `session-model-context` at the current
+   Session revision with both candidateRef and releaseRef. The trusted owner
+   copies the exact returned `modelRelease` into `session-dispose`. Resume publishes
+   the verified result, card outcomes and trace together. A whole-assignment
+   decision is distinct from completing one contribution or closing a plan.
+
+The design and owner gates trust the local owner adapter. Agent MCP has no
+owner-decision tool and cannot confirm a release. Protect the owner CLI, process
+identity and private state outside the agent sandbox. A shared unrestricted OS
+account is outside this authority boundary. References and operation IDs are
+not credentials. An uncertain response must be retried with identical inputs.

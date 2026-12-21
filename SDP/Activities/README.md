@@ -31,6 +31,11 @@ administrative closure. Personal owner review and main merge are not implied.
 Activity4 explicitly delivers the public Toolkit/extension release, replacing
 Activity3's former application-private distribution.
 
+[Activity0008](Activity-0008--Session-design-and-verified-model-handoff/01-Mandate/Mandate.md)
+continues [Session0007](../Sessions/session-%230007--Project_governance.md) and
+PLAN-SDP-0018 at the Session design and verified model handoff boundary.
+The original Session and plan retain their paths.
+
 New Sessions live under their owning Activity. Existing Sessions retain their
 original paths and can be referenced without inventing historical membership.
 The canonical local execution store was explicitly inventoried/adopted during

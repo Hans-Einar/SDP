@@ -559,6 +559,11 @@ func (s *Service) ResumeSession(c Caller, q SessionResumeRequest) (SessionMutati
 	if len(encoded) > maxState-8192 {
 		return SessionMutationResult{}, fail("limit", "insufficient receipt capacity before effects")
 	}
+	if len(i.Work) > 0 && i.Disposition == nil && i.Advance == nil && sessionLatestEffects(i).Status == "committed" {
+		if e = s.currentDesignIn(st, i, tx); e != nil {
+			return SessionMutationResult{}, e
+		}
+	}
 	if i.Rebind != nil {
 		if e = s.applySessionRebind(&st, &i, tx); e != nil {
 			return SessionMutationResult{}, e
@@ -584,7 +589,13 @@ func (s *Service) ResumeSession(c Caller, q SessionResumeRequest) (SessionMutati
 		if e = s.checkSelectionClaims(i, i.Selection.Request, selectedSessionStep(i)); e != nil {
 			return SessionMutationResult{}, e
 		}
-		if e = s.applySessionRecordEffects(&a.Effects, tx, s.sessionPendingOwner(i), "session-assessment"); e != nil {
+		check := func() error {
+			if a.Design != nil && a.Design.Decision.Decision == "approved" {
+				return s.currentDesignIn(st, i, tx)
+			}
+			return nil
+		}
+		if e = s.applySessionRecordEffects(&a.Effects, tx, s.sessionPendingOwner(i), "session-assessment", check); e != nil {
 			return SessionMutationResult{}, e
 		}
 	} else if i.Selection != nil && i.Selection.Status == "prepared" {
@@ -642,7 +653,11 @@ func (s *Service) ResumeSession(c Caller, q SessionResumeRequest) (SessionMutati
 }
 func (s *Service) sessionView(i SessionInstance, st snapshot) SessionView {
 	v := SessionView{Schema: SessionSchema, Operation: "session-read", InstanceID: i.ID, Revision: i.Revision, SessionID: i.Context.Binding.Session.ID, PlanID: i.Context.Binding.Plan.ID, Workflow: i.Context.Binding.Workflow, Registration: sessionRegistration(i), Coverage: "current", Conditions: []string{}, Steps: []SessionStepView{}, NextActions: []string{"session-read", "session-resume"}, HostExecution: "not-dispatched"}
-	if e := s.sessionCurrent(i); e != nil {
+	e := s.sessionCurrent(i)
+	if e == nil && len(i.Work) > 0 && i.Disposition == nil {
+		e = s.currentDesign(st, i)
+	}
+	if e != nil {
 		v.Coverage = "stale-or-unavailable"
 		v.Conditions = append(v.Conditions, e.Error())
 		v.NextActions = []string{"session-read"}
@@ -688,9 +703,18 @@ func (s *Service) sessionView(i SessionInstance, st snapshot) SessionView {
 		s.projectSessionWork(i, st, &v, &sv)
 		s.projectSessionDisposition(i, st, &v, &sv)
 		projectOwnerGate(i, &v, &sv)
+		if sv.Selected && requiresModelRelease(i) && i.Disposition == nil && sv.Stage == "disposition" {
+			sv.Holds = append(sv.Holds, "owner confirmation of exact candidate and current verified model release required")
+			if v.Coverage == "current" {
+				v.NextActions = append(v.NextActions, "session-model-context")
+			}
+		}
 		v.Steps = append(v.Steps, sv)
 	}
 	s.projectSessionHistory(i, st, &v)
+	if len(i.Work) > 0 && i.Disposition == nil && i.Advance == nil && latestDesign(i) != nil && sessionLatestEffects(i).Status == "committed" && quiescentDesignRun(st.Runs[i.Work[0].Request.OperationID]) && !slices.Contains(v.NextActions, "session-advance") && sessionHostHold(st, i.ID) == nil && s.sessionCurrent(i) == nil {
+		v.NextActions = append(v.NextActions, "session-advance")
+	}
 	projectSessionRebindings(i, &v)
 	return v
 }
@@ -782,7 +806,7 @@ func validateSessionState(st snapshot) error {
 			continue
 		}
 		i, ok := st.Sessions[v.InstanceID]
-		if !ok || !uuidPattern.MatchString(id) || id != v.OperationID || v.Schema != SessionSchema || v.Revision == 0 || v.Revision > i.Revision || !digestPattern.MatchString(r.Digest) || r.Result.ProjectRef != st.Project || r.Result.CheckoutID != st.CheckoutID || r.Result.OperationID != id || r.Result.Schema != Schema || !slices.Contains([]string{"session-adopt", "session-resume", "session-select", "session-assess", "session-start", "session-progress", "session-verify", "session-review", "session-dispose", "session-owner", "session-advance", "session-rebind"}, v.Operation) || r.Result.Operation != strings.Replace(v.Operation, "-", ".", 1) || (v.Operation == "session-adopt" && (v.InstanceID != id || v.Registration != "pending")) || (v.Operation == "session-resume" && (v.Revision < 2 || v.Registration != "committed")) {
+		if !ok || !uuidPattern.MatchString(id) || id != v.OperationID || v.Schema != SessionSchema || v.Revision == 0 || v.Revision > i.Revision || !digestPattern.MatchString(r.Digest) || r.Result.ProjectRef != st.Project || r.Result.CheckoutID != st.CheckoutID || r.Result.OperationID != id || r.Result.Schema != Schema || !slices.Contains([]string{"session-adopt", "session-resume", "session-select", "session-assess", "session-design-decision", "session-start", "session-progress", "session-verify", "session-review", "session-dispose", "session-owner", "session-advance", "session-rebind"}, v.Operation) || r.Result.Operation != strings.Replace(v.Operation, "-", ".", 1) || (v.Operation == "session-adopt" && (v.InstanceID != id || v.Registration != "pending")) || (v.Operation == "session-resume" && (v.Revision < 2 || v.Registration != "committed")) {
 			return fail("reconciliation_required", "invalid Session receipt")
 		}
 		if revisions[v.InstanceID][v.Revision] {

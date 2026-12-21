@@ -26,6 +26,7 @@ type SessionCardDisposition struct {
 	Remaining string `json:"remaining"`
 }
 type SessionDisposeRequest struct {
+	ModelRelease        *SessionModelRelease     `json:"modelRelease,omitempty"`
 	Schema              string                   `json:"schema"`
 	ProjectRef          string                   `json:"projectRef"`
 	CheckoutID          string                   `json:"checkoutId"`
@@ -68,6 +69,9 @@ func dispositionEligibility(i SessionInstance, q SessionDisposeRequest) error {
 	if i.Selection == nil || len(i.Work) < 3 || len(i.Work) > 4 || i.Work[2].Evidence == nil {
 		return fail("missing_coverage", "committed Session verification/review required")
 	}
+	if !validModelDisposition(i, q.ModelRelease) {
+		return fail("missing_coverage", "design work requires owner-selected CANDIDATE and verified RELEASE, no-design work excludes them")
+	}
 	step := selectedSessionStep(i)
 	w := dispositionResult(i)
 	if step.OwnerAcceptance != "not-required" && !sessionOwnerAccepted(i) {
@@ -99,7 +103,7 @@ func dispositionEligibility(i SessionInstance, q SessionDisposeRequest) error {
 	}
 	return nil
 }
-func (s *Service) dispositionBasis(st snapshot, i SessionInstance, d SessionDisposition) error {
+func (s *Service) dispositionBasis(st snapshot, i SessionInstance, d SessionDisposition, tx *projecthistory.Transaction) error {
 	if e := dispositionEligibility(i, d.Request); e != nil {
 		return e
 	}
@@ -107,7 +111,10 @@ func (s *Service) dispositionBasis(st snapshot, i SessionInstance, d SessionDisp
 	if r.Revision != d.Request.ExpectedRunRevision || r.Revision == ^uint64(0) {
 		return fail("stale_revision", "disposition run revision changed or exhausted")
 	}
-	return s.sessionResultSnapshot(st, i, dispositionResult(i))
+	if err := s.sessionResultSnapshot(st, i, dispositionResult(i)); err != nil {
+		return err
+	}
+	return s.checkModelDisposition(st, i, d.Request.ModelRelease, tx)
 }
 func dispositionArtifact(i SessionInstance, d SessionDisposition) []byte {
 	w := dispositionResult(i)
@@ -303,6 +310,9 @@ func planDisposition(i SessionInstance, d SessionDisposition) (map[string]string
 	w := dispositionResult(i)
 	candidate := i.Work[2].Evidence.Request.Candidate.Digest
 	ev := map[string]any{"schemaVersion": "1.0", "eventId": eid, "eventType": "x-verification:recorded", "occurredAt": d.Effects.CreatedAt, "actor": "sdp-controller", "commit": nil, "subjectId": d.Request.System + "-VER-PG-" + strings.ToUpper(d.Request.OperationID), "payload": map[string]any{"plan": i.Context.Binding.Plan.ID, "cards": d.Request.Cards, "session": i.Context.Binding.Session.ID, "managementEvent": pmEvent, "evidence": strings.TrimPrefix(dispositionPath(d), "SDP/"), "candidate": candidate, "result": w.Request.OperationID, "note": "Published scoped candidate result with required review disposition; no owner acceptance inferred."}}
+	if m := d.Request.ModelRelease; m != nil {
+		ev["payload"].(map[string]any)["ownerConfirmedModelRelease"] = m
+	}
 	raw, _ := json.Marshal(ev)
 	files[dispositionTrace] = appendRecord([]byte(files[dispositionTrace]), string(raw)+"\n")
 	return files, nil
@@ -476,6 +486,9 @@ func (s *Service) buildSessionDisposition(i SessionInstance, d SessionDispositio
 	return d, nil
 }
 func (s *Service) DisposeSession(c Caller, q SessionDisposeRequest) (SessionMutationResult, error) {
+	if q.ModelRelease != nil && !c.owner {
+		return SessionMutationResult{}, fail("unauthorized", "owner confirmation required for exact model release")
+	}
 	if !c.controller {
 		return SessionMutationResult{}, fail("unauthorized", "trusted controller required")
 	}
@@ -523,7 +536,7 @@ func (s *Service) DisposeSession(c Caller, q SessionDisposeRequest) (SessionMuta
 		return SessionMutationResult{}, e
 	}
 	d := SessionDisposition{Request: q, Effects: SessionRecordEffects{Status: "prepared", CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}}
-	if e = s.dispositionBasis(st, i, d); e != nil {
+	if e = s.dispositionBasis(st, i, d, tx); e != nil {
 		return SessionMutationResult{}, e
 	}
 	if e = s.sessionWorkClaims(st, i); e != nil {
@@ -554,7 +567,7 @@ func (s *Service) applySessionDisposition(st *snapshot, i *SessionInstance, tx *
 		return e
 	}
 	d := i.Disposition
-	check := func() error { return s.dispositionBasis(*st, *i, *d) }
+	check := func() error { return s.dispositionBasis(*st, *i, *d, tx) }
 	if e := s.applySessionRecordEffects(&d.Effects, tx, s.sessionPendingOwner(*i), "session-disposition", check); e != nil {
 		return e
 	}

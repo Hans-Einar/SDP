@@ -136,6 +136,11 @@ func TestMigrationPreservesExistingPublicActionContracts(t *testing.T) {
 	// for every pre-existing action instead of replacing the compatibility fixture.
 	retained := []ActionDescriptor{}
 	for _, d := range after.Actions {
+		// Activity0008 adds two typed Session actions. The compiled consumer
+		// checks both IDs. Every earlier descriptor remains frozen.
+		if d.ID == "governance.session.design-decision" || d.ID == "governance.session.model-context" {
+			continue
+		}
 		if !strings.HasPrefix(d.ID, "activity.") && !strings.HasPrefix(d.ID, "sdui.source.") && d.ID != "runtime.setup" {
 			retained = append(retained, d)
 		}

@@ -2,20 +2,14 @@
 
 ## Session roadmap
 
-Latest recorded turn: T053 — owner instructs completion of this Session. PGF2-C1c
-now connects durable Session host requests, explicitly granted native Project Leader
-MCP and trusted worker controllers. A frozen-candidate native Codex 0.166.0 trial
-loaded the leader skill, checked the KB/Session/plan chain, queued one launch and
-returned one Master/Worker result for verification with only the assigned file changed.
-Focused race/vet and compatibility/replay checks pass; final regression evidence is
-recorded with the checkpoint. The [completion map](../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md)
-retains all selected PGF1–9/PG-A01–30 obligations. In-flight replan, full admission and
-multi-Master supervision, integrated model gates, sustained recovery/capacity and
-final acceptance remain open. Session0007 is active; no completed submilestone is
-reported as whole-PG completion. Existing implementation authorization continues. PGF3-C1a now provides read-only
-Session-bound model inspection against validated WORK :00003; implementation and
-model release gates remain closed. The owner has selected quota-conscious execution
-under root AGENTS.md, with useful bounded sub-agents on GPT-6.1 Sol/medium.
+Latest recorded turn is T054, 2026-12-21. Activity0008 continues this
+historical Session and PLAN-SDP-0018 on sdp/pg-session-design. T053 verified one
+native leader-to-Master dispatch. T054 adds [PGF3-C1b](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
+with a separate lab journey for decision, implementation, failed test, rework,
+review and verified model release. Host, reviewer and owner roles are simulated
+in this journey. Next is native SAD handoff and actual owner review, followed by
+the remaining [PGF1–9 obligations](../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md).
+Session0007 remains active under the root verification budget.
 Sequence only; synthetic dates represent order, not estimates or elapsed time.
 
 ```mermaid
@@ -36,9 +30,9 @@ gantt
 | --- | --- | --- | --- | --- |
 | completed | S1 | Recover skills, studies, card dependencies and ownership | Owner request, 2026-10-03 | Assessment below; RGS2 reused |
 | completed | S2 | Design the smallest common routing, run, Session and client contract | Owner continuation, T002 | [PGD1 / PLAN-SDP-0017](../04--Design/SDPTool/ProjectGovernance/Plan.md), contract, acceptance cases and protocol inspection |
-| on-going | S3 | Deliver one end-to-end workflow through SDPTool and the Codex client | S2 complete; [PLAN-SDP-0018](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) active | PGI1/PGI2 delivered; PGI3-C6 verified; owner reports PGI3-U1 trial performed; native mapping remains unverified; PGI4-C1 evidence/rework, C2 native review and C3 checked result publication delivered; final disposition and integrated gates remain; PGF1-C1 binding/registration delivered in T042; C2a checked selection/ready-card effects delivered in T043; C2b1 design admission delivered in T044; C2b2 no-design start/progress delivered in T045; C2c1 verification/review gates delivered T046; C2c2a selected-step disposition/claim release delivered T047; T048 adds owner gates, retained continuation/closure, native no-design closeout and explicit disposed-scope successor transfer; T050 adds reviewed quiescent rebind; in-flight and integrated model gates remain |
+| on-going | S3 | Deliver one end-to-end workflow through SDPTool and the Codex client | S2 complete; [PLAN-SDP-0018](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) active | PGI1/PGI2 delivered; PGI3-C6 verified; owner reports PGI3-U1 trial performed; native mapping remains unverified; PGI4-C1 evidence/rework, C2 native review and C3 checked result publication delivered; final disposition and integrated gates remain; PGF1-C1 binding/registration delivered in T042; C2a checked selection/ready-card effects delivered in T043; C2b1 design admission delivered in T044; C2b2 no-design start/progress delivered in T045; C2c1 verification/review gates delivered T046; C2c2a selected-step disposition/claim release delivered T047; T048 adds owner gates, retained continuation/closure, native no-design closeout and explicit disposed-scope successor transfer; T050 adds reviewed quiescent rebind. T054 adds guarded design work, stopped-run replan and verified release disposition. In-flight and native model integration remain |
 | completed | S7 | Codex 0.164.0 and compatible later hosts / PGC1 | Owner T029; KB057 and existing PLAN-SDP-0018 | 98b449c range/identity/recovery checks, full race/vet, 60 schema cases and real no-model 0.164.0 controller/MCP probe pass; full native/review gates remain |
-| on-going | S6 | Project Leader/SAD coordination in bounded increments | Owner T014 selects [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md); same [plan](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | PGL1 delivered at [inspection level](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGL1.md); PGL2-C1 preparation, C2a lifecycle, C2b provider checks and C2c decisions and C2d activation/native code trial delivered; PGL3-C2 reports/inbox, C3 attention/replies and C4 guarded continuation delivered; C5 acknowledgement, C6 console/MCP and C7 serialized leader delivery/recovery and C8 native bounded workflow and C3 review/publication coordination delivered; T053 PGF2-C1c adds explicit leader Session grants, durable host requests and one native leader/Master chain; full admission, parallel/model/capacity and independent review gates remain |
+| on-going | S6 | Project Leader/SAD coordination in bounded increments | Owner T014 selects [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md); same [plan](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | PGL1 delivered at [inspection level](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGL1.md); PGL2-C1 preparation, C2a lifecycle, C2b provider checks and C2c decisions and C2d activation/native code trial delivered; PGL3-C2 reports/inbox, C3 attention/replies and C4 guarded continuation delivered; C5 acknowledgement, C6 console/MCP and C7 serialized leader delivery/recovery and C8 native bounded workflow and C3 review/publication coordination delivered; T053 PGF2-C1c adds explicit leader Session grants, durable host requests and one native leader/Master chain; T054 adds the design brief and candidate-bound owner gate. Native SAD, multi-assignment, capacity and independent review remain |
 | planned | S4 | Verify interruption, resume, scope change and evidence disposition | S3 candidate | Evidence required before wider use |
 | planned | S5 | Project recorded activity into the KB043 timeline | Reliable S3/S4 capture and selected rendering scope | Full timeline remains deferred |
 
@@ -3109,3 +3103,68 @@ native agent test was added for this increment. Root AGENTS.md now persists the
 owner's resource policy. S3/S6 and both cards remain active; next implementation is
 actual Session-bound owner design disposition followed by design-changing start and
 exact model-release closeout. Whole Session0007 is not yet complete.
+
+## T054 — Resume Session-owned design gates
+
+The owner explicitly selects the entire docs/pg-resume prompt (5d69a41) on
+2026-12-21. Continue S3/S6 under PLAN-SDP-0018 and KB052/038. Issue 61 remains
+deferred input only. Preserve Session0007 at its historical path and link the
+current continuation to a new Activity without reconstructing past membership.
+No product publication, main merge or real design/model acceptance is inferred.
+
+Preflight on sdp/pg-session-design at 863b592 includes main cef86e4, T053
+34ee535, the architecture migration, Activity adoption and shared runtime 2.4.0.
+Six detached /tmp build snapshots are ancestors with mass unstaged deletions only.
+They are isolated historical builds and will be preserved untouched. The producer
+has only the existing untracked ledger lock. All seven prior Activities completed.
+KB038 and KB052 remain in progress. Session0008/KB050 stays separate, KB059 on
+hold, KB054 backlog. No conflicting local writer or new identity was found.
+pg_lab has only existing untracked lock files. Use a separate disposable fixture
+there. Remote writers outside inspected refs are unknown. Green for the existing
+SessionWorkflow WORK, SDPTool Session/model/adapter boundaries and linked records.
+Recheck on scope or participant change. Loaded SDP, Planning, Architect and Worker,
+reusing document, ledger, Activity, composition and concurrency guidance.
+
+PGF3-C1b binds an actual owner decision to the inspected revision. Subsequent
+start, continuation and verified model-release gates remain separate from read-only
+inspection. Reuse canonical effects, ModelGovernance and current host adapters.
+
+The required Blueprint journey exposed contention against the Session's own
+pending publication. Scope check on the same branch, worktrees, cards and
+Activity found no separate writer for SDPTool/blueprints/lifecycle.go. Green
+to reuse the canonical transaction for the exact retained assignment. This
+does not select the independent semantic Blueprint backlog.
+
+Architecture regression found two additive actions. Compared all original action
+descriptors byte-for-byte after JSON decoding with the frozen migration inventory.
+No original changed. The same isolated worktrees and active records have no
+competing writer for SDPTool/architecture_test.go. Green to classify only
+the two additions in the existing compatibility test, preserving its fixture.
+
+The existing terminal accepts an exact gate ID. Design work must also display
+and carry that gate's frozen model pin. Refreshed Activity inventory and seven
+worktrees show no other writer or identity change. Green for the existing
+SDPTool/cmd/sdp-controller/session_terminal.go adapter within PGF3-C1b.
+
+T054 work summary. [PGF3-C1b evidence](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
+records a trusted decision over the Session's own inspection, scoped rechecks,
+a compact launch brief, stopped-run replan and candidate-bound owner acceptance
+and release disposition. The final pg_lab fixture combines two WORKs, exercises
+real Go failure and repair, simulates host/reviewer/owner roles and recovers a
+partially applied disposition. No actual owner acceptance or production release.
+The checked SessionLifecycle WORK remains at 00004. Reused Traceability, KanBan
+and ModelGovernance routines and focused Go/SDL and adapter checks. No delegation
+or global host changes. The [assessment](../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+covers bounded Blueprint instructions, Linux autonomy, the three read-only
+repository comparisons and the remote API. The previous Analyzer dismissal is
+revisited for read-only evidence components only. No external project was selected.
+
+A separate disposition test confirms that required Blueprint context alone
+does not force a new model release for unchanged design. Reopening the retained
+lab state with the final CLI reproduced the same Session view. Management and
+Toolkit validation and staged whitespace checks passed.
+
+KB038/052 and PLAN-SDP-0018 remain active. No change to KB050/054/059, issue 61
+or Ponsse. Next S3/S6 work is native SAD preparation and the actual owner review
+boundary, then concurrent handoff, promotion recovery and the remaining obligations
+in the completion map. This is a work summary, not an owner decision.

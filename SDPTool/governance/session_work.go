@@ -34,6 +34,7 @@ type SessionWorkRequest struct {
 	InstanceID             string       `json:"instanceId"`
 	ExpectedRevision       uint64       `json:"expectedRevision"`
 	Reason                 string       `json:"reason"`
+	DesignRevision         string       `json:"designRevision,omitempty"`
 	AssessmentID           string       `json:"assessmentId,omitempty"`
 	Outcome                string       `json:"outcome,omitempty"`
 	Skills                 []SkillInput `json:"skills,omitempty"`
@@ -62,6 +63,9 @@ func workPath(w SessionWork) string {
 func validSessionWork(kind string, q SessionWorkRequest) error {
 	if q.Schema != SessionSchema || !uuidPattern.MatchString(q.InstanceID) || !uuidPattern.MatchString(q.OperationID) || q.ExpectedRevision == 0 || !validLeaderText(q.Reason, 2048) {
 		return fail("invalid_request", "exact Session identity/revision and reason required")
+	}
+	if q.DesignRevision != "" && (kind != "start" || !digestPattern.MatchString(q.DesignRevision)) {
+		return fail("invalid_request", "only Session start accepts an exact design revision")
 	}
 	if kind != "review" && (q.ReviewID != "" || q.ExpectedReviewRevision != 0) {
 		return fail("invalid_request", "review fields on another Session operation")
@@ -135,7 +139,10 @@ func (s *Service) sessionRunContext(r Run) (Context, error) {
 		return Context{}, fail("reconciliation_required", "Session run binding absent")
 	}
 	c := Context{Schema: Schema, Operation: "context", ProjectRef: s.project, Root: s.root, CheckoutID: st.CheckoutID, Revision: sessionRun(i).InputRevision, Selection: r.Selection, Sources: append([]Source{}, sessionLatestEffects(i).Coverage...), Coverage: "known", Conditions: []string{}, CardID: selectedSessionStep(i).Cards[0].ID, PlanID: i.Context.Binding.Plan.ID, SessionID: i.Context.Binding.Session.ID}
-	if e = s.sessionCurrent(i); e != nil {
+	if e = s.sessionCurrent(i); e == nil {
+		e = s.currentDesign(st, i)
+	}
+	if e != nil {
 		c.Coverage = "stale"
 		c.Conditions = append(c.Conditions, e.Error())
 	}
@@ -479,8 +486,15 @@ func (s *Service) prepareSessionWork(c Caller, kind string, q SessionWorkRequest
 		return SessionMutationResult{}, e
 	}
 	a := i.Assessments[len(i.Assessments)-1]
-	if a.Effects.Status != "committed" || assessmentImpact(a.Request, selectedSessionStep(i)) != "unchanged" || a.Request.Blueprint.Requirement != "not-required" {
-		return SessionMutationResult{}, fail("missing_coverage", "current explicit no-design/no-Blueprint route required")
+	start := q
+	if len(i.Work) > 0 {
+		start = i.Work[0].Request
+	}
+	if !validSessionHandoff(i, start) {
+		return SessionMutationResult{}, fail("missing_coverage", "exact approved design and task or explicit no-design route required")
+	}
+	if e = s.currentDesign(st, i); e != nil {
+		return SessionMutationResult{}, e
 	}
 	w := SessionWork{Kind: kind, Request: q, Effects: SessionRecordEffects{Status: "prepared", CreatedAt: time.Now().UTC().Format(time.RFC3339Nano)}}
 	if kind == "start" {
@@ -564,6 +578,9 @@ func (s *Service) applySessionWork(st *snapshot, i *SessionInstance, tx *project
 		return e
 	}
 	check := func() error {
+		if err := s.currentDesignIn(*st, *i, tx); err != nil {
+			return err
+		}
 		if w.Kind == "progress" {
 			return s.progressSnapshot(*st, *i, *w)
 		}
@@ -602,7 +619,24 @@ func (s *Service) projectSessionWork(i SessionInstance, st snapshot, v *SessionV
 		return
 	}
 	if len(i.Work) == 0 {
-		if step.Assessment != nil && step.Assessment.DesignImpact == "unchanged" && step.Assessment.Blueprint.Requirement == "not-required" && v.Coverage == "current" {
+		if step.Assessment == nil || v.Coverage != "current" || v.RecordEffects != "committed" {
+			return
+		}
+		if step.Assessment.DesignImpact == "changed" || step.Assessment.Blueprint.Requirement == "required" {
+			if step.Assessment.Blueprint.Requirement == "unknown" || step.Assessment.DesignImpact == "unknown" {
+				return
+			}
+			v.NextActions = append(v.NextActions, "session-design-context", "session-design-decision")
+			if err := s.currentDesign(st, i); err != nil {
+				step.Holds = []string{err.Error()}
+				return
+			}
+			if latestDesign(i) == nil {
+				return
+			}
+			step.Stage = "implementation"
+		}
+		if latestDesign(i) != nil || (step.Assessment.DesignImpact == "unchanged" && step.Assessment.Blueprint.Requirement == "not-required") {
 			v.NextActions = append(v.NextActions, "session-start")
 			step.Holds = []string{"explicit Session start required"}
 		}
@@ -660,8 +694,8 @@ func validateSessionWork(st snapshot) error {
 			return fail("reconciliation_required", "invalid Session work owner/profile")
 		}
 		a := i.Assessments[len(i.Assessments)-1]
-		if a.Effects.Status != "committed" || assessmentImpact(a.Request, selectedSessionStep(i)) != "unchanged" || a.Request.Blueprint.Requirement != "not-required" {
-			return fail("reconciliation_required", "Session work lacks no-design disposition")
+		if !validSessionHandoff(i, i.Work[0].Request) {
+			return fail("reconciliation_required", "Session work lacks an approved design or explicit no-design disposition")
 		}
 		previous := a.Effects
 		revision := a.Request.ExpectedRevision + 1
@@ -837,10 +871,10 @@ func DecodeSessionWork(b []byte, kind string) (SessionWorkRequest, error) {
 	}
 	forbidden := []string{"evidenceId", "expectedRunRevision", "reviewId", "expectedReviewRevision"}
 	if kind == "progress" || kind == "verify" {
-		forbidden = []string{"assessmentId", "outcome", "skills", "reviewId", "expectedReviewRevision"}
+		forbidden = []string{"designRevision", "assessmentId", "outcome", "skills", "reviewId", "expectedReviewRevision"}
 	}
 	if kind == "review" {
-		forbidden = []string{"assessmentId", "outcome", "skills", "evidenceId"}
+		forbidden = []string{"designRevision", "assessmentId", "outcome", "skills", "evidenceId"}
 	}
 	for _, key := range forbidden {
 		if _, exists := fields[key]; exists {

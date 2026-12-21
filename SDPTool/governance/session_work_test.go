@@ -34,13 +34,17 @@ func workConfigured(t *testing.T, root, state string, configure sessionTestConfi
 		}
 	}
 	q := SessionWorkRequest{Schema: SessionSchema, ProjectRef: s.project, CheckoutID: a.CheckoutID, OperationID: newTestID(), InstanceID: a.InstanceID, ExpectedRevision: done.Revision, Reason: "Start the selected bounded no-design task", AssessmentID: a.OperationID, Outcome: "Correct the selected fixture text without changing system design"}
+	return s, withWorkSkills(t, s, q)
+}
+func withWorkSkills(t *testing.T, s *Service, q SessionWorkRequest) SessionWorkRequest {
+	t.Helper()
 	for _, name := range []string{"sdp-master", "sdp-worker"} {
 		p := "Skills/" + name + "/SKILL.md"
 		body := "---\nname: " + name + "\ndescription: Synthetic bounded test procedure.\n---\n\nPreserve assigned scope; report exact candidate.\n"
 		evidenceFile(t, s, p, body)
 		q.Skills = append(q.Skills, SkillInput{name, filepath.Join(s.root, p), hash([]byte(body))})
 	}
-	return s, q
+	return q
 }
 func workResume(q SessionWorkRequest, r SessionMutationResult) SessionResumeRequest {
 	return SessionResumeRequest{SessionSchema, q.ProjectRef, q.CheckoutID, newTestID(), q.InstanceID, r.Revision, "Commit Session work effects"}

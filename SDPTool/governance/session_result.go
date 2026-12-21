@@ -195,7 +195,7 @@ func (s *Service) projectSessionResult(i SessionInstance, st snapshot, v *Sessio
 	}
 	if len(i.Work) == 3 && selectedSessionStep(i).Review == "not-required" {
 		if selectedSessionStep(i).OwnerAcceptance == "required" {
-			step.Holds = append(step.Holds, "owner acceptance required; decision adapter remains unimplemented")
+			step.Holds = append(step.Holds, "owner acceptance required")
 		}
 		step.Holds = append(step.Holds, "review explicitly not required; checked disposition and claim release required")
 		return
@@ -218,7 +218,7 @@ func (s *Service) projectSessionResult(i SessionInstance, st snapshot, v *Sessio
 		step.Holds = append(step.Holds, e.Error())
 	}
 	if selectedSessionStep(i).OwnerAcceptance == "required" {
-		step.Holds = append(step.Holds, "owner acceptance required; decision adapter remains unimplemented")
+		step.Holds = append(step.Holds, "owner acceptance required")
 	}
 	step.Holds = append(step.Holds, "checked whole/contribution disposition and claim release required")
 }

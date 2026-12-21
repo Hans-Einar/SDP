@@ -1385,3 +1385,23 @@ The current WORK checkpoint is :00003. Owner design disposition, design-changing
 start and exact model-release closeout remain separate unfinished PGF3 obligations.
 
 [PGF3-C1a evidence](Evidence-PGF3-C1a.md) pins the actual candidate and check limits.
+
+### T054 PGF3-C1b Session design handoff and verified release gate
+
+[Activity0008](../../../Activities/Activity-0008--Session-design-and-verified-model-handoff/01-Mandate/Mandate.md)
+continues S3/S6 at 863b592 on sdp/pg-session-design. Preserve the existing policy
+and obligations. [C1b evidence](Evidence-PGF3-C1b.md) covers the Session-owned
+review decision, design admission and rework, required Blueprint and WORK
+checks, frozen candidate acceptance and verified release disposition. Two WORK
+branches merged through ModelGovernance. A checked pg_lab exercise uses real Go
+tests and simulated roles. It does not satisfy the native or owner gates.
+[Execution and remote adapters](../../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+records the requested assessments. KB050, KB054, KB059 and issue 61 retain their
+existing disposition.
+
+Next, carry the same contract into a native SAD-to-Master exercise with an actual
+owner decision at the inspected revision. Verify independent work survives
+conflict and stale handoffs, interruption during promotion and explicit recovery.
+The remaining [PGF1–9 obligations](Completion-status-T048.md) retain their
+dependencies. Keep SessionWorkflow WORK 00004 open through actual review and
+authorized release. No whole-plan closure or product publication.

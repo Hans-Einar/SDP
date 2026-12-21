@@ -8,7 +8,7 @@
 | CardState | in-progress |
 | created | 2026-09-28T15:10:13.034937+00:00 |
 | source | Owner conversation 2026-09-28: register app-server-based system development and assess SDPTool MCP |
-| next_review | Remaining-scope transfer/rebind, trusted scheduling and SDL model gates |
+| next_review | Native SAD handoff, actual owner review, concurrent claims and promotion recovery |
 | tags | codex, app-server, client, MCP, supervision, blueprints, observability |
 | Systems | SDPTOOL |
 | PlanId | PLAN-SDP-0018 |
@@ -578,3 +578,12 @@ This card remains in-progress for the selected full PG goal.
 T053 PGF3-C1a delivers read-only Session-bound SDL WORK/task/Blueprint inspection with current-source and pending-model-recovery holds. Focused model/core and compiled CLI/JSON/MCP checks pass; no design approval, dispatch or release is inferred. Integrated owner design disposition/start/model-release gates remain open. Owner quota policy consolidates reviews/regression and selects GPT-6.1 Sol/medium for useful bounded delegation.
 [Evidence](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1a.md).
 CardState remains in-progress.
+
+## T054 PGF3-C1b under Activity0008
+
+The controller now presents the selected design brief and enforces current inputs for launch and continuation. CLI and MCP inspect verified model evidence. Owner authority is separate.
+[Evidence](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
+and [remaining obligations](../../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md)
+keep native integration, recovery, review and real acceptance open. The
+[Hub and execution assessment](../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+does not activate external development.

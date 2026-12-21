@@ -436,7 +436,9 @@ func (s *Service) LeaderWrite(c Caller, q LeaderRequest) (LeaderResult, error) {
 		state.LeaderReceipts = map[string]leaderReceipt{}
 	}
 	if q.Config != nil && len(q.Config.Sessions) > 0 {
-		state.Schema = sessionHostStateSchema
+		if !sessionHostProfile(state.Schema) {
+			state.Schema = sessionHostStateSchema
+		}
 	}
 	state.LeaderReceipts[q.OperationID] = leaderReceipt{Digest: digest, Result: out}
 	if e = s.save(state, head); e != nil {
@@ -471,7 +473,7 @@ func validateLeaderState(state snapshot) error {
 		messageIDs[m.ID] = true
 	}
 	for _, d := range l.Dispatches {
-		if len(d.Config.Sessions) > 0 && state.Schema != sessionHostStateSchema {
+		if len(d.Config.Sessions) > 0 && !sessionHostProfile(state.Schema) {
 			return fail("incompatible_profile", "Session leader grants require profile 0.23")
 		}
 		for _, g := range d.Config.Sessions {

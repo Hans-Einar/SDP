@@ -67,21 +67,43 @@ func validSessionAdvance(q SessionAdvanceRequest) error {
 		return fail("invalid_request", "exact successor context required")
 	}
 	if q.Action == "rework" {
-		if !slices.Contains([]string{"owner", "test", "review"}, q.Basis) {
-			return fail("invalid_request", "exact failed result or owner changes request required")
+		if !slices.Contains([]string{"owner", "test", "review", "design"}, q.Basis) {
+			return fail("invalid_request", "failed result, owner changes request or approved design required")
 		}
 	} else if q.Basis != "disposition" {
 		return fail("invalid_request", "committed disposition basis required")
 	}
 	return nil
 }
+func quiescentDesignRun(r Run) bool {
+	if !slices.Contains([]string{"ready", "interrupted", "replan-required", "verifying", "failed", "canceled"}, r.State) {
+		return false
+	}
+	for _, input := range r.Inputs {
+		if input.State != "acknowledged" {
+			return false
+		}
+	}
+	for _, attempt := range r.Attempts {
+		if attempt.Gap || !slices.Contains([]string{"completed", "failed", "interrupted"}, attempt.Status) {
+			return false
+		}
+	}
+	return true
+}
 func advanceEligibility(i SessionInstance, q SessionAdvanceRequest) error {
-	if i.Selection == nil || len(i.Work) < 2 || sessionLatestEffects(i).Status != "committed" {
+	if i.Selection == nil || len(i.Work) == 0 || (len(i.Work) < 2 && q.Basis != "design") || sessionLatestEffects(i).Status != "committed" {
 		return fail("missing_coverage", "committed selected work required")
 	}
 	if q.Action == "rework" {
 		if i.Disposition != nil || q.StepID != selectedSessionStep(i).ID {
 			return fail("conflict", "rework must retain unfinished selected step")
+		}
+		if q.Basis == "design" {
+			d := latestDesign(i)
+			if d == nil || d.Decision.OperationID != q.ResultID || d.Decision.Decision != "approved" {
+				return fail("missing_coverage", "exact approved design decision required for owner-directed rework")
+			}
 		}
 		if q.Basis == "owner" {
 			g := latestOwnerGate(i)
@@ -127,7 +149,11 @@ func (s *Service) advanceBasis(st snapshot, i SessionInstance, a SessionAdvance)
 		}
 		return nil
 	}
-	if e := s.progressSnapshot(st, i, i.Work[1]); e != nil {
+	if q.Basis == "design" {
+		if !quiescentDesignRun(r) {
+			return fail("reconciliation_required", "replan requires a stopped assignment with settled host inputs and attempts")
+		}
+	} else if e := s.progressSnapshot(st, i, i.Work[1]); e != nil {
 		return e
 	}
 	if e := advanceStoredBasis(st, i, q); e != nil {
@@ -157,6 +183,9 @@ func (s *Service) advanceBasis(st snapshot, i SessionInstance, a SessionAdvance)
 // historical candidates or skill files to remain the current working tree.
 func advanceStoredBasis(st snapshot, i SessionInstance, q SessionAdvanceRequest) error {
 	if q.Action != "rework" {
+		return nil
+	}
+	if q.Basis == "design" {
 		return nil
 	}
 	if len(i.Work) < 2 || i.Work[1].Evidence == nil {
@@ -204,6 +233,9 @@ func advanceJournal(i SessionInstance, a SessionAdvance, p string) string {
 	description := "Completed step retained; next selected step requires fresh assessment and assignment."
 	if a.Request.Action == "rework" {
 		description = "Prior implementation and failed/owner result retained; fresh implementation required. Prior owner gate is no longer current; no acceptance inferred."
+		if a.Request.Basis == "design" {
+			description = "Owner retired the prior design handoff. The same step requires a fresh assessment, design review and assignment."
+		}
 	} else if terminalSessionAdvance(a.Request.Action) {
 		description = "All selected steps and whole-card outcomes disposed; selected plan and Session completed."
 	}
@@ -516,6 +548,9 @@ func (s *Service) buildSessionAdvance(st snapshot, i SessionInstance, a SessionA
 	return a, nil
 }
 func (s *Service) AdvanceSession(c Caller, q SessionAdvanceRequest) (SessionMutationResult, error) {
+	if q.Basis == "design" && !c.owner {
+		return SessionMutationResult{}, fail("unauthorized", "only the owner can retire an approved design for rework")
+	}
 	if !c.controller {
 		return SessionMutationResult{}, fail("unauthorized", "trusted controller required")
 	}

@@ -78,6 +78,19 @@ func NewSessionController(service *governance.Service, instance string, skill go
 		}
 		return service.InspectSessionDesign(q)
 	})
+	addSessionTool(server, "session_model_context", "Inspect verified model promotion inputs and current release. No authorization or promotion.", governance.SessionWireDefinition("modelContextRequest"), true, func(b []byte) (any, error) {
+		var q governance.SessionModelRequest
+		if e := governance.Decode(b, &q); e != nil {
+			return nil, e
+		}
+		if q.InstanceID != instance {
+			return nil, &governance.Error{Code: "unauthorized", Message: "request outside launch-bound Session"}
+		}
+		if e := check(); e != nil {
+			return nil, e
+		}
+		return service.InspectSessionModel(q)
+	})
 	caller := governance.LocalController()
 	addSessionMutation(server, service, instance, skill, "rebind", "rebindRequest", func(q governance.SessionRebindRequest) (any, error) { return service.RebindSession(caller, q) })
 	addSessionMutation(server, service, instance, skill, "resume", "resumeRequest", func(q governance.SessionResumeRequest) (any, error) { return service.ResumeSession(caller, q) })

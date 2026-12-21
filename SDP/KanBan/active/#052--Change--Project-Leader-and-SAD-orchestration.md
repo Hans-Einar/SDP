@@ -9,7 +9,7 @@
 | created | 2026-10-09T12:08:50.581137+00:00 |
 | source | Owner Session0011 T004 role definition and T005 KanBan handoff request |
 | Systems | SDPTOOL |
-| next_review | Remaining-scope transfer/rebind, trusted scheduling and SDL model gates |
+| next_review | Native SAD handoff, actual owner review, concurrent claims and promotion recovery |
 | PlanId | PLAN-SDP-0018 |
 | tags | project-leader, steering, SAD, master, MCP, app-server, coordination |
 
@@ -496,3 +496,12 @@ This card remains in-progress for the selected full PG goal.
 T053 PGF3-C1a delivers read-only Session-bound SDL WORK/task/Blueprint inspection with current-source and pending-model-recovery holds. Focused model/core and compiled CLI/JSON/MCP checks pass; no design approval, dispatch or release is inferred. Integrated owner design disposition/start/model-release gates remain open. Owner quota policy consolidates reviews/regression and selects GPT-6.1 Sol/medium for useful bounded delegation.
 [Evidence](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1a.md).
 CardState remains in-progress.
+
+## T054 PGF3-C1b under Activity0008
+
+The Session owns design decisions, approved starts, rework and verified release disposition. A two-WORK lab merge reached real Go failure and repair, candidate-specific acceptance and release with simulated roles.
+[Evidence](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
+and [remaining obligations](../../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md)
+keep native integration, recovery, review and real acceptance open. The
+[Hub and execution assessment](../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+does not activate external development.

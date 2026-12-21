@@ -31,7 +31,7 @@ func sessionCommand(args []string, out io.Writer, input io.Reader, prompt io.Wri
 	session := f.String("session", "", "canonical Session ID when it identifies exactly one registered instance")
 	step := f.String("step", "", "target step for select/next/rework")
 	reason := f.String("reason", "", "required reason for workflow changes")
-	basis := f.String("basis", "", "rework basis: owner, test or review")
+	basis := f.String("basis", "", "rework basis: owner, test, review or design")
 	result := f.String("result", "", "exact failed result for rework")
 	gate := f.String("gate", "", "exact displayed owner gate for accept/changes-requested")
 	question := f.String("question", "", "question ID; answer selects the only current open question if omitted")
@@ -141,7 +141,7 @@ func sessionCommand(args []string, out io.Writer, input io.Reader, prompt io.Wri
 			if g == nil || g.Action != "request" || g.GateID != *gate {
 				return fmt.Errorf("conflict: exact currently displayed waiting owner gate required")
 			}
-			changed, e = s.OwnerSession(governance.LocalOwner(), governance.SessionOwnerRequest{Schema: governance.SessionSchema, ProjectRef: identity.ProjectRef, CheckoutID: identity.CheckoutID, OperationID: op, InstanceID: v.InstanceID, ExpectedRevision: v.Revision, ExpectedRunRevision: run.Run.Revision, Action: action, GateID: *gate, ResultID: g.ResultID, Reason: *reason})
+			changed, e = s.OwnerSession(governance.LocalOwner(), governance.SessionOwnerRequest{Schema: governance.SessionSchema, ProjectRef: identity.ProjectRef, CheckoutID: identity.CheckoutID, OperationID: op, InstanceID: v.InstanceID, ExpectedRevision: v.Revision, ExpectedRunRevision: run.Run.Revision, Action: action, GateID: *gate, ResultID: g.ResultID, ModelCandidate: g.ModelCandidate, Reason: *reason})
 		} else {
 			b, r := "disposition", selected.DispositionID
 			if action == "rework" {
@@ -209,7 +209,13 @@ func emitTerminalSession(s *governance.Service, v governance.SessionView, out io
 		for _, hold := range step.Holds {
 			fmt.Fprintf(&b, "  Hold: %q\n", hold)
 		}
+		if a := step.Assessment; a != nil && a.Decision != nil {
+			fmt.Fprintf(&b, "  Design decision %q (%q) for review %q\n", a.Decision.OperationID, a.Decision.Decision, a.Decision.ReviewRevision)
+		}
 		if g := step.OwnerGate; g != nil {
+			if pin := g.ModelCandidate; pin != nil {
+				fmt.Fprintf(&b, "  Model candidate %q at %q with metadata digest %q\n", pin.Ref, pin.Head, pin.MetadataDigest)
+			}
 			fmt.Fprintf(&b, "  Owner gate: %q; decision: %q; exact result: %q\n", g.GateID, g.Action, g.ResultID)
 		}
 		if step.DispositionID != "" {

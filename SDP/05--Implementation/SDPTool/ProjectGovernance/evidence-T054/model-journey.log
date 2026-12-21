@@ -1,0 +1,17 @@
+=== RUN   TestSessionDesignDecisionAuthorizesExactTask
+--- PASS: TestSessionDesignDecisionAuthorizesExactTask (1.31s)
+=== RUN   TestSessionDesignDecisionBlueprint
+--- PASS: TestSessionDesignDecisionBlueprint (0.94s)
+=== RUN   TestSessionDesignContextRequiredBlueprint
+=== RUN   TestSessionDesignContextRequiredBlueprint/wrong-event
+=== RUN   TestSessionDesignContextRequiredBlueprint/task-drift
+=== RUN   TestSessionDesignContextRequiredBlueprint/work-drift
+--- PASS: TestSessionDesignContextRequiredBlueprint (0.59s)
+    --- PASS: TestSessionDesignContextRequiredBlueprint/wrong-event (0.01s)
+    --- PASS: TestSessionDesignContextRequiredBlueprint/task-drift (0.01s)
+    --- PASS: TestSessionDesignContextRequiredBlueprint/work-drift (0.03s)
+=== RUN   TestSessionModelJourney
+    session_model_test.go:214: synthetic Session 7ad9178b-1935-48a0-bf10-ec742d4ea6ac design a1648c008d5d9668912aebbe7ba53e34ba50af046a05084cd426636914eb8ff3 model 628dd1b0-5dcc-4d78-812a-824cab0b416d:00000 evidence SDP/Sessions/execution/work/63b29295-451f-457b-bd4e-6d98d3334de7.json
+--- PASS: TestSessionModelJourney (12.04s)
+PASS
+ok  	github.com/Hans-Einar/SDP/SDPTool/governance	14.884s

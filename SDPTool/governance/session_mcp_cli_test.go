@@ -80,11 +80,11 @@ func TestSessionMCPCompiledLifecycle(t *testing.T) {
 	binary := sessionMCPBinary(t)
 	c := sessionMCPConnect(t, binary, s, q.InstanceID)
 	list, e := c.ListTools(context.Background(), nil)
-	if e != nil || len(list.Tools) != 16 {
+	if e != nil || len(list.Tools) != 17 {
 		t.Fatal(list, e)
 	}
 	for _, tool := range list.Tools {
-		if tool.Annotations.ReadOnlyHint != (tool.Name == "session_read" || tool.Name == "session_definition" || tool.Name == "session_successor" || tool.Name == "session_rebind_context" || tool.Name == "session_design_context") {
+		if tool.Annotations.ReadOnlyHint != (tool.Name == "session_read" || tool.Name == "session_definition" || tool.Name == "session_successor" || tool.Name == "session_rebind_context" || tool.Name == "session_design_context" || tool.Name == "session_model_context") {
 			t.Fatal(tool.Name)
 		}
 	}
@@ -250,7 +250,7 @@ func TestSessionHostMCPExplicitGrant(t *testing.T) {
 	sessionMCPCall(t, ordinary, "session_host_request", q, true)
 	granted := sessionMCPConnect(t, binary, s, q.InstanceID, "--session-host-requests")
 	list, e := granted.ListTools(context.Background(), nil)
-	if e != nil || len(list.Tools) != 19 {
+	if e != nil || len(list.Tools) != 20 {
 		t.Fatal(list, e)
 	}
 	q.LeaderSkill, e = s.SessionLeaderSkill(q.InstanceID, "evidence/launcher-leader/SKILL.md")
@@ -292,12 +292,12 @@ func TestSessionDesignContextCompiledAdapters(t *testing.T) {
 	binary := sessionMCPBinary(t)
 	c := sessionMCPConnect(t, binary, s, q.InstanceID)
 	list, err := c.ListTools(context.Background(), nil)
-	if err != nil || len(list.Tools) != 16 {
+	if err != nil || len(list.Tools) != 17 {
 		t.Fatal(list, err)
 	}
 	granted := sessionMCPConnect(t, binary, s, q.InstanceID, "--session-host-requests")
 	list, err = granted.ListTools(context.Background(), nil)
-	if err != nil || len(list.Tools) != 19 {
+	if err != nil || len(list.Tools) != 20 {
 		t.Fatal(list, err)
 	}
 
@@ -374,4 +374,32 @@ func TestSessionDesignContextCompiledAdapters(t *testing.T) {
 	if !reflect.DeepEqual(before, inventoryDesign(t, filepath.Dir(s.root))) {
 		t.Fatal("read-only adapters or refusal wrote files")
 	}
+	// The owner action is intentionally absent from both MCP grants.
+	for _, tool := range list.Tools {
+		if tool.Name == "session_design_decision" {
+			t.Fatal("owner decision exposed to leader")
+		}
+	}
+	decision := inspectDecision(t, s, q, "approved")
+	raw, _ = json.Marshal(decision)
+	if err = os.WriteFile(requestPath, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	invoke = bytes.Replace(invoke, []byte("governance.session.design-context"), []byte("governance.session.design-decision"), 1)
+	cmd = exec.Command(cli, "invoke", "--request", "-", "--as", "fixture", "--authority", "controller")
+	cmd.Stdin = bytes.NewReader(invoke)
+	if b, err = cmd.CombinedOutput(); err == nil || !bytes.Contains(b, []byte("unauthorized")) {
+		t.Fatal("controller decision", string(b), err)
+	}
+	b, err = exec.Command(cli, s.root, "governance", "session-design-decision", "--state", s.state, "--input", requestPath, "--json").CombinedOutput()
+	if err != nil {
+		t.Fatal(string(b), err)
+	}
+	var prepared SessionMutationResult
+	if err = json.Unmarshal(b, &prepared); err != nil || prepared.RecordEffects != "prepared" {
+		t.Fatal(string(b), err)
+	}
+	sessionMCPMutation(t, c, "session_resume", SessionResumeRequest{SessionSchema, s.project, decision.CheckoutID, newTestID(), q.InstanceID, prepared.Revision, "Publish trusted owner decision"})
+	sessionMCPCall(t, c, "session_model_context", SessionModelRequest{Schema: SessionSchema, InstanceID: q.InstanceID, ExpectedRevision: prepared.Revision + 1}, true)
+
 }
