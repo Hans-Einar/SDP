@@ -587,3 +587,10 @@ and [remaining obligations](../../05--Implementation/SDPTool/ProjectGovernance/C
 keep native integration, recovery, review and real acceptance open. The
 [Hub and execution assessment](../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
 does not activate external development.
+
+## T055 — Native controller admission
+
+[Consultation](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md).
+Codex 0.179.0 negotiated inspection. The default leader connection exceeded
+the scanner bound before send. The existing isolated launcher recovered the
+same message with one completed delivery. Default-host compatibility is open.

@@ -1405,3 +1405,12 @@ conflict and stale handoffs, interruption during promotion and explicit recovery
 The remaining [PGF1–9 obligations](Completion-status-T048.md) retain their
 dependencies. Keep SessionWorkflow WORK 00004 open through actual review and
 authorized release. No whole-plan closure or product publication.
+
+### T055 PGF3 — log registration pilot
+
+[First consultation](Evidence-PGF3-T055.md) under S3/S6. Native PG Project
+Leader and manually assigned native SAD completed read-only turns. The separate
+PGLAB Session is registered. Wait for the owner's answers before narrowing
+the binding. Baseline authority, exact TARGET disposition, guarded execution,
+verification, independent review, result acceptance and model release remain
+separate. No PGF3 exit or new product scope.

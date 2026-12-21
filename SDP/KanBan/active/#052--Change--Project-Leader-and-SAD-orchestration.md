@@ -505,3 +505,10 @@ and [remaining obligations](../../05--Implementation/SDPTool/ProjectGovernance/C
 keep native integration, recovery, review and real acceptance open. The
 [Hub and execution assessment](../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
 does not activate external development.
+
+## T055 — First owner design discussion
+
+[Consultation](../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md).
+A real PG leader handed off to a native read-only architect via the coordinator.
+Session SAD launch and direct reply routing remain open. Await owner feedback
+on the lab contract before any baseline or TARGET work.
