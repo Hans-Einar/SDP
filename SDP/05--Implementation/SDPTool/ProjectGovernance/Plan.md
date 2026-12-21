@@ -1414,3 +1414,10 @@ PGLAB Session is registered. Wait for the owner's answers before narrowing
 the binding. Baseline authority, exact TARGET disposition, guarded execution,
 verification, independent review, result acceptance and model release remain
 separate. No PGF3 exit or new product scope.
+
+### T056 PGF3 — continued design consultation
+
+[Session0007 T056](../../../Sessions/session-%230007--Project_governance.md#t056--continue-the-log-registration-design-discussion)
+records a manual reply to the same native SAD. The suggested milestone split
+is provisional. Keep lab S1 unselected while numbering, retention and
+durability are unresolved. No change to PGF3 scope or exit criteria.

@@ -512,3 +512,13 @@ does not activate external development.
 A real PG leader handed off to a native read-only architect via the coordinator.
 Session SAD launch and direct reply routing remain open. Await owner feedback
 on the lab contract before any baseline or TARGET work.
+
+## T056 — Manual SAD continuation
+
+The coordinator resumed the original read-only architect thread and retained
+the answer. The existing dispatch gap includes subsequent replies. PG should
+map an admitted design discussion to the selected SAD thread, deliver an
+attributed owner message once, retain its receipt and expose the answer to
+the leader without granting implementation or owner powers. A missing or
+uncertain mapping must be visible. [T056](../../Sessions/session-%230007--Project_governance.md#t056--continue-the-log-registration-design-discussion)
+does not implement this capability.

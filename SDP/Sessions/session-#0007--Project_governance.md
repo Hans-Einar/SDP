@@ -2,10 +2,11 @@
 
 ## Session roadmap
 
-Latest recorded turn is T055, 2026-12-21. Activity0008 continues S3/S6 on
-sdp/pg-session-design. The [log registration consultation](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md)
-reached the first owner discussion. The separate lab Session is registered.
-Next, take the owner's design feedback to SAD. Preserve the [remaining
+Latest recorded turn is T056, 2026-12-21. Activity0008 continues S3/S6 on
+sdp/pg-session-design. The [first consultation](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md)
+continued in the same native SAD thread by manual relay. The lab Session
+remains registered at admission. Next, resolve numbering, closed jobs and
+the restart guarantee with the owner. Preserve the [remaining
 PGF1–9 obligations](../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md).
 Session0007 remains active under the root verification budget.
 Sequence only; synthetic dates represent order, not estimates or elapsed time.
@@ -40,8 +41,8 @@ gantt
 | Status | active |
 | Primary card | [KB-SDP-038](../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md) |
 | Snapshot date | 2026-12-21 |
-| Current step | S3/S6 active. The first PGF3 lab consultation awaits owner input. S1 in the lab is unselected. |
-| Proposed next step | Reflect the owner’s choices, continue the SAD discussion and obtain any required baseline permission before TARGET review. |
+| Current step | S3/S6 active. SAD received provisional owner preferences. S1 remains unselected at revision 2. |
+| Proposed next step | Resolve the three remaining questions with SAD. Separate baseline permission and exact TARGET review are pending. |
 | Execution authority | T003/T004 select and resume PGI1; T006 selects PGI2; T007 selects PGI3; T008 resumes it with restored Git access; T009 selects explicit approval interaction; T010 continues executing-turn reattachment; T011 selects bounded launch provenance; T012 continues explicit skill invocation/correlation; T013 prioritizes owner development trials; T014 selects KB052 after reported trial; T015 continues PGL2 preparation; T018 continues bounded PG-local revision/retirement; T020 continues provider-backed review checks; T022 continues implementation while owner reads the walkthrough; T024 continues the plan toward Session completion; T025 selects automatic reporting and requests a multi-machine attention/control extension; T026 assigns hub/webapp to a separate project and continues local SDP/SDPTool work; T027 continues local attention/replies; T028 continues guarded attention continuation; T029 selects stable Codex >=0.164.0 and compatible later hosts, preserving other scopes |
 
 ## Goal and ownership
@@ -3201,3 +3202,34 @@ storage proposal. No domain NOW or decision. Wait for identity lifetime,
 changed measurements and failure guarantees. Then reflect the choices and
 seek separate permission for any baseline code or first release. No Master,
 tests, WORK or product changes. KB038/052, S3/S6 and PGF3 remain open.
+
+## T056 — Continue the log registration design discussion
+
+2026-12-21. [Owner follow-up](https://github.com/Hans-Einar/SDP/blob/174c8ce1364e5c801456ad113914b8eec1a8d491/SDP/05--Implementation/SDPTool/ProjectGovernance/PG-Lab-SAD-Discussion.md)
+covers Session0007 S3/S6 under Activity0008 and PLAN-SDP-0018. The owner
+provisionally prefers machine/job/log identity, eventual explicit corrections,
+SQLite restart survival and atomic repository registration. Discussion only.
+Reused SDP 1.2.0, Project Leader 1.1.0, Architect 2.1.0, role, document,
+Session, Activity, board and preflight guidance. No change of selected scope.
+
+Preflight. Local SDP 2128d0f and pg_lab 5c01d35 each led the matching remote by
+one T055 commit. The same six detached ancestors still had only isolated
+deletions. One and eleven untracked ledger locks, no tracked edits. Same
+active Activity, cards, lab binding and stores. No competing local writer
+identified. Green for coordinator discussion records only. No remote exclusion
+assumed. No new Session, plan or card identity.
+
+Work summary. Matched T055 tool digests, Session view and leader receipt.
+No dispatch support change. The coordinator manually resumed the same native
+SAD with the exact prompt. See pg_lab commit 340d0dcd1f242d81c086fd66b1454b157390d912,
+pilot-log-registration/SDP/Discussion-T056.md, for the turn, original response
+digest, recommendations and open questions. Lab file hashes before and after
+SAD matched. The PG generation and current Session read stayed identical.
+No initial consultation replay. Direct routing remains on KB052.
+
+SAD recommends an atomic memory baseline, then SQLite and later corrections.
+That would isolate persistence in the Blueprint comparison and shift retry
+handling into the baseline. Rechecked the SDL profile, Blueprint rule and
+evidence limits and SQLite transaction semantics. Await numbering reset,
+closed-job retention and failure boundary choices. No baseline permission,
+WORK, design decision, implementation, Master, tests or release.

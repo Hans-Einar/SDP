@@ -1,4 +1,4 @@
-# PG completion status — updated T055
+# PG completion status — updated T056
 
 This is a current evidence map for PLAN-SDP-0018, not a new plan or an acceptance
 certificate. The latest PGF2-C1c product candidate is pinned by baseline plus changed
@@ -6,7 +6,7 @@ file hashes in [its evidence](Evidence-PGF2-C1c.md). Earlier increments retain t
 own candidate and evidence limits; native no-design closeout used source 6e236c8.
 The selected full PG goal remains incomplete.
 
-## Bounded deliveries in T048–T055
+## Bounded deliveries in T048–T056
 
 - [PGF1-C2c2b](Evidence-PGF1-C2c2b.md): actual-owner authority boundary, exact-result
   gates, retained failed-result rework, dependency progression and eligible overall
@@ -42,7 +42,8 @@ The selected full PG goal remains incomplete.
 
 - [PGF3 pilot discussion](Evidence-PGF3-T055.md), T055. PG registered the
   separate lab Session and ran a native Project Leader. A manually assigned
-  native architect returned alternatives. The owner has not decided.
+  native architect returned alternatives. In T056 the same architect
+  received provisional owner feedback by manual relay. No design decision.
 
 ## Remaining implementation and integration
 
@@ -50,7 +51,7 @@ The selected full PG goal remains incomplete.
 | --- | --- | --- |
 | PGF1 | In-flight remaining-scope disposition and workflow migration | Quiescent reviewed rebind and fully disposed successor transfer are implemented; unfinished selected work, removed steps and an executing/uncertain host still require supported retirement/disposition before replan |
 | PGF2 | Complete goal-fit admission, continuation/stop/restart supervision and the two-Master/conflicting-third native matrix | Explicit leader grants now queue controller-owned host execution and one native chain passes; complete admission, retirement and multi-assignment supervision are not established by that trial |
-| PGF3 | Native SAD handoff and integration acceptance | The local design path and controlled release gates pass fixtures. A native consultation used manual delivery. Session SAD dispatch, owner feedback, two independent Sessions, promotion interruption and actual owner disposition remain |
+| PGF3 | Native SAD handoff and integration acceptance | The local design path and controlled release gates pass fixtures. A native consultation used manual delivery. Session SAD dispatch, automatic feedback routing, two independent Sessions, promotion interruption and actual owner disposition remain |
 | PGF4 | Complete normal owner conversation/admission and direct role dialogue | Common terminal operations work, but complex design/evidence inputs still require structured requests and the broader leader-directed conversation is incomplete |
 | PGF5 | Active-host/process loss and full canonical/model/host recovery matrix | Completed-attempt continuation and record fault fixtures do not prove recovery of an actually executing host or interrupted model promotion |
 | PGF6 | Bounded archive/rotation and sustained workload across limits | Existing receipt, attempt, queue and store bounds still apply; no multi-hour workload crossing them or lossless rollover has passed |
