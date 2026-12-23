@@ -30,3 +30,9 @@ instrumentation. This card does not activate work or add a PG readiness gate.
 
 2026-10-23T22:10:45.708406+00:00: EVT-KB-SDP-000391 registers this agent recommendation; owner has asked for
 ideas but has not adopted or authorized instrumentation. Compatibility remains focus.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.986172+00:00 · codex · EVT-KB-SDP-000495 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md)
+
+Propose a paired comparison of the existing brief and compiled context. Use matched tasks, sources, host settings and budgets. Report missed constraints, verified results, exploratory reads, observed tokens, retries and elapsed time separately. C01 and C08 use available evidence. New instrumentation and thresholds require selection.

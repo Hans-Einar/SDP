@@ -165,3 +165,9 @@ The shared pilot covers a bounded contribution; broader card acceptance remains
 open. ModelGovernance continues independently.
 
 2026-10-03T21:14:27.153979+00:00: EVT-KB-SDP-000291 — Link PGD1 shared ProjectGovernance contract and Session0007; retain backlog state and this card's remaining capability scope.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.982655+00:00 · codex · EVT-KB-SDP-000490 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md), [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md)
+
+Use the new Activity to connect scoped Session contributions to actual plan milestones and predecessors. Demonstrate adoption, change and successor transfer without duplicating a Session or closing an unrelated card. C00 and C10 contribute to PG-A02, PG-A28 and PG-A29.

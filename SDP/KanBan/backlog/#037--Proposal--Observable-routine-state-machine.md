@@ -279,3 +279,9 @@ Blueprint validation are recorded in [evidence](../../04--Design/SDPTool/Project
 PG-A25–30 and PLAN-SDP-0018 PGF1-C1 onward define the implementation sequence.
 This is design preparation; runtime acceptance and model release remain open.
 Existing CardState is unchanged; broader KB037 scope is not activated wholesale.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.979764+00:00 · codex · EVT-KB-SDP-000488 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
+
+Project step, host, effect, owner wait, coverage and uncertainty independently. Require visible reasons for an idle or blocked headless run and explicit treatment of time gaps. Link C09–C11 to PG-A14, PG-A18, PG-A29 and PG-A30. Preserve the wider routine scope.

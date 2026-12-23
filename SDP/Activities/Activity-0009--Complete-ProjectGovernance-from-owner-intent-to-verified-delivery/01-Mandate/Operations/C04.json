@@ -1,0 +1,41 @@
+{
+  "operationId": "741ba5aa-77cf-454f-b533-167d3dfb755d",
+  "expectedHistoryRevision": "c4dec70af929efd500d20735eaebcfae767b165b98265338bb839c6ff14246b2",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-9A9126ADF8AE4A878D871CEB1D2F54FF",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C04 Detailed design and governed SDL delta",
+  "phase": "04-Design",
+  "phaseContributions": [
+    "04-Design"
+  ],
+  "objective": "Write design records here. Model changes require separate grants in canonical SDL WORK. Bind validation, reviewed merge ancestry, defects and approved scope by digest. Keep the pilot and PG approvals independent. No production edits before approval. Changes requested produce another WORK revision and impact review. Never invent a RELEASE for a first design.",
+  "reason": "T060 requests a planned Session for C04 under the PG completion mandate. Await owner selection and predecessor inputs.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0033",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0033:C04-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0033:C04-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0033:C04-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0030",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0030--C03-Architecture-and-trust-boundaries.md"
+  }
+}

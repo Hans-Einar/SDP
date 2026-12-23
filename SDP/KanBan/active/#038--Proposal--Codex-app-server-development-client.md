@@ -594,3 +594,9 @@ does not activate external development.
 Codex 0.179.0 negotiated inspection. The default leader connection exceeded
 the scanner bound before send. The existing isolated launcher recovered the
 same message with one completed delivery. Default-host compatibility is open.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.981176+00:00 · codex · EVT-KB-SDP-000489 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md), [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0032](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md), [PLAN-SDP-0035](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md)
+
+Carry forward the current app-server controller and common Go service. Reconcile native host compatibility, direct role dispatch, trusted context delivery, bounded headless progression and interrupted-host recovery against real evidence. C05 and C08–C12 contribute to PGF2 and PGF4–PGF7. Preserve each prior bounded delivery. Sessions 0028–0031 are planned documents only.

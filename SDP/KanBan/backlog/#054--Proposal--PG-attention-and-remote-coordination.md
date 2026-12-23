@@ -76,3 +76,9 @@ Existing KB052 execution continues; implementation of this extension is not star
 continue SDP/SDPTool. Local reporting, inbox, attention/reply and execution stay in
 KB052. External repository/board identifiers are not yet selected; retain this card
 as a backlog handoff rather than inventing a Ref destination or starting hub work.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.985470+00:00 · codex · EVT-KB-SDP-000494 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0032](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md), [PLAN-SDP-0035](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md)
+
+Retain the external service and frontend handoff. C03 defines the local authenticated steering boundary. C12–C13 must demonstrate the selected remote-Steering obligation or secure an explicit owner disposition. No external deployment, repository or new remote authority is selected.

@@ -44,3 +44,9 @@ the existing system for actual use. Code-derived context, runtime snapshots/trac
 and new simulation semantics are deferred; they are not prerequisites or selected
 implementation. Restart only after SDL-based use and explicit owner selection.
 Preserve this proposal for later learning. CardState onHold; EVT-KB-SDP-000398.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.986839+00:00 · codex · EVT-KB-SDP-000496 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0033](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md)
+
+The owner has requested planning of the SDL plus code-derived context slice. Study it in C01 and isolate the proposed KB-SDP-068 contribution. Record the existing SDL-only experience and obtain a scoped decision before implementation. Preserve the original hold for runtime snapshots, traces and simulation. Do not reactivate the whole proposal. T060 endorses distinct views per agent role. The narrow implementation decision remains outstanding.

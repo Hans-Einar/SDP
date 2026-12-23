@@ -8,7 +8,8 @@ retains exact-source tests, independent review and public consumer evidence.
 [Activity5](Activities/Activity-0005--SDP-2-3-1-release-and-HEOS-rollout/01-Mandate/Mandate.md)
 is completed: signed SDP/gh-sdp2.3.1 is published and HEOS is upgraded from2.2.0.
 [MAINT-SDP-0020](Maintenance/R231/Plan.md) retains qualification and live-upgrade
-evidence. No Activity is currently active.
+evidence. The [Activity catalog](Activities/README.md) now records
+active 0008 and [planned PG completion in 0009](Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md).
 
 The owner authorized integrating all SDP work into main on 2026-11-14.
 [Development history](Development-Branch-Stack.md) records the preserved branch

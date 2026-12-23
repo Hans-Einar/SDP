@@ -2,13 +2,12 @@
 
 ## Session roadmap
 
-Latest recorded turn is T060, 2026-12-23. Activity0008 continues S3/S6 on
-sdp/pg-session-design. The [first consultation](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md)
-continued in the same native SAD thread by manual relay. The lab Session
-remains registered at admission. Next, resolve numbering, closed jobs and
-the restart guarantee with the owner. Preserve the [remaining
-PGF1–9 obligations](../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md).
-Session0007 remains active under the root verification budget.
+Latest recorded turn is T060, 2026-12-23. Activity 0008 retains S3/S6 on
+sdp/pg-session-design. The next step is the [owner transition decision](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md).
+[Activity 0009](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) is planned. Its proposed first Session is a
+study. The lab remains at admission following a [native consultation](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md)
+and manual continuation. Numbering, closed jobs and restart guarantees
+remain open. Session 0007 stays active under the root verification budget.
 Sequence only; synthetic dates represent order, not estimates or elapsed time.
 
 ```mermaid
@@ -31,7 +30,7 @@ gantt
 | completed | S2 | Design the smallest common routing, run, Session and client contract | Owner continuation, T002 | [PGD1 / PLAN-SDP-0017](../04--Design/SDPTool/ProjectGovernance/Plan.md), contract, acceptance cases and protocol inspection |
 | on-going | S3 | Deliver one end-to-end workflow through SDPTool and the Codex client | S2 complete; [PLAN-SDP-0018](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) active | PGI1/PGI2 delivered; PGI3-C6 verified; owner reports PGI3-U1 trial performed; native mapping remains unverified; PGI4-C1 evidence/rework, C2 native review and C3 checked result publication delivered; final disposition and integrated gates remain; PGF1-C1 binding/registration delivered in T042; C2a checked selection/ready-card effects delivered in T043; C2b1 design admission delivered in T044; C2b2 no-design start/progress delivered in T045; C2c1 verification/review gates delivered T046; C2c2a selected-step disposition/claim release delivered T047; T048 adds owner gates, retained continuation/closure, native no-design closeout and explicit disposed-scope successor transfer; T050 adds reviewed quiescent rebind. T054 adds guarded design work, stopped-run replan and verified release disposition. In-flight and native model integration remain |
 | completed | S7 | Codex 0.164.0 and compatible later hosts / PGC1 | Owner T029; KB057 and existing PLAN-SDP-0018 | 98b449c range/identity/recovery checks, full race/vet, 60 schema cases and real no-model 0.164.0 controller/MCP probe pass; full native/review gates remain |
-| on-going | S6 | Project Leader/SAD coordination in bounded increments | Owner T014 selects [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md); same [plan](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | PGL1 delivered at [inspection level](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGL1.md); PGL2-C1 preparation, C2a lifecycle, C2b provider checks and C2c decisions and C2d activation/native code trial delivered; PGL3-C2 reports/inbox, C3 attention/replies and C4 guarded continuation delivered; C5 acknowledgement, C6 console/MCP and C7 serialized leader delivery/recovery and C8 native bounded workflow and C3 review/publication coordination delivered; T053 PGF2-C1c adds explicit leader Session grants, durable host requests and one native leader/Master chain; T054 adds the design brief and candidate-bound owner gate. T055 adds a native leader and manually assigned native SAD. Session SAD dispatch, multi-assignment, capacity and independent review remain |
+| on-going | S6 | Project Leader/SAD coordination in bounded increments | Owner T014 selects [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md); same [plan](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | PGL1 delivered at [inspection level](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGL1.md); PGL2-C1 preparation, C2a lifecycle, C2b provider checks and C2c decisions and C2d activation/native code trial delivered; PGL3-C2 reports/inbox, C3 attention/replies and C4 guarded continuation delivered; C5 acknowledgement, C6 console/MCP and C7 serialized leader delivery/recovery and C8 native bounded workflow and C3 review/publication coordination delivered; T053 PGF2-C1c adds explicit leader Session grants, durable host requests and one native leader/Master chain; T054 adds the design brief and candidate-bound owner gate. T055 adds a native leader and manually assigned native SAD. Session SAD dispatch, multi-assignment, capacity and independent review remain. T060 prepares the transition decision without transfer |
 | planned | S4 | Verify interruption, resume, scope change and evidence disposition | S3 candidate | Evidence required before wider use |
 | planned | S5 | Project recorded activity into the KB043 timeline | Reliable S3/S4 capture and selected rendering scope | Full timeline remains deferred |
 
@@ -70,8 +69,8 @@ No card is merged, split or closed merely to group this workstream.
 
 | Card | Role | Initial lifecycle / CardState | Planned outcome in this route | Current snapshot | Actual final |
 | --- | --- | --- | --- | --- | --- |
-| [KB038](../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md) | Primary client and execution integration | backlog / backlog | One usable governed workflow | active / in-progress | PGI1/PGI2 delivered; PGI3 in progress |
-| [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) | Project Leader and SAD runtime | backlog / backlog | Responsive owner coordination with bounded assignments | active / in-progress | PGL1 inspection and PGL2 preparation/lifecycle/provider/decision/activation delivered in bounded increments; full workflow pending |
+| [KB038](../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md) | Primary client and execution integration | backlog / backlog | One usable governed workflow | active / in-progress | Bounded native no-design closeout delivered. Integrated host matrix pending |
+| [KB052](../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) | Project Leader and SAD runtime | backlog / backlog | Responsive owner coordination with bounded assignments | active / in-progress | T055–56 native leader and manually relayed SAD. Direct supervision and reply remain open |
 | [KB036](../KanBan/backlog/%23036--Proposal--Request-routines-and-process-control.md) | Request classification and routine selection | backlog / backlog | Small shared entry contract exercised by pilot | backlog / backlog | Pending; broader coverage retained |
 | [KB037](../KanBan/backlog/%23037--Proposal--Observable-routine-state-machine.md) | Durable run state, transitions and observation | backlog / backlog | Minimum run/recovery core | backlog / backlog | Pending; full observer retained |
 | [KB042](../KanBan/backlog/%23042--Proposal--Goal-oriented-sessions-and-roadmaps.md) | Session identity, roadmap and turn history | backlog / backlog | Capture/correlation beyond existing manual format | backlog / backlog | Pending |
@@ -83,7 +82,7 @@ No card is merged, split or closed merely to group this workstream.
 | --- | --- | --- | --- | --- |
 | P0 | [PLAN-SDP-0007](../02--Requirements/RoutineGovernance/StudyPlan.md) | completed | completed | Reused RGS2 study; not reopened |
 | P1 | [PLAN-SDP-0017](../04--Design/SDPTool/ProjectGovernance/Plan.md) | completed | completed | S2 contract, inspection and implementation handoff |
-| P2 | [PLAN-SDP-0018](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | in progress | active | PGI4-C3 latest delivery; T038 PGF1–9 maps remaining PGI/PGL requirements and closeout |
+| P2 | [PLAN-SDP-0018](../05--Implementation/SDPTool/ProjectGovernance/Plan.md) | in progress | active | T054 fixture and T055–56 consultation. [T060 remaining PGF work](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Acceptance.md) |
 
 ## Dependency assessment and recommended first delivery
 
@@ -3314,3 +3313,27 @@ for any transfer or execution pending owner disposition, fresh admission
 and scope checks. Do not reassign the active contributions. Use the SDP
 entrypoint, Project Leader, Auditor and Planning skills and the local
 concurrency, management, KanBan, Activity, Session and model rules.
+
+### T060 planning outcome
+
+Work summary for S3/S6. The CLI created [ACTIVITY-SDP-0009](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/README.md)
+with the supplied [mandate](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/01-Mandate/Mandate.md). An early request
+refused absent cards without an event. The successful request followed
+registration of [KB066–070 and review of eleven records](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/01-Mandate/Cards.md).
+The planned descriptor now references the new planning contributions.
+The admission path treats plan references as membership even without a
+contribution flag. Keep PLAN-SDP-0018 solely with 0008.
+
+[C00–C13](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) cover 42 milestones. C00 uses this Session.
+SESSION-SDP-0028 through 0031 are planned with twelve references across
+PLAN-SDP-0031 through 0033. PLAN-SDP-0034 and 0035 remain conditional
+alongside the existing obligations. [Read-only study](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/02-Study/Baseline.md) started
+under the registration request. No additional Session ran. The
+[case register](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Acceptance.md) maps PGF1–9, PG-A01–30 and twelve proposed
+cases including distinct role views. Role-specific compilation is endorsed.
+Its mechanism and implementation remain unapproved.
+
+Next, obtain the [owner decision](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md) on a quiescent switch to
+0009 for C01 or finishing the bounded predecessor. Preserve the separate
+lab decisions, KB050 review, KB059 hold and remote Steering obligation.
+No change to pilot, code, models, 0008 membership, deployment or publication.

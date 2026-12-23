@@ -1,0 +1,41 @@
+{
+  "operationId": "7ccc563a-0d06-44b3-b149-918984ba97b9",
+  "expectedHistoryRevision": "a7f31e6f11df02286210622ac26b119f2928016d609c575ce9d020c730ecf862",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-C49144B11ED541339CC61866CA74763C",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C02 Requirements and acceptance contract",
+  "phase": "03-Requirements",
+  "phaseContributions": [
+    "03-Requirements"
+  ],
+  "objective": "Write a requirements delta and case crosswalk under 03-Requirements. Preserve RoutineGovernance, explicit no-design assessment, 0.164.0 floor and later supported host probes. Record KB050 and KB059 dispositions separately. Resolve conflicting requirements through a recorded decision. Keep a deferred extension out of implementation.",
+  "reason": "T060 requests a planned Session for C02 under the PG completion mandate. Await owner selection and predecessor inputs.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0031",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C02-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C02-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C02-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0028",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0028--C01-Study-and-owner-led-baseline.md"
+  }
+}

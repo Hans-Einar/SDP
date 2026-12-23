@@ -1,0 +1,64 @@
+{
+  "operationId": "35c287f3-9b93-40aa-9152-a4f2f8f8cc4c",
+  "expectedHistoryRevision": "08e33f38cc574de50b44f7be0789975d3d01f22b0ac9d97f8250b06cbb0fe8b1",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-73AB887CF6AD42E4B0145BE8989957D2",
+  "expectedDescriptorRevision": "bf2c3ead1b281023cc80a7474f4bfada085f3581feb2f95421277b2df0da7551",
+  "title": "Complete ProjectGovernance from owner intent to verified delivery",
+  "owner": "project-owner",
+  "scope": [
+    "SDPTool/governance",
+    "SDPTool/governanceapp",
+    "SDPTool/governancecontroller",
+    "SDPTool/governancehost",
+    "SDPTool/governancemcp",
+    "SDPTool/cmd/sdp-controller",
+    "SDPTool/blueprints",
+    "SDP/SDL/ProjectGovernance/SDPTool/SessionWorkflow"
+  ],
+  "sourceCards": [
+    "KB-SDP-038",
+    "KB-SDP-052",
+    "KB-SDP-066",
+    "KB-SDP-067",
+    "KB-SDP-068",
+    "KB-SDP-069",
+    "KB-SDP-070"
+  ],
+  "systems": [
+    "SDPTOOL",
+    "SDL"
+  ],
+  "dependencies": [
+    {
+      "activityId": "ACTIVITY-SDP-0002",
+      "satisfiedByEventId": "EVT-ACTIVITY-SDP-6DAEFBFA431E4F6E9AE47470E6AB3A39"
+    }
+  ],
+  "reason": "T060 keeps PLAN-SDP-0018 at 0008. Admission treats plan references as membership. Retain prior discussion and name only the new planned contributions for the study, requirements, architecture and design.",
+  "references": [
+    {
+      "role": "prior-discussion",
+      "id": "SESSION-SDP-0007",
+      "path": "Sessions/session-#0007--Project_governance.md"
+    },
+    {
+      "role": "plan",
+      "id": "PLAN-SDP-0031",
+      "membership": "contribution",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    },
+    {
+      "role": "plan",
+      "id": "PLAN-SDP-0032",
+      "membership": "contribution",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md"
+    },
+    {
+      "role": "plan",
+      "id": "PLAN-SDP-0033",
+      "membership": "contribution",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md"
+    }
+  ]
+}

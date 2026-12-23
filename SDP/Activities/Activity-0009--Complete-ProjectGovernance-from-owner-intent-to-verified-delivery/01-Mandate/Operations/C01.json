@@ -1,0 +1,42 @@
+{
+  "operationId": "c49144b1-1ed5-4133-9cc6-1866ca74763c",
+  "expectedHistoryRevision": "9579f38886279a82c73bee70c15b439616c7c60ab312cd45d95fa7bb2e4f7e9d",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-35C287F39B9340AA9152A4F2F8F8CC4C",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C01 Study and owner-led baseline",
+  "phase": "02-Study",
+  "phaseContributions": [
+    "02-Study",
+    "03-Requirements"
+  ],
+  "objective": "Write only the study and decision log. Compare PGF7-C1a, PGF3-C1b and the later consultation without reproducing private inputs. Record an actual owner response or show the wait. A pending pilot decision blocks its implementation only. Study existing evidence and isolated examples without acting for the owner.",
+  "reason": "T060 requests a planned Session for C01 under the PG completion mandate. Await owner selection and predecessor inputs.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0031",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C01-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C01-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0031:C01-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0007",
+    "path": "Sessions/session-#0007--Project_governance.md"
+  }
+}

@@ -151,3 +151,9 @@ This card retains the later timeline renderer; PGI captures only its required
 identities, observation provenance and timing gaps.
 
 2026-10-03T21:14:27.153979+00:00: EVT-KB-SDP-000292 — Link PGD1 shared ProjectGovernance contract and Session0007; retain backlog state and this card's remaining capability scope.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.983412+00:00 · codex · EVT-KB-SDP-000491 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
+
+Keep observed timestamps and gaps available for a later timeline. PG-A14 checks provenance only. Timeline rendering remains outside this Activity.

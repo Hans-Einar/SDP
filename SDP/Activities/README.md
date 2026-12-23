@@ -82,3 +82,9 @@ Activity0007 completed the reproduction (Session0025) and standard DocumentHost
 implementation (PLAN-SDP-0030, KB-SDP-065, Session0026). The owner subsequently
 selected [R240](../Maintenance/R240/Plan.md) for publication. Activity0007 is completed: signed public2.4.0 and isolated extension upgrade
 are verified in Session0027. The earlier implementation remains completed.
+
+## ProjectGovernance completion
+
+[Activity 0009](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md) is planned. Activity 0008 remains active.
+The [roadmap](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) records the pending transition, planned Sessions
+and conditional milestones. The original Session and plan remain with 0008.

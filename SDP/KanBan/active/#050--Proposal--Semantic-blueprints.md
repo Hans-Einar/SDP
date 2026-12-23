@@ -169,3 +169,9 @@ acceptance gates. Work from existing SDL NOW/TARGET, system orientation, relevan
 local context and preserved obligations. No new source-analysis/runtime/SDL grammar
 scope or replacement Ponsse model. Existing pilot acceptance remains unrecorded;
 CardState gate-review preserved. EVT-KB-SDP-000399.
+
+### T060 — PG completion planning review
+
+2026-12-23T00:22:47.984065+00:00 · codex · EVT-KB-SDP-000492 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0033](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md), [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md)
+
+Retain the outstanding SDL-only review and existing owner conditions. Use the existing structural projection as a baseline for C01 and C04. Record which existing coverage and exclusions survive a revision change. Additional code-derived context belongs to a distinct planning decision. No pilot acceptance inferred.

@@ -4,6 +4,11 @@
 
 | ID | Type | Status | Document |
 | --- | --- | --- | --- |
+| KB-SDP-070 | Proposal | backlog | [Resume one eligible PG action safely on a headless host](backlog/%23070--Proposal--Headless-PG-progression.md) |
+| KB-SDP-069 | Proposal | backlog | [Compile a bounded Blueprint program for one Session step](backlog/%23069--Proposal--Bounded-Blueprint-program.md) |
+| KB-SDP-068 | Proposal | backlog | [Compile and inject bounded assignment context](backlog/%23068--Proposal--Role-specific-assignment-context.md) |
+| KB-SDP-067 | Proposal | backlog | [Check approved SDL obligations against a code candidate](backlog/%23067--Proposal--SDL-candidate-checks.md) |
+| KB-SDP-066 | Proposal | backlog | [Revision-bound code facts for model endpoints](backlog/%23066--Proposal--Revision-bound-code-facts.md) |
 | KB-SDP-065 | Change | completed | [Standard DocumentHost prototype launch](completed/%23065--Change--DocumentHost-prototype-launch.md) |
 | KB-SDP-064 | Change | completed | [Raise generated preview bundle capacity](completed/%23064--Change--Preview-bundle-capacity.md) |
 | KB-SDP-063 | Change | completed | [One SDPTool installation and update path](completed/%23063--Change--Single-SDPTool-installation.md) |

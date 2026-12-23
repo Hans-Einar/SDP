@@ -1,0 +1,36 @@
+dependencies:
+    - activityId: ACTIVITY-SDP-0002
+      satisfiedByEventId: EVT-ACTIVITY-SDP-6DAEFBFA431E4F6E9AE47470E6AB3A39
+schema: sdp-activity/0.2
+id: ACTIVITY-SDP-0009
+projectId: SDP
+title: Complete ProjectGovernance from owner intent to verified delivery
+owner: project-owner
+mandate: 01-Mandate/Mandate.md
+sourceCards:
+    - KB-SDP-038
+    - KB-SDP-052
+    - KB-SDP-066
+    - KB-SDP-067
+    - KB-SDP-068
+    - KB-SDP-069
+    - KB-SDP-070
+systems:
+    - SDPTOOL
+    - SDL
+references:
+    - role: prior-discussion
+      id: SESSION-SDP-0007
+      path: Sessions/session-#0007--Project_governance.md
+    - role: implementation-plan
+      id: PLAN-SDP-0018
+      path: 05--Implementation/SDPTool/ProjectGovernance/Plan.md
+scope:
+    - SDPTool/governance
+    - SDPTool/governanceapp
+    - SDPTool/governancecontroller
+    - SDPTool/governancehost
+    - SDPTool/governancemcp
+    - SDPTool/cmd/sdp-controller
+    - SDPTool/blueprints
+    - SDP/SDL/ProjectGovernance/SDPTool/SessionWorkflow

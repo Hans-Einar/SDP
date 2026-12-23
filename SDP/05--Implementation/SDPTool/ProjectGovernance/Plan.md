@@ -1421,3 +1421,117 @@ separate. No PGF3 exit or new product scope.
 records a manual reply to the same native SAD. The suggested milestone split
 is provisional. Keep lab S1 unselected while numbering, retention and
 durability are unresolved. No change to PGF3 scope or exit criteria.
+
+### T060 — PG completion planning
+
+EVT-PM-SDP-000284 · [Session 0007](../../../Sessions/session-%230007--Project_governance.md) · [Activity 0009 roadmap](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md)
+
+Activity 0008 retains this active plan and Session 0007. C00 records
+planning only. C05, C10 and C11 refine the remaining work in the existing
+PGF checkpoints. They do not reopen delivered increments or authorize
+execution. See [the transition decision](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md) before resumption.
+The [verification plan](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md) supplies the evidence for
+PGF7–9. Preserve the original disposition gates here. Use the
+[acceptance register](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Acceptance.md) to locate each remaining check.
+
+## C00
+
+**Baseline, ownership and transition** · 01-Mandate · Registration under 0008
+
+Lead — Project Leader. Inputs — Registration.
+
+Contributions — [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-042](../../../KanBan/backlog/%23042--Proposal--Goal-oriented-sessions-and-roadmaps.md).
+
+Registration under Session 0007 T060. Reconcile the seven worktrees and retain the signed-release comparison, card decisions, authority and initial evidence limits.
+
+### C00-M1
+
+**Inventory.** Map live Activity, Session, plan, model, worktree and pilot state. Compare T054 with T055 or later and separate native, relayed, simulated and absent evidence.
+
+T060 evidence — [live baseline](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/02-Study/Baseline.md).
+
+### C00-M2
+
+**Ownership.** Resolve duplicates and record actual card relationships, contribution boundaries, blocked grants and the 0008 transition options. Preserve existing owners until a transition is recorded.
+
+T060 evidence — [card reconciliation](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/01-Mandate/Cards.md).
+
+### C00-M3
+
+**Decision package.** Publish a gap register and a single coverage table. Each pending item has one plan home and one next action. Hand the owner an explicit selection decision if work overlaps.
+
+T060 evidence — [coverage register](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Acceptance.md) and [owner decision](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md).
+
+**Stop or recover.** If a store or worktree is unseen, preserve it as unknown. Continue isolated study only within authority.
+
+## C05
+
+**Native handoff and first vertical slice** · 05-Implementation · Conditional proposal
+
+Lead — Project Leader with scoped Master. Inputs — C04 approved scope plus independent pilot permission for lab edits.
+
+Contributions — [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-050](../../../KanBan/active/%23050--Proposal--Semantic-blueprints.md), [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md).
+
+Extend PGF2-C1, PGF3-C1 and PGF4-C1. Use only selected controller and Session paths. Keep a redacted journey report under 05-Implementation. Private lab evidence stays with its owner.
+
+### C05-M1
+
+**Direct roles.** Close the observed leader-to-SAD dispatch and bootstrap gaps on the supported host. Demonstrate direct dialogue, durable reply, changes requested, rejection, approval and reconnect without duplicate assignments.
+
+### C05-M2
+
+**Failure and repair.** Run a bounded lab change with real Master and independent review. Force a real failure and repair, change the selected WORK and require replan. Check the no-design route remains usable.
+
+### C05-M3
+
+**Bound evidence.** Capture version, actual role identities, sealed candidate, test failure and success, review, owner decision and gate outcomes. Produce a replayable case for later conformance testing.
+
+**Stop or recover.** Block a stale approval and record any manual relay. A manual relay cannot pass direct-role acceptance.
+
+## C10
+
+**Admission, concurrency and migration** · 05-Implementation · Conditional proposal
+
+Lead — Project Leader with independent Masters. Inputs — C05, C09.
+
+Contributions — [KB-SDP-036](../../../KanBan/backlog/%23036--Proposal--Request-routines-and-process-control.md), [KB-SDP-037](../../../KanBan/backlog/%23037--Proposal--Observable-routine-state-machine.md), [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-042](../../../KanBan/backlog/%23042--Proposal--Goal-oriented-sessions-and-roadmaps.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-070](../../../KanBan/backlog/%23070--Proposal--Headless-PG-progression.md).
+
+Extend PGF1-C2 and PGF2-C1. Limit writes to admitted service and fixture scopes. Record card, claim, model, Session and plan comparisons with the refused third grant and preserved successor scope.
+
+### C10-M1
+
+**Intake and claims.** Prove reuse, missing-coverage intake, distinct new work and authority refusal. Exercise two independent native Masters, disjoint grants and a conflicting third request.
+
+### C10-M2
+
+**Replan and migrate.** Exercise concurrent WORKs, semantic conflict, dirty external edits, in-flight scope change, removed steps, retirement, reviewed rebind and successor transfer. Verify old routines keep their pinned semantics.
+
+### C10-M3
+
+**Convergence.** Record before/after coverage, ownership and receipts across CLI takeover, live dialogue, reconnect and no-design/design convergence. No selected step disappears or executes twice.
+
+**Stop or recover.** Quiesce or reconcile uncertain assignments before transfer. Preserve unresolved work and partial cards.
+
+## C11
+
+**Recovery and sustained operation** · 05-Implementation · Conditional proposal
+
+Lead — Recovery lead with verifier. Inputs — C10.
+
+Contributions — [KB-SDP-037](../../../KanBan/backlog/%23037--Proposal--Observable-routine-state-machine.md), [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-070](../../../KanBan/backlog/%23070--Proposal--Headless-PG-progression.md).
+
+Extend PGF5-C1 and PGF6. Use disposable stores only. Save the fault matrix and bounded resource report alongside the runbook. Require Codex 0.164.0 plus selected later versions and document any unavailable host.
+
+### C11-M1
+
+**Interrupt effects.** Inject interruptions before and after dispatch, host acknowledgement, review, canonical publication, model freeze and promotion. Kill an active host in a disposable environment and exercise recovery across stores.
+
+### C11-M2
+
+**Stress and restore.** Exercise concurrent writers, duplicate delivery, malformed protocol input, exhausted capacity, rotation and restoration. Run a timed workload across selected actual bounds and host versions.
+
+### C11-M3
+
+**Runbook.** Publish a fault table, resource measurements, retention checks and a recovery runbook. Reconcile all operations and prove restart does not orphan work or overwrite unrelated edits.
+
+**Stop or recover.** Retain raw failure evidence with sensitive data excluded. Document every untested boundary. An abbreviated run cannot establish endurance.
