@@ -2,7 +2,7 @@
 
 [Decision for the owner](Decision.md) · [Mandate](01-Mandate/Mandate.md) · [Cards](01-Mandate/Cards.md) · [Baseline](02-Study/Baseline.md) · [Acceptance](06-Verification/Acceptance.md) · [Registration](01-Mandate/Registration.md)
 
-**ACTIVITY-SDP-0009 is planned.** Use one main agent in dependency order.
+**ACTIVITY-SDP-0009 is active through design and implementation planning.** Use one main agent in dependency order.
 The link in each contribution opens the single written plan section with its
 three deliverables, controls and recovery rule. Session numbers below come from
 the catalog. One planned document gives no permission to dispatch an agent.
@@ -12,8 +12,8 @@ current dependencies, actual predecessor and available milestone records.
 
 | State | Contribution and phase | Session | Plan and milestone keys | Predecessor or required decision | Lead coverage |
 | --- | --- | --- | --- | --- | --- |
-| Recorded, decision pending | [C00 Baseline, ownership and transition](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00) · 01-Mandate | [SESSION-SDP-0007](../../Sessions/session-%230007--Project_governance.md) | PLAN-SDP-0018 · [C00-M1](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m1), [C00-M2](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m2), [C00-M3](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m3) | T060 under 0008 | Ownership map |
-| Proposed next | [C01 Study and owner-led baseline](03-Requirements/Plan.md#c01) · 02-Study | [SESSION-SDP-0028](Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) | PLAN-SDP-0031 · [C01-M1](03-Requirements/Plan.md#c01-m1), [C01-M2](03-Requirements/Plan.md#c01-m2), [C01-M3](03-Requirements/Plan.md#c01-m3) | C00 and transition decision | Path and cost baseline |
+| Completed | [C00 Baseline, ownership and transition](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00) · 01-Mandate | [SESSION-SDP-0007](../../Sessions/session-%230007--Project_governance.md) | PLAN-SDP-0018 · [C00-M1](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m1), [C00-M2](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m2), [C00-M3](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c00-m3) | T060 under 0008 | Ownership map |
+| On-going | [C01 Study and owner-led baseline](03-Requirements/Plan.md#c01) · 02-Study | [SESSION-SDP-0028](Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) | PLAN-SDP-0031 · [C01-M1](03-Requirements/Plan.md#c01-m1), [C01-M2](03-Requirements/Plan.md#c01-m2), [C01-M3](03-Requirements/Plan.md#c01-m3) | C00 and transition decision | Path and cost baseline |
 | Planned | [C02 Requirements and acceptance contract](03-Requirements/Plan.md#c02) · 03-Requirements | [SESSION-SDP-0029](Sessions/session-%230029--C02-Requirements-and-acceptance-contract.md) | PLAN-SDP-0031 · [C02-M1](03-Requirements/Plan.md#c02-m1), [C02-M2](03-Requirements/Plan.md#c02-m2), [C02-M3](03-Requirements/Plan.md#c02-m3) | C01 study and hold boundaries | Original and proposed predicates |
 | Planned | [C03 Architecture and trust boundaries](04-Design/ArchitecturePlan.md#c03) · 04-Design | [SESSION-SDP-0030](Sessions/session-%230030--C03-Architecture-and-trust-boundaries.md) | PLAN-SDP-0032 · [C03-M1](04-Design/ArchitecturePlan.md#c03-m1), [C03-M2](04-Design/ArchitecturePlan.md#c03-m2), [C03-M3](04-Design/ArchitecturePlan.md#c03-m3) | C02 requirements selection | Trust and failure boundaries |
 | Planned | [C04 Detailed design and governed SDL delta](04-Design/DesignPlan.md#c04) · 04-Design | [SESSION-SDP-0031](Sessions/session-%230031--C04-Detailed-design-and-governed-SDL-delta.md) | PLAN-SDP-0033 · [C04-M1](04-Design/DesignPlan.md#c04-m1), [C04-M2](04-Design/DesignPlan.md#c04-m2), [C04-M3](04-Design/DesignPlan.md#c04-m3) | C03 architecture decision | X01 |
@@ -29,12 +29,12 @@ current dependencies, actual predecessor and available milestone records.
 
 ## What each plan owns
 
-- [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md) remains active in 0008. C00 indexes T060.
+- [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md) is active with execution paused in held 0008. C00 indexes T060.
   C05, C10 and C11 refine PGF1–6 in place. PGF7–9 retain the original
   closeout criteria. The earlier Session 0007 steps S3/S6 map to native
   delivery and admission, S4 to recovery and verification. S5 rendering
   remains outside completion. No new execution has been assigned.
-- [PLAN-SDP-0031](03-Requirements/Plan.md) is the planned RequirementPlan for study and
+- [PLAN-SDP-0031](03-Requirements/Plan.md) is the active RequirementPlan for study and
   requirement selection. It uses the [RoutineGovernance synthesis](../../02--Requirements/RoutineGovernance/Synthesis.md)
   and the existing [acceptance contract](../../04--Design/SDPTool/ProjectGovernance/Acceptance.md).
 - [PLAN-SDP-0032](04-Design/ArchitecturePlan.md) is the planned ArchitecturePlan under 04-Design.

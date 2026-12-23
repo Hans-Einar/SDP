@@ -1,9 +1,12 @@
 # Owner decision · Consolidating ProjectGovernance
 
-**Recommend holding Activity 0008 and selecting 0009 for the study.**
+**Approved and applied on 2026-12-23 for C01 only.**
 [0008](../Activity-0008--Session-design-and-verified-model-handoff/01-Mandate/Mandate.md)
-is still active. [0009](01-Mandate/Mandate.md) is planned. No transition
-has been requested from the engine.
+is on hold. [0009](01-Mandate/Mandate.md) is active. The
+[owner instruction](../../Sessions/session-%230007--Project_governance.md#t061--owner-selects-the-c01-study) authorized the
+[atomic switch](01-Mandate/Operations/switch-0008-0009.json).
+The [receipt](01-Mandate/Operations/switch-0008-0009-result.json) and refreshed
+catalog confirm both changes. No execution membership was transferred.
 
 ## What works and what is missing
 
@@ -14,10 +17,10 @@ relay. Direct Session handoff and reply, real design approval, conflict and
 interruption recovery, one integrated build and a final owner trial remain open.
 Code-derived role views and unattended progression are proposals.
 
-## First decision
+## Selected route and resume conditions
 
-Authorize a **quiescent switch from 0008 to 0009 for C01 only** and
-reserve the remaining PG completion work for scoped transfer. This places
+The owner authorized a **quiescent switch from 0008 to 0009 for C01 only** and
+reserved the remaining PG completion work for scoped transfer. This places
 one owner over the completion decision and protects unfinished work.
 It pauses the old execution route until explicit disposition.
 
@@ -55,7 +58,16 @@ role needs. Keep TypeScript a portability study until scope review.
 C02 selects support limits and checks. C03–04 require architecture and
 exact design review. A separate owner decision governs pg_lab. Preserve
 KB050 review, KB059 hold, the external Hub boundary and issue #61.
-Approval of this switch would authorize no production edits, pilot changes,
+The switch authorizes no production edits, pilot changes,
 worker launch, model promotion or publication.
 
 [Roadmap](Roadmap.md) · [Coverage](06-Verification/Acceptance.md) · [Card decisions](01-Mandate/Cards.md)
+
+## Extended instruction · 2026-12-23
+
+The [owner continuation](Sessions/session-%230028--C01-Study-and-owner-led-baseline.md#extended-owner-authority-and-concurrent-work-check)
+authorizes the study, requirements, architecture, detailed design including
+a PG SDL WORK revision and written implementation Sessions for review.
+Proceed with dependent drafts while keeping unresolved choices visible.
+This supersedes the earlier C01-only limit for preparation. Only explicit
+subsequent decisions can approve the design or select implementation.

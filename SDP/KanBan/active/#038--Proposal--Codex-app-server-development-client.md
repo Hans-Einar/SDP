@@ -5,7 +5,7 @@
 | id | KB-SDP-038 |
 | project | SDP |
 | type | Proposal |
-| CardState | in-progress |
+| CardState | ready |
 | created | 2026-09-28T15:10:13.034937+00:00 |
 | source | Owner conversation 2026-09-28: register app-server-based system development and assess SDPTool MCP |
 | next_review | Native SAD handoff, actual owner review, concurrent claims and promotion recovery |
@@ -600,3 +600,9 @@ same message with one completed delivery. Default-host compatibility is open.
 2026-12-23T00:22:47.981176+00:00 · codex · EVT-KB-SDP-000489 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md), [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0032](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md), [PLAN-SDP-0035](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md)
 
 Carry forward the current app-server controller and common Go service. Reconcile native host compatibility, direct role dispatch, trusted context delivery, bounded headless progression and interrupted-host recovery against real evidence. C05 and C08–C12 contribute to PGF2 and PGF4–PGF7. Preserve each prior bounded delivery. Sessions 0028–0031 are planned documents only.
+
+### C01 study handoff
+
+2026-12-23T01:04:26.147971+00:00 · codex · EVT-KB-SDP-000502 · [Session 0028](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md)
+
+in-progress → ready. Host execution paused in the 0008 handoff. Recheck scope and grants before resuming PLAN-SDP-0018.

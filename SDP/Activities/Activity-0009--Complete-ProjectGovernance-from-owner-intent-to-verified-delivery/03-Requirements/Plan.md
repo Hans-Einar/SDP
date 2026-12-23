@@ -4,7 +4,7 @@
 | --- | --- |
 | id | PLAN-SDP-0031 |
 | project | SDP |
-| state | planned |
+| state | active |
 | PlanType | RequirementPlan |
 | BranchPolicy | current |
 | CommitPolicy | milestone |
@@ -15,8 +15,8 @@
 
 Turn the observed owner journeys into selected requirements. Compare the existing SDL-only brief with code-assisted options before proposing a support matrix. The owner decides required additions, thresholds and deferrals.
 
-Only [planning](../01-Mandate/Mandate.md) is authorized. Follow the
-[owner gate](../Decision.md) and [roadmap](../Roadmap.md) before selection.
+Owner selection EVT-PM-SDP-000285 starts the [C01 study](../Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) only.
+Use the [mandate](../01-Mandate/Mandate.md), [decision](../Decision.md) and [roadmap](../Roadmap.md) before proceeding to C02.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
 pilot gate. No Hub, issue #61, Ponsse, external deployment or release.
@@ -28,7 +28,7 @@ commits. Recheck concurrent work, grants, card selection and candidate pins
 before execution. No direct development on main or the handoff branch.
 A PR, merge or release needs its own authority.
 
-All steps below are pending. Follow the [case register](../06-Verification/Acceptance.md) for
+C01 is active. C02 requires owner selection. Follow the [case register](../06-Verification/Acceptance.md) for
 checks and the [handoff rules](../Roadmap.md#handoff) for accepted inputs.
 Record actual outputs, failed attempts, decisions and remaining risks under
 the milestone with links to evidence in its phase. Refer design and code proof
@@ -36,7 +36,7 @@ to the affected system trace. Keep management transitions in the shared ledger.
 
 ## C01
 
-**Study and owner-led baseline** · 02-Study · Planned discussion
+**Study and owner-led baseline** · 02-Study · Active study
 
 Lead — Project Leader with owner and SAD. Inputs — C00.
 

@@ -1535,3 +1535,10 @@ Extend PGF5-C1 and PGF6. Use disposable stores only. Save the fault matrix and b
 **Runbook.** Publish a fault table, resource measurements, retention checks and a recovery runbook. Reconcile all operations and prove restart does not orphan work or overwrite unrelated edits.
 
 **Stop or recover.** Retain raw failure evidence with sensitive data excluded. Document every untested boundary. An abbreviated run cannot establish endurance.
+
+### T061 — Execution paused under 0008
+
+EVT-PM-SDP-000286 · [Handoff](../../../Sessions/session-%230007--Project_governance.md#handoff-to-session-0028). Active plan with a documented pause.
+No execution membership moved. PGF1–9 retain their obligations here.
+The owner selected [C01](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) for study only. Require named returned scope,
+a free active slot, fresh claim checks and owner disposition before resuming 0008.

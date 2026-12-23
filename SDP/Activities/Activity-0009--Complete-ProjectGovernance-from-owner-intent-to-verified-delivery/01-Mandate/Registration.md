@@ -43,3 +43,11 @@ EVT-PM-SDP-000284 updates the active PLAN-SDP-0018. All use the shared
 creation snapshots remain as written under Activities/.sessions. The living
 documents add sequence roadmaps, milestone anchors and escaped predecessor
 links. No new execution store, Session binding or Traceability event.
+
+## Owner switch and scope extension
+
+[Request](Operations/switch-0008-0009.json) · [Receipt](Operations/switch-0008-0009-result.json) · [Scope](../Decision.md#extended-instruction--2026-12-23)
+
+The adopted store was idle. The switch committed both events atomically.
+Session 0007 is paused with 0008. No execution binding or 0018 membership
+was moved. The successor leads planning under its own registered plans.

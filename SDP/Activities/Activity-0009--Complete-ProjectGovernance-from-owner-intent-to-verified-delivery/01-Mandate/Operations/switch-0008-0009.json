@@ -1,0 +1,12 @@
+{
+  "operationId": "82d98219-c9d5-47b3-a19f-a6ca240c0474",
+  "expectedHistoryRevision": "f63465f5cc5d01062b4cd2a4af9b7302da0bcbd7f51a6f097eef2eb39c2dc3d2",
+  "activityId": "ACTIVITY-SDP-0008",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-C6B6ED077E0E47FDBB1A34A0759509F0",
+  "expectedDescriptorRevision": "25a93f98854eb00f80e8e16c7a44a1440c85e713089dad0b8751c8a592b9456a",
+  "targetActivityId": "ACTIVITY-SDP-0009",
+  "expectedTargetEventId": "EVT-ACTIVITY-SDP-741BA5AA77CF454FB533167D3DFB755D",
+  "expectedTargetDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "reason": "Session 0007 T061 records owner approval to hold 0008 and start the PG completion study C01 in Session 0028. No implementation transfer.",
+  "resumeCondition": "Owner returns a named residual obligation after 0009 relinquishes overlapping scope, the active slot is free and the adopted stores and claims have been rechecked."
+}

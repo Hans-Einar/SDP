@@ -85,6 +85,6 @@ are verified in Session0027. The earlier implementation remains completed.
 
 ## ProjectGovernance completion
 
-[Activity 0009](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md) is planned. Activity 0008 remains active.
-The [roadmap](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) records the pending transition, planned Sessions
+[Activity 0009](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Decision.md) is active for planning through design. Activity 0008 is on hold.
+The [roadmap](Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) records the approved transition, planned Sessions
 and conditional milestones. The original Session and plan remain with 0008.

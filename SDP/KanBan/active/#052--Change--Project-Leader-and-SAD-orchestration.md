@@ -528,3 +528,9 @@ does not implement this capability.
 2026-12-23T00:22:47.984775+00:00 · codex · EVT-KB-SDP-000493 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md), [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0032](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md), [PLAN-SDP-0033](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/DesignPlan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md), [PLAN-SDP-0035](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md)
 
 Reconcile T054 and later pilot evidence. Identify direct versus relayed SAD conversation, native Master dispatch, real owner decisions, design drift and model disposition. Complete admission, supervision, replan, failure recovery, integrated verification and actual owner trial through C05 and C09–C13 under PGF1–PGF9. Keep the local attention and reply path here. T055–56 used a native read-only leader and a manually relayed architect. The separate lab decision is still open.
+
+### C01 study handoff
+
+2026-12-23T01:04:26.149032+00:00 · codex · EVT-KB-SDP-000503 · [Session 0028](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md)
+
+The owner selected C01 study under PLAN-SDP-0031. Compare prior evidence and identify missing direct dialogue. Keep PLAN-SDP-0018 as the paused implementation reference.
