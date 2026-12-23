@@ -1,0 +1,112 @@
+language design-core version 0.6.
+functionality BindObservedContextReceipt.
+functionality BlockUnresolvedCoverage.
+functionality CheckProgramCompatibility.
+functionality CompileSelectedStep.
+unit ConformanceEvaluator.
+functionality EvaluateCandidateObligations.
+unit ExternalScheduler.
+functionality LimitOneEligibleAction.
+functionality ProjectBlockedReason.
+functionality ProjectGrantedRoleView.
+functionality RecheckPromotionEvidence.
+functionality ReconcileBeforeDispatch.
+functionality RecordOwnerWait.
+functionality RequireIndependentVerdict.
+functionality ResolveBoundEndpoints.
+functionality RetainOutstandingCardScope.
+unit RoleContextCompiler.
+functionality RouteArchitectDialogue.
+unit SourceFactResolver.
+unit StepProgramCompiler.
+functionality ValidateRoleLookup.
+functionality VerifyCurrentGrant.
+BindObservedContextReceipt allocated-to SdpToolHost in mode RoutineHandling.
+BindObservedContextReceipt contributes-to SessionExecution.
+BindObservedContextReceipt realizes GovernedSessionLifecycle.
+BlockUnresolvedCoverage allocated-to SdpToolHost in mode RoutineHandling.
+BlockUnresolvedCoverage contributes-to SessionExecution.
+BlockUnresolvedCoverage realizes GovernedSessionLifecycle.
+CheckProgramCompatibility allocated-to SdpToolHost in mode RoutineHandling.
+CheckProgramCompatibility contributes-to SessionExecution.
+CheckProgramCompatibility realizes GovernedSessionLifecycle.
+CompileSelectedStep allocated-to SdpToolHost in mode RoutineHandling.
+CompileSelectedStep contributes-to SessionExecution.
+CompileSelectedStep realizes GovernedSessionLifecycle.
+ConformanceEvaluator owns EvaluateCandidateObligations.
+EvaluateCandidateObligations allocated-to SdpToolHost in mode RoutineHandling.
+EvaluateCandidateObligations contributes-to SessionExecution.
+EvaluateCandidateObligations realizes GovernedSessionLifecycle.
+HostActionGateway owns BindObservedContextReceipt.
+HostActionGateway owns RouteArchitectDialogue.
+KanBanTransitionPlanner owns RetainOutstandingCardScope.
+LimitOneEligibleAction allocated-to SdpToolHost in mode RoutineHandling.
+LimitOneEligibleAction contributes-to SessionExecution.
+LimitOneEligibleAction realizes GovernedSessionLifecycle.
+ModelGateAdapter owns RecheckPromotionEvidence.
+ObservationProjector owns ProjectBlockedReason.
+ProjectBlockedReason allocated-to SdpToolHost in mode RoutineHandling.
+ProjectBlockedReason contributes-to SessionExecution.
+ProjectBlockedReason realizes GovernedSessionLifecycle.
+ProjectGrantedRoleView allocated-to SdpToolHost in mode RoutineHandling.
+ProjectGrantedRoleView contributes-to SessionExecution.
+ProjectGrantedRoleView realizes GovernedSessionLifecycle.
+RecheckPromotionEvidence allocated-to SdpToolHost in mode RoutineHandling.
+RecheckPromotionEvidence contributes-to SessionExecution.
+RecheckPromotionEvidence realizes GovernedSessionLifecycle.
+ReconcileBeforeDispatch allocated-to SdpToolHost in mode RoutineHandling.
+ReconcileBeforeDispatch contributes-to SessionExecution.
+ReconcileBeforeDispatch realizes GovernedSessionLifecycle.
+RecordOwnerWait allocated-to SdpToolHost in mode RoutineHandling.
+RecordOwnerWait contributes-to SessionExecution.
+RecordOwnerWait realizes GovernedSessionLifecycle.
+RequireIndependentVerdict allocated-to SdpToolHost in mode RoutineHandling.
+RequireIndependentVerdict contributes-to SessionExecution.
+RequireIndependentVerdict realizes GovernedSessionLifecycle.
+ResolveBoundEndpoints allocated-to SdpToolHost in mode RoutineHandling.
+ResolveBoundEndpoints contributes-to SessionExecution.
+ResolveBoundEndpoints realizes GovernedSessionLifecycle.
+RetainOutstandingCardScope allocated-to SdpToolHost in mode RoutineHandling.
+RetainOutstandingCardScope contributes-to SessionExecution.
+RetainOutstandingCardScope realizes GovernedSessionLifecycle.
+RoleContextCompiler owns ProjectGrantedRoleView.
+RouteArchitectDialogue allocated-to SdpToolHost in mode RoutineHandling.
+RouteArchitectDialogue contributes-to SessionExecution.
+RouteArchitectDialogue realizes GovernedSessionLifecycle.
+SdpToolHost contains ConformanceEvaluator.
+SdpToolHost contains RoleContextCompiler.
+SdpToolHost contains SourceFactResolver.
+SdpToolHost contains StepProgramCompiler.
+SessionCoordinator owns BlockUnresolvedCoverage.
+SessionCoordinator owns CheckProgramCompatibility.
+SessionCoordinator owns LimitOneEligibleAction.
+SessionCoordinator owns ReconcileBeforeDispatch.
+SessionCoordinator owns RecordOwnerWait.
+SessionCoordinator owns RequireIndependentVerdict.
+SessionCoordinator owns ValidateRoleLookup.
+SessionCoordinator owns VerifyCurrentGrant.
+SessionWorkflowDelivery addresses BindObservedContextReceipt.
+SessionWorkflowDelivery addresses BlockUnresolvedCoverage.
+SessionWorkflowDelivery addresses CheckProgramCompatibility.
+SessionWorkflowDelivery addresses CompileSelectedStep.
+SessionWorkflowDelivery addresses EvaluateCandidateObligations.
+SessionWorkflowDelivery addresses LimitOneEligibleAction.
+SessionWorkflowDelivery addresses ProjectBlockedReason.
+SessionWorkflowDelivery addresses ProjectGrantedRoleView.
+SessionWorkflowDelivery addresses RecheckPromotionEvidence.
+SessionWorkflowDelivery addresses ReconcileBeforeDispatch.
+SessionWorkflowDelivery addresses RecordOwnerWait.
+SessionWorkflowDelivery addresses RequireIndependentVerdict.
+SessionWorkflowDelivery addresses ResolveBoundEndpoints.
+SessionWorkflowDelivery addresses RetainOutstandingCardScope.
+SessionWorkflowDelivery addresses RouteArchitectDialogue.
+SessionWorkflowDelivery addresses ValidateRoleLookup.
+SessionWorkflowDelivery addresses VerifyCurrentGrant.
+SourceFactResolver owns ResolveBoundEndpoints.
+StepProgramCompiler owns CompileSelectedStep.
+ValidateRoleLookup allocated-to SdpToolHost in mode RoutineHandling.
+ValidateRoleLookup contributes-to SessionExecution.
+ValidateRoleLookup realizes GovernedSessionLifecycle.
+VerifyCurrentGrant allocated-to SdpToolHost in mode RoutineHandling.
+VerifyCurrentGrant contributes-to SessionExecution.
+VerifyCurrentGrant realizes GovernedSessionLifecycle.
