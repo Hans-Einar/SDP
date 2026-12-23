@@ -1,0 +1,41 @@
+{
+  "operationId": "802f057d-05d1-4e63-80ee-b403aabc5459",
+  "expectedHistoryRevision": "78f7865e04879e43e10e56281df38298c2b2d84c63db6a1563187f55014bc9e7",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-E36E3078DA7F40329A09BEBE464E2F78",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C09 Typed execution and unattended progress",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Only selected step compiler, controller and operator entry. Write the transition and retry table with one receipt per effect. Show CLI and MCP see the same wait. No daemon or timer installation. An uncertain live effect forces reconcile or owner attention. Never relaunch merely because a lease expired. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C09 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0034",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C09-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C09-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C09-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0035",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0035--C08-Context-compiler-and-agent-delivery.md"
+  }
+}

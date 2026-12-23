@@ -115,3 +115,5 @@ instructions and 64 KiB of first-page text as hypotheses only. Set thresholds
 before testing. Split the assignment if a mandatory constraint would be omitted.
 
 [Role views and failure examples](Examples.md) · [Earlier context study](../../../02--Requirements/BlueprintContext/Compiled-Context-Study.md) · [Adapter options](../../../04--Design/SDPTool/ProjectGovernance/Execution-and-Remote-Adapters.md)
+
+This input snapshot predates the authorized study. See [measured findings](Findings.md) for the later isolated tool comparison and [model evidence](../04-Design/Model-evidence.md) for the new WORK.

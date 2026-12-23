@@ -81,3 +81,20 @@ No product or pilot edits. Source contributions retained under the
 Validated SessionLifecycle WORK 00005 and produced a diagnostic Blueprint against the preserved 00004 design. M3 includes the review walkthrough. No owner acceptance or implementation authorization has been recorded. The next draft may use this input provisionally.
 A change reopens affected downstream checks. No approval, implementation
 grant or automatic advancement is implied.
+
+### C04-M3 implementation planning
+
+Registered [C05–C11 with milestone and predecessor references](../05-Implementation/Session-plans.md).
+Keep C12–13 conditional. The owner requested an external ChatGPT review.
+Await requirements, architecture and design disposition before selecting
+any implementation work. Pilot scope and approval remain separate.
+
+EVT-KB-SDP-000511 moves KB052 to gate-review for the specific [review package](../Review.md).
+The implementation-plan proposals remain conditional. Next record owner
+feedback against these pins, amend affected documents and WORK if needed,
+and reconcile Activity membership before any execution decision.
+
+Final preparation. Verified clean WORK status, management and Toolkit
+checks, the Activity catalog, all snapshots, new predecessor and operation
+pins, lifecycle holds and working links. A separate review export includes
+the generated views and Blueprint. No external upload or product execution.

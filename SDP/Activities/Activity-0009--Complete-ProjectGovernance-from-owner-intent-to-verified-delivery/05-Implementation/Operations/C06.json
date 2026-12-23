@@ -1,0 +1,41 @@
+{
+  "operationId": "91adedd3-ec4e-44f3-8e5d-c0224e5d7aa8",
+  "expectedHistoryRevision": "826056d4b595773844839bbb5fc745d2f19e14080c0e5d226f9047a698178698",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-E6AB51A3882547F98E5E51CB3A99559C",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C06 Source facts and binding resolution",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Only selected adapter and fixture paths. Record source manifests, per-variant symbol differences, unsupported edges and independent repeat digests. Keep raw indexes out of the repository. Unknown build context or unsupported dynamic edge stays unresolved. Never infer identity from a filename or similar spelling alone. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C06 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0034",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C06-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C06-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C06-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0032",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0032--C05-Native-handoff-and-first-vertical-slice.md"
+  }
+}

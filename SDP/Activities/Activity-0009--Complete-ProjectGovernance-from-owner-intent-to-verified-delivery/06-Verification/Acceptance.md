@@ -1,6 +1,8 @@
-# PG completion register · T060
+# PG completion register · T060 baseline and C04 review
 
 [Roadmap](../Roadmap.md) · [Card decisions](../01-Mandate/Cards.md) · [Baseline](../02-Study/Baseline.md) · [Original predicates](../../../04--Design/SDPTool/ProjectGovernance/Acceptance.md) · [Evidence index through T056](../../../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md)
+
+The [requirements delta](../03-Requirements/Requirements.md) assigns stable draft references to X01–12. [Model evidence](../04-Design/Model-evidence.md) supports X01 at structural scope only. [C01](../02-Study/Findings.md) demonstrates an index limitation. Neither proves a product case.
 
 One lead milestone owns each open result. The other contributions supply inputs.
 [PLAN-SDP-0018](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md) retains the PGF decisions. C12 verifies
@@ -67,8 +69,7 @@ consultation by relay. Replaying that registration in T060 adds no execution pro
 
 ## Proposed additions
 
-X labels are provisional. At C02 assign requirement and case identities only
-to selected extensions and retain this mapping for decisions to defer or reject.
+X labels are provisional. C02 assigned draft requirement IDs. Confirm permanent case identities on owner selection and retain the mapping for deferrals.
 The status concerns the proposed combined proof. ModelGovernance already covers
 bounded ancestry, validation and conflict checks. The broader KB059 hold survives.
 

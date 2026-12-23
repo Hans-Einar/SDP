@@ -1,0 +1,41 @@
+{
+  "operationId": "e6ab51a3-8825-47f9-8e5e-51cb3a99559c",
+  "expectedHistoryRevision": "5280bf93172ad82271dfedffde8c2cf1c989571201a54767941866cdf6529fc8",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-82D98219C9D547B3A19FA6CA240C0474-TARGET",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C05 Native handoff and first vertical slice",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Extend PGF2-C1, PGF3-C1 and PGF4-C1. Use only selected controller and Session paths. Keep a redacted journey report under 05-Implementation. Private lab evidence stays with its owner. Block a stale approval and record any manual relay. A manual relay cannot pass direct-role acceptance. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C05 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0018",
+    "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C05-M1",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C05-M2",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C05-M3",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0031",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0031--C04-Detailed-design-and-governed-SDL-delta.md"
+  }
+}

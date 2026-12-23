@@ -1,0 +1,41 @@
+{
+  "operationId": "02f6ce76-9c6a-4f5c-838e-4d5303c22d81",
+  "expectedHistoryRevision": "ca9a5cc96008a3e0dc541abca4011a00a2f28a3221f7a2236f4114c7da9383d5",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-91ADEDD3EC4E44F38E5DC0224E5D7AA8",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C07 Model-to-code conformance",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Only selected checks and fixtures. Record binding, candidate and oracle digests with independent structural and behavioral verdicts for both faults and the repair. Report unknown coverage, contradictory evidence and unsupported checks separately. Escalate instead of weakening a required check. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C07 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0034",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C07-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C07-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C07-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0033",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0033--C06-Source-facts-and-binding-resolution.md"
+  }
+}

@@ -1,6 +1,6 @@
 # ACTIVITY-SDP-0009 · Complete ProjectGovernance from owner intent to verified delivery
 
-**Active for design and implementation planning** · [First decision](Decision.md) · [Session roadmap](Roadmap.md) · [Current study](02-Study/Baseline.md) · [Acceptance register](06-Verification/Acceptance.md) · [Board reconciliation](01-Mandate/Cards.md) · [Operation receipts](01-Mandate/Registration.md)
+**[Review the PG design and implementation plans](Review.md)** · [Authority and limits](Decision.md) · [Session roadmap](Roadmap.md) · [Current study](02-Study/Baseline.md) · [Acceptance register](06-Verification/Acceptance.md) · [Board reconciliation](01-Mandate/Cards.md) · [Operation receipts](01-Mandate/Registration.md)
 
 This directory gathers documents for one change effort. Read
 [01-Mandate/Mandate.md](01-Mandate/Mandate.md) for its need, scope and desired outcome.

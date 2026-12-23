@@ -5,7 +5,7 @@
 | id | KB-SDP-052 |
 | project | SDP |
 | type | Change |
-| CardState | in-progress |
+| CardState | gate-review |
 | created | 2026-10-09T12:08:50.581137+00:00 |
 | source | Owner Session0011 T004 role definition and T005 KanBan handoff request |
 | Systems | SDPTOOL |
@@ -534,3 +534,11 @@ Reconcile T054 and later pilot evidence. Identify direct versus relayed SAD conv
 2026-12-23T01:04:26.149032+00:00 · codex · EVT-KB-SDP-000503 · [Session 0028](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md)
 
 The owner selected C01 study under PLAN-SDP-0031. Compare prior evidence and identify missing direct dialogue. Keep PLAN-SDP-0018 as the paused implementation reference.
+
+2026-12-23T01:17:36.665916+00:00 · codex · EVT-KB-SDP-000507 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Session-plans.md)
+
+C01 study delivered. C02–04 drafts and seven implementation Session plans await review. Pilot approval and direct SAD dispatch remain open.
+
+2026-12-23T01:18:19.837871+00:00 · codex · EVT-KB-SDP-000511 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Review.md)
+
+in-progress → gate-review for the exact PG design package and seven planned implementation Sessions. Request owner approval, changes or rejection after external review. No product work selected.

@@ -1,0 +1,41 @@
+{
+  "operationId": "644188dc-6818-411b-8870-4727a3e64ebf",
+  "expectedHistoryRevision": "ccb4ff4dcf305710bd4f46dd3569f0a7e5ca068789a303dd35eebebb5044790c",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-802F057D05D14E6380EEB403AABC5459",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C10 Admission, concurrency and migration",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Extend PGF1-C2 and PGF2-C1. Limit writes to admitted service and fixture scopes. Record card, claim, model, Session and plan comparisons with the refused third grant and preserved successor scope. Quiesce or reconcile uncertain assignments before transfer. Preserve unresolved work and partial cards. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C10 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0018",
+    "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C10-M1",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C10-M2",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0018:C10-M3",
+      "path": "05--Implementation/SDPTool/ProjectGovernance/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0036",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0036--C09-Typed-execution-and-unattended-progress.md"
+  }
+}

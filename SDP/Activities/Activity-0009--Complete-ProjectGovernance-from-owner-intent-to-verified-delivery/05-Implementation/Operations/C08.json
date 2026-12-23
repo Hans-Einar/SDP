@@ -1,0 +1,41 @@
+{
+  "operationId": "e36e3078-da7f-4032-9a09-bebe464e2f78",
+  "expectedHistoryRevision": "1096ad98c59a5585f461a8e8b34d4ace757f38cd66e643061f0964522d91ea58",
+  "activityId": "ACTIVITY-SDP-0009",
+  "expectedActivityEventId": "EVT-ACTIVITY-SDP-02F6CE769C6A4F5C838E4D5303C22D81",
+  "expectedDescriptorRevision": "f2cf5a4ac391903e7e09c380ee929d93340636c96087a0eddf06158ac047c786",
+  "title": "C08 Context compiler and agent delivery",
+  "phase": "05-Implementation",
+  "phaseContributions": [
+    "05-Implementation"
+  ],
+  "objective": "Only selected context and launch paths after a scoped hold decision. Record a redacted receipt per Project Leader, SAD, Master, Worker and reviewer. A role swap must invalidate the grant and view. Verify the actual first prompt and scoped MCP lookup. Required material over budget blocks dispatch or prompts subdivision. Optional overflow uses named expansion handles. Never silently trim a guard. Planning only. Await explicit design acceptance, scope reconciliation and a separate execution grant.",
+  "reason": "Session 0028 T001 records the owner request for implementation Session plans. Register C08 without dispatch, execution membership transfer or plan activation.",
+  "plan": {
+    "role": "plan",
+    "id": "PLAN-SDP-0034",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+  },
+  "milestoneRefs": [
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C08-M1",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C08-M2",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    },
+    {
+      "role": "milestone",
+      "id": "PLAN-SDP-0034:C08-M3",
+      "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md"
+    }
+  ],
+  "predecessor": {
+    "role": "predecessor",
+    "id": "SESSION-SDP-0034",
+    "path": "Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-#0034--C07-Model-to-code-conformance.md"
+  }
+}

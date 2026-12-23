@@ -1542,3 +1542,7 @@ EVT-PM-SDP-000286 · [Handoff](../../../Sessions/session-%230007--Project_govern
 No execution membership moved. PGF1–9 retain their obligations here.
 The owner selected [C01](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) for study only. Require named returned scope,
 a free active slot, fresh claim checks and owner disposition before resuming 0008.
+
+## Implementation planning under 0009
+
+EVT-PM-SDP-000292 · [Planning documents for C05, C10 and C11](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Session-plans.md). No execution transfer. Retain the T061 pause.

@@ -129,3 +129,7 @@ Only selected step compiler, controller and operator entry. Write the transition
 **Repeat and recover.** Demonstrate concurrent triggers, repeated no-op, iteration/time limits, no eligible work, lost response and restart. Deliver an operator recipe and a truthful next-action view. Record any unsupported launcher separately.
 
 **Stop or recover.** An uncertain live effect forces reconcile or owner attention. Never relaunch merely because a lease expired.
+
+## Planned Sessions
+
+EVT-PM-SDP-000291 · [Registration, per-Session controls and dependencies](Session-plans.md). All milestones remain pending.
