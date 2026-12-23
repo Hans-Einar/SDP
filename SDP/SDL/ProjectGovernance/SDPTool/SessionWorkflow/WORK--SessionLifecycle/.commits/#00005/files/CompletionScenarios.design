@@ -1,0 +1,160 @@
+language design-core version 0.6.
+scenario ChangedCandidatePreventsPromotion.
+scenario CheckedRepairReturnsForReview.
+scenario DeliverScopedAssignment.
+scenario ForbiddenDirectCallRequiresRework.
+scenario LeaderRequestsArchitectInput.
+scenario MissingProductionBindingStopsWork.
+scenario OwnerRejectsProposedDesign.
+scenario OwnerResumesAfterInterruption.
+scenario ReceiptMismatchBlocksContinuation.
+scenario ScheduleOneGrantedAction.
+scenario ScheduledOwnerWait.
+scenario SchedulerFindsUnknownAttempt.
+scenario StaleApprovalPreventsDispatch.
+ChangedCandidatePreventsPromotion exercises ExecuteCardDerivedSession.
+ChangedCandidatePreventsPromotion has completeness = closed.
+ChangedCandidatePreventsPromotion illustrates SessionWorkflowDelivery.
+ChangedCandidatePreventsPromotion runs-in RoutineHandling.
+ChangedCandidatePreventsPromotion step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+ChangedCandidatePreventsPromotion step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+ChangedCandidatePreventsPromotion step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+ChangedCandidatePreventsPromotion step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+ChangedCandidatePreventsPromotion step 5 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 4.
+ChangedCandidatePreventsPromotion step 6 sends CheckBoundCandidate from SessionCoordinator to ConformanceEvaluator via CandidateChecks.
+ChangedCandidatePreventsPromotion step 7 sends CandidateEvaluated from ConformanceEvaluator to SessionCoordinator via CandidateChecks reply-to 6.
+ChangedCandidatePreventsPromotion step 8 sends WorkflowBlocked from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+CheckedRepairReturnsForReview exercises ExecuteCardDerivedSession.
+CheckedRepairReturnsForReview has completeness = closed.
+CheckedRepairReturnsForReview illustrates SessionWorkflowDelivery.
+CheckedRepairReturnsForReview runs-in RoutineHandling.
+CheckedRepairReturnsForReview step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+CheckedRepairReturnsForReview step 2 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+CheckedRepairReturnsForReview step 3 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 2.
+CheckedRepairReturnsForReview step 4 sends CheckBoundCandidate from SessionCoordinator to ConformanceEvaluator via CandidateChecks.
+CheckedRepairReturnsForReview step 5 sends CandidateEvaluated from ConformanceEvaluator to SessionCoordinator via CandidateChecks reply-to 4.
+CheckedRepairReturnsForReview step 6 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+CheckedRepairReturnsForReview step 7 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 6.
+CheckedRepairReturnsForReview step 8 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+DeliverScopedAssignment exercises ExecuteCardDerivedSession.
+DeliverScopedAssignment has completeness = closed.
+DeliverScopedAssignment illustrates SessionWorkflowDelivery.
+DeliverScopedAssignment runs-in RoutineHandling.
+DeliverScopedAssignment step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+DeliverScopedAssignment step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+DeliverScopedAssignment step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.
+DeliverScopedAssignment step 12 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
+DeliverScopedAssignment step 13 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 12.
+DeliverScopedAssignment step 14 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+DeliverScopedAssignment step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+DeliverScopedAssignment step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+DeliverScopedAssignment step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+DeliverScopedAssignment step 5 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 4.
+DeliverScopedAssignment step 6 sends ProjectSelectedStep from SessionCoordinator to StepProgramCompiler via ProgramQueries.
+DeliverScopedAssignment step 7 sends ProgramInspected from StepProgramCompiler to SessionCoordinator via ProgramQueries reply-to 6.
+DeliverScopedAssignment step 8 sends ProjectAgentPage from SessionCoordinator to RoleContextCompiler via RoleQueries.
+DeliverScopedAssignment step 9 sends AgentPagePrepared from RoleContextCompiler to SessionCoordinator via RoleQueries reply-to 8.
+ForbiddenDirectCallRequiresRework exercises ExecuteCardDerivedSession.
+ForbiddenDirectCallRequiresRework has completeness = closed.
+ForbiddenDirectCallRequiresRework illustrates SessionWorkflowDelivery.
+ForbiddenDirectCallRequiresRework runs-in RoutineHandling.
+ForbiddenDirectCallRequiresRework step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+ForbiddenDirectCallRequiresRework step 2 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+ForbiddenDirectCallRequiresRework step 3 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 2.
+ForbiddenDirectCallRequiresRework step 4 sends CheckBoundCandidate from SessionCoordinator to ConformanceEvaluator via CandidateChecks.
+ForbiddenDirectCallRequiresRework step 5 sends CandidateEvaluated from ConformanceEvaluator to SessionCoordinator via CandidateChecks reply-to 4.
+ForbiddenDirectCallRequiresRework step 6 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ForbiddenDirectCallRequiresRework step 7 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 6.
+ForbiddenDirectCallRequiresRework step 8 sends WorkflowBlocked from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+LeaderRequestsArchitectInput exercises ExecuteCardDerivedSession.
+LeaderRequestsArchitectInput has completeness = closed.
+LeaderRequestsArchitectInput illustrates SessionWorkflowDelivery.
+LeaderRequestsArchitectInput runs-in RoutineHandling.
+LeaderRequestsArchitectInput step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+LeaderRequestsArchitectInput step 2 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+LeaderRequestsArchitectInput step 3 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 2.
+LeaderRequestsArchitectInput step 4 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.
+LeaderRequestsArchitectInput step 5 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 4.
+LeaderRequestsArchitectInput step 6 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+MissingProductionBindingStopsWork exercises ExecuteCardDerivedSession.
+MissingProductionBindingStopsWork has completeness = closed.
+MissingProductionBindingStopsWork illustrates SessionWorkflowDelivery.
+MissingProductionBindingStopsWork runs-in RoutineHandling.
+MissingProductionBindingStopsWork step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+MissingProductionBindingStopsWork step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+MissingProductionBindingStopsWork step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+MissingProductionBindingStopsWork step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+MissingProductionBindingStopsWork step 5 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 4.
+MissingProductionBindingStopsWork step 6 sends WorkflowBlocked from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+OwnerRejectsProposedDesign exercises ExecuteCardDerivedSession.
+OwnerRejectsProposedDesign has completeness = closed.
+OwnerRejectsProposedDesign illustrates SessionWorkflowDelivery.
+OwnerRejectsProposedDesign runs-in RoutineHandling.
+OwnerRejectsProposedDesign step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+OwnerRejectsProposedDesign step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+OwnerRejectsProposedDesign step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+OwnerRejectsProposedDesign step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+OwnerRejectsProposedDesign step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.
+OwnerRejectsProposedDesign step 6 sends WorkflowBlocked from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+OwnerResumesAfterInterruption exercises ExecuteCardDerivedSession.
+OwnerResumesAfterInterruption has completeness = closed.
+OwnerResumesAfterInterruption illustrates SessionWorkflowDelivery.
+OwnerResumesAfterInterruption runs-in RoutineHandling.
+OwnerResumesAfterInterruption step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+OwnerResumesAfterInterruption step 2 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
+OwnerResumesAfterInterruption step 3 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 2.
+OwnerResumesAfterInterruption step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+OwnerResumesAfterInterruption step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.
+OwnerResumesAfterInterruption step 6 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+ReceiptMismatchBlocksContinuation exercises ExecuteCardDerivedSession.
+ReceiptMismatchBlocksContinuation has completeness = closed.
+ReceiptMismatchBlocksContinuation illustrates SessionWorkflowDelivery.
+ReceiptMismatchBlocksContinuation runs-in RoutineHandling.
+ReceiptMismatchBlocksContinuation step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+ReceiptMismatchBlocksContinuation step 2 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
+ReceiptMismatchBlocksContinuation step 3 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 2.
+ReceiptMismatchBlocksContinuation step 4 sends WorkflowBlocked from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+ScheduleOneGrantedAction exercises ExecuteCardDerivedSession.
+ScheduleOneGrantedAction has completeness = closed.
+ScheduleOneGrantedAction illustrates SessionWorkflowDelivery.
+ScheduleOneGrantedAction runs-in RoutineHandling.
+ScheduleOneGrantedAction step 1 sends InspectEligibleAction from ExternalScheduler to SessionCoordinator via ScheduledPass.
+ScheduleOneGrantedAction step 10 sends ProjectAgentPage from SessionCoordinator to RoleContextCompiler via RoleQueries.
+ScheduleOneGrantedAction step 11 sends AgentPagePrepared from RoleContextCompiler to SessionCoordinator via RoleQueries reply-to 10.
+ScheduleOneGrantedAction step 12 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ScheduleOneGrantedAction step 13 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 12.
+ScheduleOneGrantedAction step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
+ScheduleOneGrantedAction step 15 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.
+ScheduleOneGrantedAction step 16 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.
+ScheduleOneGrantedAction step 2 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
+ScheduleOneGrantedAction step 3 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 2.
+ScheduleOneGrantedAction step 4 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+ScheduleOneGrantedAction step 5 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 4.
+ScheduleOneGrantedAction step 6 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+ScheduleOneGrantedAction step 7 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 6.
+ScheduleOneGrantedAction step 8 sends ProjectSelectedStep from SessionCoordinator to StepProgramCompiler via ProgramQueries.
+ScheduleOneGrantedAction step 9 sends ProgramInspected from StepProgramCompiler to SessionCoordinator via ProgramQueries reply-to 8.
+ScheduledOwnerWait exercises ExecuteCardDerivedSession.
+ScheduledOwnerWait has completeness = closed.
+ScheduledOwnerWait illustrates SessionWorkflowDelivery.
+ScheduledOwnerWait runs-in RoutineHandling.
+ScheduledOwnerWait step 1 sends InspectEligibleAction from ExternalScheduler to SessionCoordinator via ScheduledPass.
+ScheduledOwnerWait step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+ScheduledOwnerWait step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+ScheduledOwnerWait step 4 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.
+SchedulerFindsUnknownAttempt exercises ExecuteCardDerivedSession.
+SchedulerFindsUnknownAttempt has completeness = closed.
+SchedulerFindsUnknownAttempt illustrates SessionWorkflowDelivery.
+SchedulerFindsUnknownAttempt runs-in RoutineHandling.
+SchedulerFindsUnknownAttempt step 1 sends InspectEligibleAction from ExternalScheduler to SessionCoordinator via ScheduledPass.
+SchedulerFindsUnknownAttempt step 2 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
+SchedulerFindsUnknownAttempt step 3 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 2.
+SchedulerFindsUnknownAttempt step 4 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.
+StaleApprovalPreventsDispatch exercises ExecuteCardDerivedSession.
+StaleApprovalPreventsDispatch has completeness = closed.
+StaleApprovalPreventsDispatch illustrates SessionWorkflowDelivery.
+StaleApprovalPreventsDispatch runs-in RoutineHandling.
+StaleApprovalPreventsDispatch step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+StaleApprovalPreventsDispatch step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+StaleApprovalPreventsDispatch step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+StaleApprovalPreventsDispatch step 4 sends WorkflowBlocked from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.

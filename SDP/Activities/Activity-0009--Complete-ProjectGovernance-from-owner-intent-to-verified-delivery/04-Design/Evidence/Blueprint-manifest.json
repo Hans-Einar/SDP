@@ -1,0 +1,32 @@
+{
+  "version": "sdp-blueprint/1",
+  "revision": "1ba183dc248a37bcc6fb044c931358b3ef593939f3d74e3c2697665595daf254",
+  "renderer": "",
+  "diagrams": null,
+  "facts": null,
+  "model_gaps": null,
+  "outputs": {
+    "assignment.json": "51e7ba514b788465ab1bc9069fb04241b72418bc9993fb83022772f49d495dfd",
+    "blueprint.json": "eed73a31f697631d86cf9b0228f723d358228c6eea042798f4a06c7469708ef2",
+    "changes.md": "e661719c4f300dd9a19f37cd2965bc5c644fe17cb45389f3e3bd32dce6814eaf",
+    "changes.mmd": "1fbc75432a58d158cf6f8f26e873a4a679d965aebf71d696bdf62c94f4c22729",
+    "context.md": "b2175c6534b5255157537ceed55e121748bc6198cfe216dbeb2905da6c415f85",
+    "context.mmd": "ce213c99cff90a613ef4d29f7c7435f49018723bc832114629375048bf857cf2",
+    "evidence.md": "c9265f842b091baec9dc3d9d958ed61c63bacf43bb16c23774b6e1cf3c6ed804",
+    "index.md": "70f89f25bffb4fb932fce99205380135f2ad6dd34bff50d03f9ff8e7da50f963",
+    "obligations.md": "e48d6cf3b399687fa8f5ec197680d1847b32131c1a69aa5d9e6f78d81cea7e18",
+    "sources/NOW/Contracts.design": "b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072",
+    "sources/NOW/DesignGate.design": "8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64",
+    "sources/NOW/Foundation.design": "b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc",
+    "sources/NOW/System.design": "c92607cb3cfe7a835e371c8f8ca3c659588cbf78d75dafd9829ddd4bcb227eeb",
+    "sources/NOW/Workflow.design": "cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38",
+    "sources/TARGET/Completion.design": "01e4c4be396603d15602b0c5773f40114ea3ddd33794e50a8de09880fc839d1a",
+    "sources/TARGET/CompletionContracts.design": "e3734edba5cd547f27248ea8dbac5e39e3baece7a29f58bf5b068d8a6a76da5f",
+    "sources/TARGET/CompletionScenarios.design": "8d3c542a3f10033cbadea217646e06bbf3bf2ec82a15224ec83659787f1537cc",
+    "sources/TARGET/Contracts.design": "b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072",
+    "sources/TARGET/DesignGate.design": "8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64",
+    "sources/TARGET/Foundation.design": "b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc",
+    "sources/TARGET/System.design": "c3bfc575eae8fb468880020b7fdfde8f2ea253ab71a3bb29a14feccc2edea21d",
+    "sources/TARGET/Workflow.design": "cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38"
+  }
+}

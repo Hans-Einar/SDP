@@ -2,30 +2,29 @@
 
 ## Session roadmap
 
-T060 registration only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C03 before selecting M1.
-Sequence only. Equal slots show order without estimates.
+T001 · 2026-12-23. The owner selected drafting through implementation planning.
+Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
 gantt
     title C04 sequence only
     dateFormat YYYY-MM-DD
     section 04-Design
-    PLANNED Establish ancestry :m1,2000-01-01,1d
-    PLANNED Model change :m2,after m1,1d
-    PLANNED Review exact design :m3,after m2,1d
+    COMPLETED Establish ancestry :done,m1,2000-01-01,1d
+    COMPLETED Model change :done,m2,after m1,1d
+    WAITING Review exact design :m3,after m2,1d
 ```
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C04-M1](../04-Design/DesignPlan.md#c04-m1) | Establish ancestry | C03 | Pending |
-| planned | [C04-M2](../04-Design/DesignPlan.md#c04-m2) | Model change | M1 | Pending |
-| planned | [C04-M3](../04-Design/DesignPlan.md#c04-m3) | Review exact design | M2 | Pending |
+| completed | [C04-M1](../04-Design/DesignPlan.md#c04-m1) | Establish ancestry | C03 draft | [Design](../04-Design/Design.md) · Ancestry recorded |
+| completed | [C04-M2](../04-Design/DesignPlan.md#c04-m2) | Model change | M1 | [Design](../04-Design/Design.md) · Validated SDL |
+| waiting | [C04-M3](../04-Design/DesignPlan.md#c04-m3) | Review exact design | M2 | [Design](../04-Design/Design.md) · Owner review outstanding |
 
 | Field | Value |
 | --- | --- |
 | Session reference | SESSION-SDP-0031 |
-| Status | planned |
+| Status | active |
 | Primary card | [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) |
 | Snapshot date | 2026-12-23 |
 | Activity | ACTIVITY-SDP-0009 |
@@ -52,7 +51,7 @@ Write design records here. Model changes require separate grants in canonical SD
 SAD with model custodian leads the [written plan](../04-Design/DesignPlan.md#c04). Follow the
 [baseline](../02-Study/Baseline.md), [case register](../06-Verification/Acceptance.md) and
 [handoff rules](../Roadmap.md#handoff). Preserve the separate pilot decision.
-Planning permits no code edits or model mutation.
+Production edits are excluded. Only C04 may update the specifically authorized SDL WORK.
 
 | Contribution | Initial card state | Intended result |
 | --- | --- | --- |
@@ -65,7 +64,20 @@ Planning permits no code edits or model mutation.
 | [KB-SDP-070](../../../KanBan/backlog/%23070--Proposal--Headless-PG-progression.md) | backlog | Review exact design within the linked scope |
 | [KB-SDP-059](../../../KanBan/onHold/%23059--Proposal--Compiled-model-code-and-runtime-context.md) | onHold | Review exact design within the linked scope |
 
-The plan document is ready for discussion and its lifecycle is planned.
+Plan active for review preparation. Approval remains open.
 Record actual results and open obligations before handoff to [C05](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05).
 First recheck the predecessor, scope and approvals. Preserve the
 [creation snapshot](../../.sessions/2a4546042d4c6e74b288d476184152be4a3bf102df5595db27dfb20810d334dd.md).
+
+## T001 — Draft for owner review
+
+2026-12-23. The owner authorized preparation through design and
+implementation planning for review. Applied SDP, Project Leader 1.1.0,
+Planning, Architect and Traceability. One writer under
+[the scope check](session-%230028--C01-Study-and-owner-led-baseline.md#extended-owner-authority-and-concurrent-work-check).
+No product or pilot edits. Source contributions retained under the
+[card map](../01-Mandate/Cards.md). EVT-PM-SDP-000290 records the plan action.
+
+Validated SessionLifecycle WORK 00005 and produced a diagnostic Blueprint against the preserved 00004 design. M3 includes the review walkthrough. No owner acceptance or implementation authorization has been recorded. The next draft may use this input provisionally.
+A change reopens affected downstream checks. No approval, implementation
+grant or automatic advancement is implied.

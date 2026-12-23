@@ -1,0 +1,20 @@
+author: warloc
+artifactName: SessionLifecycle
+id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00005
+parents:
+    - 29973936-d34d-4751-b15a-66c2d0f64a2b:00004
+kind: commit
+message: C04-M2 Model typed Session projections, conformance checks, role delivery and headless recovery
+recordedAt: "2026-12-23T01:11:19.05869856Z"
+sourceDigest: b4b3a440d1b4d32810b06db049a210567c52ac881eb284199cbb494887722879
+inventory:
+    Completion.design: 01e4c4be396603d15602b0c5773f40114ea3ddd33794e50a8de09880fc839d1a
+    CompletionContracts.design: e3734edba5cd547f27248ea8dbac5e39e3baece7a29f58bf5b068d8a6a76da5f
+    CompletionScenarios.design: 8d3c542a3f10033cbadea217646e06bbf3bf2ec82a15224ec83659787f1537cc
+    Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+    DesignGate.design: 8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64
+    Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+    System.design: c3bfc575eae8fb468880020b7fdfde8f2ea253ab71a3bb29a14feccc2edea21d
+    Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+deleted: []
+payload: .commits/#00005

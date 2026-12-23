@@ -5,3 +5,5 @@ This phase contains the Activity's relevant records and references. Readiness fo
 [ArchitecturePlan](ArchitecturePlan.md) · [DesignPlan](DesignPlan.md) · [SDPTool architecture](../../../03--Architecture/SDPTool.md) · [Attention boundary](../../../03--Architecture/ProjectGovernance/Attention-and-Remote-Coordination.md) · [PG design](../../../04--Design/SDPTool/ProjectGovernance/Design.md) · [SDL sources](../../../SDL/ProjectGovernance/SDPTool/README.md)
 
 [Architecture](Architecture.md)
+
+[Design](Design.md)

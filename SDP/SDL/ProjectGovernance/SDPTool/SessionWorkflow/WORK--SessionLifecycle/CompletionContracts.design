@@ -1,0 +1,401 @@
+language design-core version 0.6.
+message AgentPagePrepared.
+contract AgentPagePreparedBody.
+field AgentPagePreparedBodyHandles.
+field AgentPagePreparedBodyOmissions.
+field AgentPagePreparedBodyPageDigest.
+field AgentPagePreparedBodyRequired.
+channel ArchitectDialogue.
+contract ArchitectDialogueProtocol.
+message AttemptReconciled.
+contract AttemptReconciledBody.
+field AttemptReconciledBodyLiveness.
+field AttemptReconciledBodyReceipt.
+field AttemptReconciledBodyUncertainty.
+channel AttemptRecovery.
+contract AttemptRecoveryProtocol.
+channel CandidateChecks.
+contract CandidateChecksProtocol.
+message CandidateEvaluated.
+contract CandidateEvaluatedBody.
+field CandidateEvaluatedBodyEvidence.
+field CandidateEvaluatedBodyUnknowns.
+field CandidateEvaluatedBodyVerdict.
+message CheckBoundCandidate.
+contract CheckBoundCandidateBody.
+field CheckBoundCandidateBodyCandidate.
+field CheckBoundCandidateBodyFacts.
+field CheckBoundCandidateBodyObligations.
+field CheckBoundCandidateBodyTrustedReports.
+message ConsultationObserved.
+contract ConsultationObservedBody.
+field ConsultationObservedBodyAttempt.
+field ConsultationObservedBodyProvenance.
+field ConsultationObservedBodyReply.
+message DeliverGrantedPage.
+contract DeliverGrantedPageBody.
+field DeliverGrantedPageBodyAttempt.
+field DeliverGrantedPageBodyDigest.
+field DeliverGrantedPageBodyGrant.
+field DeliverGrantedPageBodyRole.
+message DeliveryObserved.
+contract DeliveryObservedBody.
+field DeliveryObservedBodyAttempt.
+field DeliveryObservedBodyObservedDigest.
+field DeliveryObservedBodyOutcome.
+message EndpointFactsObserved.
+contract EndpointFactsObservedBody.
+field EndpointFactsObservedBodyCoverage.
+field EndpointFactsObservedBodyFactsDigest.
+field EndpointFactsObservedBodyUnknowns.
+message InspectEligibleAction.
+contract InspectEligibleActionBody.
+field InspectEligibleActionBodyInvocation.
+field InspectEligibleActionBodyRevision.
+field InspectEligibleActionBodyScope.
+message ObservePriorAttempt.
+contract ObservePriorAttemptBody.
+field ObservePriorAttemptBodyAttempt.
+field ObservePriorAttemptBodyLease.
+field ObservePriorAttemptBodyOperation.
+channel PageDelivery.
+contract PageDeliveryProtocol.
+message PassDisposition.
+contract PassDispositionBody.
+field PassDispositionBodyAction.
+field PassDispositionBodyReason.
+field PassDispositionBodyReceipt.
+message ProgramInspected.
+contract ProgramInspectedBody.
+field ProgramInspectedBodyCompatibility.
+field ProgramInspectedBodyHolds.
+field ProgramInspectedBodyProgramDigest.
+channel ProgramQueries.
+contract ProgramQueriesProtocol.
+message ProjectAgentPage.
+contract ProjectAgentPageBody.
+field ProjectAgentPageBodyAttempt.
+field ProjectAgentPageBodyBudget.
+field ProjectAgentPageBodyFacts.
+field ProjectAgentPageBodyGrant.
+field ProjectAgentPageBodyObligations.
+field ProjectAgentPageBodyProgram.
+field ProjectAgentPageBodyRole.
+message ProjectSelectedStep.
+contract ProjectSelectedStepBody.
+field ProjectSelectedStepBodyBasis.
+field ProjectSelectedStepBodyGrant.
+field ProjectSelectedStepBodyPolicy.
+field ProjectSelectedStepBodyStep.
+message RequestDesignConsultation.
+contract RequestDesignConsultationBody.
+field RequestDesignConsultationBodyQuestion.
+field RequestDesignConsultationBodyRole.
+field RequestDesignConsultationBodyScope.
+field RequestDesignConsultationBodySession.
+message ResolveEndpointSet.
+contract ResolveEndpointSetBody.
+field ResolveEndpointSetBodyBinding.
+field ResolveEndpointSetBodyPolicy.
+field ResolveEndpointSetBodyTree.
+field ResolveEndpointSetBodyVariant.
+channel RoleQueries.
+contract RoleQueriesProtocol.
+channel ScheduledPass.
+contract ScheduledPassProtocol.
+channel SourceQueries.
+contract SourceQueriesProtocol.
+AgentPagePrepared has message-kind = result.
+AgentPagePrepared replies-to ProjectAgentPage.
+AgentPagePrepared upholds AgentPagePreparedBody.
+AgentPagePreparedBody has completeness = closed.
+AgentPagePreparedBody has-field AgentPagePreparedBodyHandles.
+AgentPagePreparedBody has-field AgentPagePreparedBodyOmissions.
+AgentPagePreparedBody has-field AgentPagePreparedBodyPageDigest.
+AgentPagePreparedBody has-field AgentPagePreparedBodyRequired.
+AgentPagePreparedBodyHandles has presence = required.
+AgentPagePreparedBodyHandles has value-type = text.
+AgentPagePreparedBodyOmissions has presence = required.
+AgentPagePreparedBodyOmissions has value-type = text.
+AgentPagePreparedBodyPageDigest has presence = required.
+AgentPagePreparedBodyPageDigest has value-type = text.
+AgentPagePreparedBodyRequired has presence = required.
+AgentPagePreparedBodyRequired has value-type = text.
+ArchitectDialogue upholds ArchitectDialogueProtocol.
+ArchitectDialogueProtocol has completeness = closed.
+ArchitectDialogueProtocol permits ConsultationObserved.
+ArchitectDialogueProtocol permits RequestDesignConsultation.
+AttemptReconciled has message-kind = result.
+AttemptReconciled replies-to ObservePriorAttempt.
+AttemptReconciled upholds AttemptReconciledBody.
+AttemptReconciledBody has completeness = closed.
+AttemptReconciledBody has-field AttemptReconciledBodyLiveness.
+AttemptReconciledBody has-field AttemptReconciledBodyReceipt.
+AttemptReconciledBody has-field AttemptReconciledBodyUncertainty.
+AttemptReconciledBodyLiveness has presence = required.
+AttemptReconciledBodyLiveness has value-type = text.
+AttemptReconciledBodyReceipt has presence = required.
+AttemptReconciledBodyReceipt has value-type = text.
+AttemptReconciledBodyUncertainty has presence = required.
+AttemptReconciledBodyUncertainty has value-type = text.
+AttemptRecovery upholds AttemptRecoveryProtocol.
+AttemptRecoveryProtocol has completeness = closed.
+AttemptRecoveryProtocol permits AttemptReconciled.
+AttemptRecoveryProtocol permits ObservePriorAttempt.
+CandidateChecks upholds CandidateChecksProtocol.
+CandidateChecksProtocol has completeness = closed.
+CandidateChecksProtocol permits CandidateEvaluated.
+CandidateChecksProtocol permits CheckBoundCandidate.
+CandidateEvaluated has message-kind = result.
+CandidateEvaluated replies-to CheckBoundCandidate.
+CandidateEvaluated upholds CandidateEvaluatedBody.
+CandidateEvaluatedBody has completeness = closed.
+CandidateEvaluatedBody has-field CandidateEvaluatedBodyEvidence.
+CandidateEvaluatedBody has-field CandidateEvaluatedBodyUnknowns.
+CandidateEvaluatedBody has-field CandidateEvaluatedBodyVerdict.
+CandidateEvaluatedBodyEvidence has presence = required.
+CandidateEvaluatedBodyEvidence has value-type = text.
+CandidateEvaluatedBodyUnknowns has presence = required.
+CandidateEvaluatedBodyUnknowns has value-type = text.
+CandidateEvaluatedBodyVerdict has presence = required.
+CandidateEvaluatedBodyVerdict has value-type = text.
+CheckBoundCandidate has message-kind = request.
+CheckBoundCandidate upholds CheckBoundCandidateBody.
+CheckBoundCandidateBody has completeness = closed.
+CheckBoundCandidateBody has-field CheckBoundCandidateBodyCandidate.
+CheckBoundCandidateBody has-field CheckBoundCandidateBodyFacts.
+CheckBoundCandidateBody has-field CheckBoundCandidateBodyObligations.
+CheckBoundCandidateBody has-field CheckBoundCandidateBodyTrustedReports.
+CheckBoundCandidateBodyCandidate has presence = required.
+CheckBoundCandidateBodyCandidate has value-type = text.
+CheckBoundCandidateBodyFacts has presence = required.
+CheckBoundCandidateBodyFacts has value-type = text.
+CheckBoundCandidateBodyObligations has presence = required.
+CheckBoundCandidateBodyObligations has value-type = text.
+CheckBoundCandidateBodyTrustedReports has presence = required.
+CheckBoundCandidateBodyTrustedReports has value-type = text.
+ConformanceEvaluator uses CandidateChecks as receiver of CheckBoundCandidate in mode RoutineHandling.
+ConformanceEvaluator uses CandidateChecks as sender of CandidateEvaluated in mode RoutineHandling.
+ConsultationObserved has message-kind = result.
+ConsultationObserved replies-to RequestDesignConsultation.
+ConsultationObserved upholds ConsultationObservedBody.
+ConsultationObservedBody has completeness = closed.
+ConsultationObservedBody has-field ConsultationObservedBodyAttempt.
+ConsultationObservedBody has-field ConsultationObservedBodyProvenance.
+ConsultationObservedBody has-field ConsultationObservedBodyReply.
+ConsultationObservedBodyAttempt has presence = required.
+ConsultationObservedBodyAttempt has value-type = text.
+ConsultationObservedBodyProvenance has presence = required.
+ConsultationObservedBodyProvenance has value-type = text.
+ConsultationObservedBodyReply has presence = required.
+ConsultationObservedBodyReply has value-type = text.
+DeliverGrantedPage has message-kind = request.
+DeliverGrantedPage upholds DeliverGrantedPageBody.
+DeliverGrantedPageBody has completeness = closed.
+DeliverGrantedPageBody has-field DeliverGrantedPageBodyAttempt.
+DeliverGrantedPageBody has-field DeliverGrantedPageBodyDigest.
+DeliverGrantedPageBody has-field DeliverGrantedPageBodyGrant.
+DeliverGrantedPageBody has-field DeliverGrantedPageBodyRole.
+DeliverGrantedPageBodyAttempt has presence = required.
+DeliverGrantedPageBodyAttempt has value-type = text.
+DeliverGrantedPageBodyDigest has presence = required.
+DeliverGrantedPageBodyDigest has value-type = text.
+DeliverGrantedPageBodyGrant has presence = required.
+DeliverGrantedPageBodyGrant has value-type = text.
+DeliverGrantedPageBodyRole has presence = required.
+DeliverGrantedPageBodyRole has value-type = text.
+DeliveryObserved has message-kind = result.
+DeliveryObserved replies-to DeliverGrantedPage.
+DeliveryObserved upholds DeliveryObservedBody.
+DeliveryObservedBody has completeness = closed.
+DeliveryObservedBody has-field DeliveryObservedBodyAttempt.
+DeliveryObservedBody has-field DeliveryObservedBodyObservedDigest.
+DeliveryObservedBody has-field DeliveryObservedBodyOutcome.
+DeliveryObservedBodyAttempt has presence = required.
+DeliveryObservedBodyAttempt has value-type = text.
+DeliveryObservedBodyObservedDigest has presence = required.
+DeliveryObservedBodyObservedDigest has value-type = text.
+DeliveryObservedBodyOutcome has presence = required.
+DeliveryObservedBodyOutcome has value-type = text.
+EndpointFactsObserved has message-kind = result.
+EndpointFactsObserved replies-to ResolveEndpointSet.
+EndpointFactsObserved upholds EndpointFactsObservedBody.
+EndpointFactsObservedBody has completeness = closed.
+EndpointFactsObservedBody has-field EndpointFactsObservedBodyCoverage.
+EndpointFactsObservedBody has-field EndpointFactsObservedBodyFactsDigest.
+EndpointFactsObservedBody has-field EndpointFactsObservedBodyUnknowns.
+EndpointFactsObservedBodyCoverage has presence = required.
+EndpointFactsObservedBodyCoverage has value-type = text.
+EndpointFactsObservedBodyFactsDigest has presence = required.
+EndpointFactsObservedBodyFactsDigest has value-type = text.
+EndpointFactsObservedBodyUnknowns has presence = required.
+EndpointFactsObservedBodyUnknowns has value-type = text.
+ExternalScheduler uses ScheduledPass as receiver of PassDisposition in mode RoutineHandling.
+ExternalScheduler uses ScheduledPass as sender of InspectEligibleAction in mode RoutineHandling.
+HostActionGateway uses ArchitectDialogue as receiver of RequestDesignConsultation in mode RoutineHandling.
+HostActionGateway uses ArchitectDialogue as sender of ConsultationObserved in mode RoutineHandling.
+HostActionGateway uses AttemptRecovery as receiver of ObservePriorAttempt in mode RoutineHandling.
+HostActionGateway uses AttemptRecovery as sender of AttemptReconciled in mode RoutineHandling.
+HostActionGateway uses PageDelivery as receiver of DeliverGrantedPage in mode RoutineHandling.
+HostActionGateway uses PageDelivery as sender of DeliveryObserved in mode RoutineHandling.
+InspectEligibleAction has message-kind = request.
+InspectEligibleAction upholds InspectEligibleActionBody.
+InspectEligibleActionBody has completeness = closed.
+InspectEligibleActionBody has-field InspectEligibleActionBodyInvocation.
+InspectEligibleActionBody has-field InspectEligibleActionBodyRevision.
+InspectEligibleActionBody has-field InspectEligibleActionBodyScope.
+InspectEligibleActionBodyInvocation has presence = required.
+InspectEligibleActionBodyInvocation has value-type = text.
+InspectEligibleActionBodyRevision has presence = required.
+InspectEligibleActionBodyRevision has value-type = text.
+InspectEligibleActionBodyScope has presence = required.
+InspectEligibleActionBodyScope has value-type = text.
+ObservePriorAttempt has message-kind = request.
+ObservePriorAttempt upholds ObservePriorAttemptBody.
+ObservePriorAttemptBody has completeness = closed.
+ObservePriorAttemptBody has-field ObservePriorAttemptBodyAttempt.
+ObservePriorAttemptBody has-field ObservePriorAttemptBodyLease.
+ObservePriorAttemptBody has-field ObservePriorAttemptBodyOperation.
+ObservePriorAttemptBodyAttempt has presence = required.
+ObservePriorAttemptBodyAttempt has value-type = text.
+ObservePriorAttemptBodyLease has presence = required.
+ObservePriorAttemptBodyLease has value-type = text.
+ObservePriorAttemptBodyOperation has presence = required.
+ObservePriorAttemptBodyOperation has value-type = text.
+PageDelivery upholds PageDeliveryProtocol.
+PageDeliveryProtocol has completeness = closed.
+PageDeliveryProtocol permits DeliverGrantedPage.
+PageDeliveryProtocol permits DeliveryObserved.
+PassDisposition has message-kind = result.
+PassDisposition replies-to InspectEligibleAction.
+PassDisposition upholds PassDispositionBody.
+PassDispositionBody has completeness = closed.
+PassDispositionBody has-field PassDispositionBodyAction.
+PassDispositionBody has-field PassDispositionBodyReason.
+PassDispositionBody has-field PassDispositionBodyReceipt.
+PassDispositionBodyAction has presence = required.
+PassDispositionBodyAction has value-type = text.
+PassDispositionBodyReason has presence = required.
+PassDispositionBodyReason has value-type = text.
+PassDispositionBodyReceipt has presence = required.
+PassDispositionBodyReceipt has value-type = text.
+ProgramInspected has message-kind = result.
+ProgramInspected replies-to ProjectSelectedStep.
+ProgramInspected upholds ProgramInspectedBody.
+ProgramInspectedBody has completeness = closed.
+ProgramInspectedBody has-field ProgramInspectedBodyCompatibility.
+ProgramInspectedBody has-field ProgramInspectedBodyHolds.
+ProgramInspectedBody has-field ProgramInspectedBodyProgramDigest.
+ProgramInspectedBodyCompatibility has presence = required.
+ProgramInspectedBodyCompatibility has value-type = text.
+ProgramInspectedBodyHolds has presence = required.
+ProgramInspectedBodyHolds has value-type = text.
+ProgramInspectedBodyProgramDigest has presence = required.
+ProgramInspectedBodyProgramDigest has value-type = text.
+ProgramQueries upholds ProgramQueriesProtocol.
+ProgramQueriesProtocol has completeness = closed.
+ProgramQueriesProtocol permits ProgramInspected.
+ProgramQueriesProtocol permits ProjectSelectedStep.
+ProjectAgentPage has message-kind = request.
+ProjectAgentPage upholds ProjectAgentPageBody.
+ProjectAgentPageBody has completeness = closed.
+ProjectAgentPageBody has-field ProjectAgentPageBodyAttempt.
+ProjectAgentPageBody has-field ProjectAgentPageBodyBudget.
+ProjectAgentPageBody has-field ProjectAgentPageBodyFacts.
+ProjectAgentPageBody has-field ProjectAgentPageBodyGrant.
+ProjectAgentPageBody has-field ProjectAgentPageBodyObligations.
+ProjectAgentPageBody has-field ProjectAgentPageBodyProgram.
+ProjectAgentPageBody has-field ProjectAgentPageBodyRole.
+ProjectAgentPageBodyAttempt has presence = required.
+ProjectAgentPageBodyAttempt has value-type = text.
+ProjectAgentPageBodyBudget has presence = required.
+ProjectAgentPageBodyBudget has value-type = text.
+ProjectAgentPageBodyFacts has presence = required.
+ProjectAgentPageBodyFacts has value-type = text.
+ProjectAgentPageBodyGrant has presence = required.
+ProjectAgentPageBodyGrant has value-type = text.
+ProjectAgentPageBodyObligations has presence = required.
+ProjectAgentPageBodyObligations has value-type = text.
+ProjectAgentPageBodyProgram has presence = required.
+ProjectAgentPageBodyProgram has value-type = text.
+ProjectAgentPageBodyRole has presence = required.
+ProjectAgentPageBodyRole has value-type = text.
+ProjectSelectedStep has message-kind = request.
+ProjectSelectedStep upholds ProjectSelectedStepBody.
+ProjectSelectedStepBody has completeness = closed.
+ProjectSelectedStepBody has-field ProjectSelectedStepBodyBasis.
+ProjectSelectedStepBody has-field ProjectSelectedStepBodyGrant.
+ProjectSelectedStepBody has-field ProjectSelectedStepBodyPolicy.
+ProjectSelectedStepBody has-field ProjectSelectedStepBodyStep.
+ProjectSelectedStepBodyBasis has presence = required.
+ProjectSelectedStepBodyBasis has value-type = text.
+ProjectSelectedStepBodyGrant has presence = required.
+ProjectSelectedStepBodyGrant has value-type = text.
+ProjectSelectedStepBodyPolicy has presence = required.
+ProjectSelectedStepBodyPolicy has value-type = text.
+ProjectSelectedStepBodyStep has presence = required.
+ProjectSelectedStepBodyStep has value-type = text.
+RequestDesignConsultation has message-kind = request.
+RequestDesignConsultation upholds RequestDesignConsultationBody.
+RequestDesignConsultationBody has completeness = closed.
+RequestDesignConsultationBody has-field RequestDesignConsultationBodyQuestion.
+RequestDesignConsultationBody has-field RequestDesignConsultationBodyRole.
+RequestDesignConsultationBody has-field RequestDesignConsultationBodyScope.
+RequestDesignConsultationBody has-field RequestDesignConsultationBodySession.
+RequestDesignConsultationBodyQuestion has presence = required.
+RequestDesignConsultationBodyQuestion has value-type = text.
+RequestDesignConsultationBodyRole has presence = required.
+RequestDesignConsultationBodyRole has value-type = text.
+RequestDesignConsultationBodyScope has presence = required.
+RequestDesignConsultationBodyScope has value-type = text.
+RequestDesignConsultationBodySession has presence = required.
+RequestDesignConsultationBodySession has value-type = text.
+ResolveEndpointSet has message-kind = request.
+ResolveEndpointSet upholds ResolveEndpointSetBody.
+ResolveEndpointSetBody has completeness = closed.
+ResolveEndpointSetBody has-field ResolveEndpointSetBodyBinding.
+ResolveEndpointSetBody has-field ResolveEndpointSetBodyPolicy.
+ResolveEndpointSetBody has-field ResolveEndpointSetBodyTree.
+ResolveEndpointSetBody has-field ResolveEndpointSetBodyVariant.
+ResolveEndpointSetBodyBinding has presence = required.
+ResolveEndpointSetBodyBinding has value-type = text.
+ResolveEndpointSetBodyPolicy has presence = required.
+ResolveEndpointSetBodyPolicy has value-type = text.
+ResolveEndpointSetBodyTree has presence = required.
+ResolveEndpointSetBodyTree has value-type = text.
+ResolveEndpointSetBodyVariant has presence = required.
+ResolveEndpointSetBodyVariant has value-type = text.
+RoleContextCompiler uses RoleQueries as receiver of ProjectAgentPage in mode RoutineHandling.
+RoleContextCompiler uses RoleQueries as sender of AgentPagePrepared in mode RoutineHandling.
+RoleQueries upholds RoleQueriesProtocol.
+RoleQueriesProtocol has completeness = closed.
+RoleQueriesProtocol permits AgentPagePrepared.
+RoleQueriesProtocol permits ProjectAgentPage.
+ScheduledPass upholds ScheduledPassProtocol.
+ScheduledPassProtocol has completeness = closed.
+ScheduledPassProtocol permits InspectEligibleAction.
+ScheduledPassProtocol permits PassDisposition.
+SessionCoordinator uses ArchitectDialogue as receiver of ConsultationObserved in mode RoutineHandling.
+SessionCoordinator uses ArchitectDialogue as sender of RequestDesignConsultation in mode RoutineHandling.
+SessionCoordinator uses AttemptRecovery as receiver of AttemptReconciled in mode RoutineHandling.
+SessionCoordinator uses AttemptRecovery as sender of ObservePriorAttempt in mode RoutineHandling.
+SessionCoordinator uses CandidateChecks as receiver of CandidateEvaluated in mode RoutineHandling.
+SessionCoordinator uses CandidateChecks as sender of CheckBoundCandidate in mode RoutineHandling.
+SessionCoordinator uses PageDelivery as receiver of DeliveryObserved in mode RoutineHandling.
+SessionCoordinator uses PageDelivery as sender of DeliverGrantedPage in mode RoutineHandling.
+SessionCoordinator uses ProgramQueries as receiver of ProgramInspected in mode RoutineHandling.
+SessionCoordinator uses ProgramQueries as sender of ProjectSelectedStep in mode RoutineHandling.
+SessionCoordinator uses RoleQueries as receiver of AgentPagePrepared in mode RoutineHandling.
+SessionCoordinator uses RoleQueries as sender of ProjectAgentPage in mode RoutineHandling.
+SessionCoordinator uses ScheduledPass as receiver of InspectEligibleAction in mode RoutineHandling.
+SessionCoordinator uses ScheduledPass as sender of PassDisposition in mode RoutineHandling.
+SessionCoordinator uses SourceQueries as receiver of EndpointFactsObserved in mode RoutineHandling.
+SessionCoordinator uses SourceQueries as sender of ResolveEndpointSet in mode RoutineHandling.
+SourceFactResolver uses SourceQueries as receiver of ResolveEndpointSet in mode RoutineHandling.
+SourceFactResolver uses SourceQueries as sender of EndpointFactsObserved in mode RoutineHandling.
+SourceQueries upholds SourceQueriesProtocol.
+SourceQueriesProtocol has completeness = closed.
+SourceQueriesProtocol permits EndpointFactsObserved.
+SourceQueriesProtocol permits ResolveEndpointSet.
+StepProgramCompiler uses ProgramQueries as receiver of ProjectSelectedStep in mode RoutineHandling.
+StepProgramCompiler uses ProgramQueries as sender of ProgramInspected in mode RoutineHandling.

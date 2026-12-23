@@ -180,3 +180,13 @@ for this comparison against ObservedBaseline. Structural constraints pass.
 [PGF3-C1b evidence](../../../../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-C1b.md)
 covers the bounded implementation. The SessionWorkflow target remains preliminary
 until its actual review, acceptance and authorized model release.
+
+## C04 completion design · preliminary revision 00005
+
+The owner requested a review draft. [Model evidence](../../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/Model-evidence.md)
+pins the preserved 00004 proposal, the 00005 WORK and derived Blueprint.
+Completion.design assigns responsibilities, CompletionContracts.design
+defines reference exchanges and CompletionScenarios.design illustrates
+the proposed interactions. Earlier reproduction examples describe their
+respective historical checkpoints. The new checkpoint has no execution
+approval, accepted candidate or release.
