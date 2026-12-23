@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-Latest recorded turn is T056, 2026-12-21. Activity0008 continues S3/S6 on
+Latest recorded turn is T060, 2026-12-23. Activity0008 continues S3/S6 on
 sdp/pg-session-design. The [first consultation](../05--Implementation/SDPTool/ProjectGovernance/Evidence-PGF3-T055.md)
 continued in the same native SAD thread by manual relay. The lab Session
 remains registered at admission. Next, resolve numbering, closed jobs and
@@ -40,9 +40,9 @@ gantt
 | Session reference | SESSION-SDP-0007 |
 | Status | active |
 | Primary card | [KB-SDP-038](../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md) |
-| Snapshot date | 2026-12-21 |
+| Snapshot date | 2026-12-23 |
 | Current step | S3/S6 active. SAD received provisional owner preferences. S1 remains unselected at revision 2. |
-| Proposed next step | Resolve the three remaining questions with SAD. Separate baseline permission and exact TARGET review are pending. |
+| Proposed next step | Use GPT-6.3 Astra High for the next SAD discussion of the three open questions. Separate baseline permission and exact TARGET review are pending. |
 | Execution authority | T003/T004 select and resume PGI1; T006 selects PGI2; T007 selects PGI3; T008 resumes it with restored Git access; T009 selects explicit approval interaction; T010 continues executing-turn reattachment; T011 selects bounded launch provenance; T012 continues explicit skill invocation/correlation; T013 prioritizes owner development trials; T014 selects KB052 after reported trial; T015 continues PGL2 preparation; T018 continues bounded PG-local revision/retirement; T020 continues provider-backed review checks; T022 continues implementation while owner reads the walkthrough; T024 continues the plan toward Session completion; T025 selects automatic reporting and requests a multi-machine attention/control extension; T026 assigns hub/webapp to a separate project and continues local SDP/SDPTool work; T027 continues local attention/replies; T028 continues guarded attention continuation; T029 selects stable Codex >=0.164.0 and compatible later hosts, preserving other scopes |
 
 ## Goal and ownership
@@ -3233,3 +3233,84 @@ handling into the baseline. Rechecked the SDL profile, Blueprint rule and
 evidence limits and SQLite transaction semantics. Await numbering reset,
 closed-job retention and failure boundary choices. No baseline permission,
 WORK, design decision, implementation, Master, tests or release.
+
+## T057 — Model choice for the next SAD discussion
+
+2026-12-22. The owner prioritized design quality and asked about GPT-6.3
+Astra High. Applied SDP 1.2.0 and Project Leader 1.1.0 under Activity0008
+and checked the quota guidance, host history, local model catalogue and PG
+Session view. T055 and T056 used GPT-6.1 Sol Medium for SAD. Only the T055
+leader used GPT-6.3 Astra xhigh. The earlier cost-saving choice carried over
+into a substantive architecture discussion.
+
+Work summary for S3/S6. Use one GPT-6.3 Astra High SAD turn next to examine
+key reuse, closed jobs and durability together, including a delayed retry
+after a correction. Keep routine work under the existing quota guidance.
+No new agent ran or host settings changed. Lab revision 2, the open design
+questions and all owner gates remain unchanged.
+
+## T058 — Documentation and Blueprint correspondence
+
+2026-12-23. The owner clarified Doxygen and asked whether it remains a
+standard and would improve Blueprint checks. S3/S6 discussion only. Used
+SDP, Project Leader 1.1.0 and Architect guidance. Rechecked the original
+[SDL study, section 17.2](../../SDL/Mandate-and-Study.md#172-doxygen-and-annotations),
+[KB004](../KanBan/backlog/%23004--Proposal--Design-traceability.md),
+the [assessment boundary](../../SDPTool/blueprints/README.md#scoped-readiness-assessment--bpi3-m1)
+and the unchanged lab Session at revision 2.
+
+Work summary. Prefer native documentation conventions and sparse stable
+SDL references at architectural boundaries. Doxygen XML is a candidate for
+C/C++. For Go, pair doc comments with independent package and type analysis.
+An annotation locates a claim. Check the actual dependency and test behavior
+separately. Existing KB004 covers this proposal. No syntax, new capability
+or implementation was selected. KB059 remains deferred. Continue the pending
+pilot design discussion under T057 before any separate baseline decision.
+
+## T059 — Preliminary feedback on agent context
+
+2026-12-23. The owner is refining a proposal with ChatGPT and will provide
+an update. Ideas include SCIP symbol indexing, PG interpreting the selected
+Blueprint and a context compiler preparing initial input for each agent.
+Applied SDP, Project Leader 1.1.0 and Architect guidance. Compared the
+[context study](../02--Requirements/BlueprintContext/Compiled-Context-Study.md),
+the [existing design brief](../../SDPTool/governance/session_design_decision.go)
+and SCIP's symbol index. The current brief has no automatic SCIP mapping.
+
+S3/S6 discussion only. Keep task, protected scope and unknowns visible at
+launch. Use revision-matched symbol links for optional detail and enforce
+authority separately. Existing KB004 and deferred KB059 cover the subject.
+Await the owner's update before selecting a design. No scope or gate change,
+agent launch or implementation. The T056 lab questions remain open.
+
+## T060 — PG completion planning authority and preflight
+
+2026-12-23, S3/S6 under ACTIVITY-SDP-0008. The project-owner requests
+verification of the current SDP installation, endorses compiling different
+context for different agent roles and requests one planned Activity for all
+remaining PG work. Reconcile live records, synchronize KanBan, use the full
+mandate, prepare Session plans, begin read-only study and present the result
+before implementation. This direct instruction authorizes planning and
+registration only. The [eleven inputs](https://github.com/Hans-Einar/SDP/tree/eafdfd38ba8182c7ba3c5fe31ad3121c653b7b9c/SDP/05--Implementation/SDPTool/ProjectGovernance/PG-Completion)
+supply content. No lifecycle switch, worker, pilot change, model edit,
+product work, release or approval follows from this instruction.
+
+Scoped preflight before registration. On sdp/pg-session-design at 38f6e29c
+the two commits after f60da54 document T055–56. Preserve local T057–59 and
+the untracked ledger lock. Six detached release trees at 774e1507, 735c865f,
+2db8ab11, 84d5e460, f7a6c9f4 and 52888aaf contain deletions and no unique
+commits. Leave them alone. Reviewed committed and dirty state, divergent
+refs, board and history through KB-SDP-065, PLAN-SDP-0030, KB event 480
+and PM event 278. No competing registration found. Active 005/010/017/032
+and coordination Session 0012 retain their own scope. KB038/052 and this
+Session overlap PLAN-SDP-0018 under the sole active Activity 0008.
+Session 0008 is paused at KB050 review. Keep KB059 on hold. The adopted
+SDP store has no PG execution Session, run or assignment. The separate
+lab store has one Session with no open dispatch. Unobserved stores or
+external writers cannot be cleared by these checks.
+
+Green for serialized planning records and read-only comparison. Yellow
+for any transfer or execution pending owner disposition, fresh admission
+and scope checks. Do not reassign the active contributions. Use the SDP
+entrypoint, Project Leader, Auditor and Planning skills and the local
+concurrency, management, KanBan, Activity, Session and model rules.
