@@ -3337,3 +3337,9 @@ Next, obtain the [owner decision](../Activities/Activity-0009--Complete-ProjectG
 0009 for C01 or finishing the bounded predecessor. Preserve the separate
 lab decisions, KB050 review, KB059 hold and remote Steering obligation.
 No change to pilot, code, models, 0008 membership, deployment or publication.
+
+[C00-M3 verification](../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Planning-checks.md) records the successful project, Activity,
+history, coverage, snapshot and link checks. The 2.4.0 binary, Toolkit
+sources and skill links match the latest release. A separate consumer
+install or upgrade preview refused the historical PL1 type adoption.
+No install was applied. Preserve the ledger and address this independently.
