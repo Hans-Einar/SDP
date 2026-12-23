@@ -15,7 +15,7 @@
 
 Turn the observed owner journeys into selected requirements. Compare the existing SDL-only brief with code-assisted options before proposing a support matrix. The owner decides required additions, thresholds and deferrals.
 
-Owner selection EVT-PM-SDP-000285 starts the [C01 study](../Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) only.
+Owner selection EVT-PM-SDP-000285 initially selected the [C01 study](../Sessions/session-%230028--C01-Study-and-owner-led-baseline.md) only.
 Use the [mandate](../01-Mandate/Mandate.md), [decision](../Decision.md) and [roadmap](../Roadmap.md) before proceeding to C02.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
@@ -28,7 +28,7 @@ commits. Recheck concurrent work, grants, card selection and candidate pins
 before execution. No direct development on main or the handoff branch.
 A PR, merge or release needs its own authority.
 
-C01 is active. C02 requires owner selection. Follow the [case register](../06-Verification/Acceptance.md) for
+C01 study delivered. The owner selected the C02 draft for review. Follow the [case register](../06-Verification/Acceptance.md) for
 checks and the [handoff rules](../Roadmap.md#handoff) for accepted inputs.
 Record actual outputs, failed attempts, decisions and remaining risks under
 the milestone with links to evidence in its phase. Refer design and code proof
@@ -36,13 +36,15 @@ to the affected system trace. Keep management transitions in the shared ledger.
 
 ## C01
 
-**Study and owner-led baseline** · 02-Study · Active study
+**Study and owner-led baseline** · 02-Study · Study delivered
 
 Lead — Project Leader with owner and SAD. Inputs — C00.
 
 Contributions — [KB-SDP-050](../../../KanBan/active/%23050--Proposal--Semantic-blueprints.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-058](../../../KanBan/backlog/%23058--Proposal--PG-usefulness-and-overhead-measures.md), [KB-SDP-059](../../../KanBan/onHold/%23059--Proposal--Compiled-model-code-and-runtime-context.md), [KB-SDP-066](../../../KanBan/backlog/%23066--Proposal--Revision-bound-code-facts.md), [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md).
 
 Write only the study and decision log. Compare PGF7-C1a, PGF3-C1b and the later consultation without reproducing private inputs. Record an actual owner response or show the wait.
+
+[EVT-PM-SDP-000287 · Evidence for M1–M3](../02-Study/Findings.md). Pilot questions remain with the owner. No approval inferred.
 
 ### C01-M1
 
@@ -60,7 +62,7 @@ Write only the study and decision log. Compare PGF7-C1a, PGF3-C1b and the later 
 
 ## C02
 
-**Requirements and acceptance contract** · 03-Requirements · Planned discussion
+**Requirements and acceptance contract** · 03-Requirements · Review draft
 
 Lead — Project Leader with requirements owner. Inputs — C01 study.
 

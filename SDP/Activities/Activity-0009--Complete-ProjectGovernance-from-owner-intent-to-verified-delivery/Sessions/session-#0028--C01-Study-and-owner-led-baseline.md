@@ -2,30 +2,29 @@
 
 ## Session roadmap
 
-T001 · 2026-12-23. [Owner selection](../Decision.md) after C00. Study only.
-No controller dispatch or pilot change. Pending owner decisions remain visible.
-Sequence only. Equal slots show order without estimates.
+T001 · 2026-12-23. The owner selected drafting through implementation planning.
+Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
 gantt
     title C01 sequence only
     dateFormat YYYY-MM-DD
     section 02-Study
-    ACTIVE Replay and paths :active,m1,2000-01-01,1d
-    PLANNED Compare evidence :m2,after m1,1d
-    PLANNED Recommend slice :m3,after m2,1d
+    COMPLETED Replay and paths :done,m1,2000-01-01,1d
+    COMPLETED Compare evidence :done,m2,after m1,1d
+    COMPLETED Recommend slice :done,m3,after m2,1d
 ```
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| on-going | [C01-M1](../03-Requirements/Plan.md#c01-m1) | Replay and paths | C00 | Pending |
-| planned | [C01-M2](../03-Requirements/Plan.md#c01-m2) | Compare evidence | M1 | Pending |
-| planned | [C01-M3](../03-Requirements/Plan.md#c01-m3) | Recommend slice | M2 | Pending |
+| completed | [C01-M1](../03-Requirements/Plan.md#c01-m1) | Replay and paths | C00 draft | [Read-only replay](../02-Study/Findings.md) |
+| completed | [C01-M2](../03-Requirements/Plan.md#c01-m2) | Compare evidence | M1 | [Compiler and index](../02-Study/Findings.md) |
+| completed | [C01-M3](../03-Requirements/Plan.md#c01-m3) | Recommend slice | M2 | [Recommendation](../02-Study/Findings.md) |
 
 | Field | Value |
 | --- | --- |
 | Session reference | SESSION-SDP-0028 |
-| Status | active |
+| Status | completed |
 | Primary card | [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) |
 | Snapshot date | 2026-12-23 |
 | Activity | ACTIVITY-SDP-0009 |
@@ -52,7 +51,7 @@ Write only the study and decision log. Compare PGF7-C1a, PGF3-C1b and the later 
 Project Leader with owner and SAD leads the [written plan](../03-Requirements/Plan.md#c01). Follow the
 [baseline](../02-Study/Baseline.md), [case register](../06-Verification/Acceptance.md) and
 [handoff rules](../Roadmap.md#handoff). Preserve the separate pilot decision.
-Planning permits no code edits or model mutation.
+Production edits are excluded. Only C04 may update the specifically authorized SDL WORK.
 
 | Contribution | Initial card state | Intended result |
 | --- | --- | --- |
@@ -63,7 +62,7 @@ Planning permits no code edits or model mutation.
 | [KB-SDP-066](../../../KanBan/backlog/%23066--Proposal--Revision-bound-code-facts.md) | backlog | Recommend slice within the linked scope |
 | [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md) | backlog | Recommend slice within the linked scope |
 
-PLAN-SDP-0031 is active for C01 only. C02 remains unselected.
+PLAN-SDP-0031 continues with the C02 draft.
 Record actual results and open obligations before handoff to [C02](../03-Requirements/Plan.md#c02).
 First recheck the predecessor, scope and approvals. Preserve the
 [creation snapshot](../../.sessions/15c684c09a98a7ce5baa0ebaf4c1d57c9e5c938f5e94233e00a0dc614a76d48a.md).
@@ -103,3 +102,12 @@ records. Green for a reviewed proposal and generated evidence only.
 Use direct owner authority for draft sequencing across pending reviews.
 Unknown external writers remain outside coverage. Loaded Traceability
 2.0.0 and checked Versioning 2.0.0. No software version decision applies.
+
+### Extended owner instruction and outcome
+
+The study has delivered an evidence comparison and options. The two
+production callers were found. The sampled SCIP relationships omitted the
+production method. Require typed confirmation as a proposed control.
+The pilot decision remains open. C02 receives the study, including missing
+cost measurements and support questions. All source cards retain their
+broader implementation or review work. This closes the study only.

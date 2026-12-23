@@ -36,3 +36,7 @@ ideas but has not adopted or authorized instrumentation. Compatibility remains f
 2026-12-23T00:22:47.986172+00:00 · codex · EVT-KB-SDP-000495 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0031](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/03-Requirements/Plan.md), [PLAN-SDP-0034](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Plan.md)
 
 Propose a paired comparison of the existing brief and compiled context. Use matched tasks, sources, host settings and budgets. Report missed constraints, verified results, exploratory reads, observed tokens, retries and elapsed time separately. C01 and C08 use available evidence. New instrumentation and thresholds require selection.
+
+2026-12-23T01:07:38.993525+00:00 · codex · EVT-KB-SDP-000504 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/02-Study/Findings.md)
+
+C01 reports single-run costs only. Paired role trials and token savings remain unmeasured.
