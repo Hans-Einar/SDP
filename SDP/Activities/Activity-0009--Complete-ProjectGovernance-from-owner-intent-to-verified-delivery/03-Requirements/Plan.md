@@ -70,6 +70,10 @@ Contributions — [KB-SDP-036](../../../KanBan/backlog/%23036--Proposal--Request
 
 Write a requirements delta and case crosswalk under 03-Requirements. Preserve RoutineGovernance, explicit no-design assessment, 0.164.0 floor and later supported host probes. Record KB050 and KB059 dispositions separately.
 
+**Progress** · EVT-PM-SDP-000288 · [Requirements](Requirements.md) · [SESSION-SDP-0029](../Sessions/session-%230029--C02-Requirements-and-acceptance-contract.md)
+
+Reconciled the 30 original case predicates and twelve draft extensions with scope and evidence providers. M3 awaits owner review of the proposed requirements and support matrix.
+
 ### C02-M1
 
 **Reconcile needs.** Reconcile RoutineGovernance, PG and earlier owner decisions. Specify actors, trust, normal paths, rejection, dependencies, recovery, accessibility of owner controls and no-design compatibility.

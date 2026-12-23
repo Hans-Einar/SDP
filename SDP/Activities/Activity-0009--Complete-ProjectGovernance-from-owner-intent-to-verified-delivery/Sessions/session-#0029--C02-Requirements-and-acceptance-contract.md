@@ -2,30 +2,29 @@
 
 ## Session roadmap
 
-T060 registration only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C01 study before selecting M1.
-Sequence only. Equal slots show order without estimates.
+T001 · 2026-12-23. The owner selected drafting through implementation planning.
+Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
 gantt
     title C02 sequence only
     dateFormat YYYY-MM-DD
     section 03-Requirements
-    PLANNED Reconcile needs :m1,2000-01-01,1d
-    PLANNED Define oracles :m2,after m1,1d
-    PLANNED Scope review :m3,after m2,1d
+    COMPLETED Reconcile needs :done,m1,2000-01-01,1d
+    COMPLETED Define oracles :done,m2,after m1,1d
+    WAITING Scope review :m3,after m2,1d
 ```
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C02-M1](../03-Requirements/Plan.md#c02-m1) | Reconcile needs | C01 study | Pending |
-| planned | [C02-M2](../03-Requirements/Plan.md#c02-m2) | Define oracles | M1 | Pending |
-| planned | [C02-M3](../03-Requirements/Plan.md#c02-m3) | Scope review | M2 | Pending |
+| completed | [C02-M1](../03-Requirements/Plan.md#c02-m1) | Reconcile needs | C01 draft | [Requirements](../03-Requirements/Requirements.md) · Existing contract |
+| completed | [C02-M2](../03-Requirements/Plan.md#c02-m2) | Define oracles | M1 | [Requirements](../03-Requirements/Requirements.md) · Addition oracles |
+| waiting | [C02-M3](../03-Requirements/Plan.md#c02-m3) | Scope review | M2 | [Requirements](../03-Requirements/Requirements.md) · Scope decision outstanding |
 
 | Field | Value |
 | --- | --- |
 | Session reference | SESSION-SDP-0029 |
-| Status | planned |
+| Status | paused |
 | Primary card | [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) |
 | Snapshot date | 2026-12-23 |
 | Activity | ACTIVITY-SDP-0009 |
@@ -52,7 +51,7 @@ Write a requirements delta and case crosswalk under 03-Requirements. Preserve Ro
 Project Leader with requirements owner leads the [written plan](../03-Requirements/Plan.md#c02). Follow the
 [baseline](../02-Study/Baseline.md), [case register](../06-Verification/Acceptance.md) and
 [handoff rules](../Roadmap.md#handoff). Preserve the separate pilot decision.
-Planning permits no code edits or model mutation.
+Production edits are excluded. Only C04 may update the specifically authorized SDL WORK.
 
 | Contribution | Initial card state | Intended result |
 | --- | --- | --- |
@@ -67,7 +66,20 @@ Planning permits no code edits or model mutation.
 | [KB-SDP-067](../../../KanBan/backlog/%23067--Proposal--SDL-candidate-checks.md) | backlog | Scope review within the linked scope |
 | [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md) | backlog | Scope review within the linked scope |
 
-The plan document is ready for discussion and its lifecycle is planned.
+Plan active for review preparation. Approval remains open.
 Record actual results and open obligations before handoff to [C03](../04-Design/ArchitecturePlan.md#c03).
 First recheck the predecessor, scope and approvals. Preserve the
 [creation snapshot](../../.sessions/14e23898bb506bbb82a9ed58777664cd324dad864bde1cf62d0835844547b95b.md).
+
+## T001 — Draft for owner review
+
+2026-12-23. The owner authorized preparation through design and
+implementation planning for review. Applied SDP, Project Leader 1.1.0,
+Planning, Architect and Traceability. One writer under
+[the scope check](session-%230028--C01-Study-and-owner-led-baseline.md#extended-owner-authority-and-concurrent-work-check).
+No product or pilot edits. Source contributions retained under the
+[card map](../01-Mandate/Cards.md). EVT-PM-SDP-000288 records the plan action.
+
+Reconciled the 30 original case predicates and twelve draft extensions with scope and evidence providers. M3 awaits owner review of the proposed requirements and support matrix. The next draft may use this input provisionally.
+A change reopens affected downstream checks. No approval, implementation
+grant or automatic advancement is implied.
