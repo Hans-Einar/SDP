@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T001 · 2026-12-23. The owner selected drafting through implementation planning.
+T002 · 2026-12-23. The owner requested a public review copy. C04-M3 awaits feedback.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -98,3 +98,17 @@ Final preparation. Verified clean WORK status, management and Toolkit
 checks, the Activity catalog, all snapshots, new predecessor and operation
 pins, lifecycle holds and working links. A separate review export includes
 the generated views and Blueprint. No external upload or product execution.
+
+## T002 — Public review copy
+
+2026-12-23. The owner requested GitHub access to the review documents
+and a short prompt for ChatGPT. Applied the SDP and Project Leader
+coordination rules for this C04-M3 handoff. Published the scoped
+[review entrypoint](https://github.com/Hans-Einar/SDP/blob/99813d9656a375af2155df38809455a5b085ae57/PG-Review/Start.md)
+on docs/pg-review-36773b9 from the 36773b9 export. The branch contains
+the combined document, eleven smaller parts, comparison SDL and the ZIP.
+Checked the entrypoint through GitHub and matched the public downloads
+of Start.md, Review.md and the archive byte for byte without credentials.
+The development branch, private pilot records and main were not pushed.
+KB052 remains at gate-review. Await review findings and owner disposition
+before changing the design or selecting execution.
