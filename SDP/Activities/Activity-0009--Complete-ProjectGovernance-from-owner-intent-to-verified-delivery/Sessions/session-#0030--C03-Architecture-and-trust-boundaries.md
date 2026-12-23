@@ -2,30 +2,29 @@
 
 ## Session roadmap
 
-T060 registration only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C02 before selecting M1.
-Sequence only. Equal slots show order without estimates.
+T001 · 2026-12-23. The owner selected drafting through implementation planning.
+Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
 gantt
     title C03 sequence only
     dateFormat YYYY-MM-DD
     section 04-Design
-    PLANNED Trace responsibilities :m1,2000-01-01,1d
-    PLANNED Compare boundaries :m2,after m1,1d
-    PLANNED Choose contracts :m3,after m2,1d
+    COMPLETED Trace responsibilities :done,m1,2000-01-01,1d
+    COMPLETED Compare boundaries :done,m2,after m1,1d
+    WAITING Choose contracts :m3,after m2,1d
 ```
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C03-M1](../04-Design/ArchitecturePlan.md#c03-m1) | Trace responsibilities | C02 | Pending |
-| planned | [C03-M2](../04-Design/ArchitecturePlan.md#c03-m2) | Compare boundaries | M1 | Pending |
-| planned | [C03-M3](../04-Design/ArchitecturePlan.md#c03-m3) | Choose contracts | M2 | Pending |
+| completed | [C03-M1](../04-Design/ArchitecturePlan.md#c03-m1) | Trace responsibilities | C02 draft | [Architecture](../04-Design/Architecture.md) · Responsibility map |
+| completed | [C03-M2](../04-Design/ArchitecturePlan.md#c03-m2) | Compare boundaries | M1 | [Architecture](../04-Design/Architecture.md) · Trust alternatives |
+| waiting | [C03-M3](../04-Design/ArchitecturePlan.md#c03-m3) | Choose contracts | M2 | [Architecture](../04-Design/Architecture.md) · Common transition review |
 
 | Field | Value |
 | --- | --- |
 | Session reference | SESSION-SDP-0030 |
-| Status | planned |
+| Status | paused |
 | Primary card | [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md) |
 | Snapshot date | 2026-12-23 |
 | Activity | ACTIVITY-SDP-0009 |
@@ -52,7 +51,7 @@ Write the architecture delta under 04-Design. Map one owner request to one effec
 SAD leads the [written plan](../04-Design/ArchitecturePlan.md#c03). Follow the
 [baseline](../02-Study/Baseline.md), [case register](../06-Verification/Acceptance.md) and
 [handoff rules](../Roadmap.md#handoff). Preserve the separate pilot decision.
-Planning permits no code edits or model mutation.
+Production edits are excluded. Only C04 may update the specifically authorized SDL WORK.
 
 | Contribution | Initial card state | Intended result |
 | --- | --- | --- |
@@ -65,7 +64,20 @@ Planning permits no code edits or model mutation.
 | [KB-SDP-070](../../../KanBan/backlog/%23070--Proposal--Headless-PG-progression.md) | backlog | Choose contracts within the linked scope |
 | [KB-SDP-067](../../../KanBan/backlog/%23067--Proposal--SDL-candidate-checks.md) | backlog | Choose contracts within the linked scope |
 
-The plan document is ready for discussion and its lifecycle is planned.
+Plan active for review preparation. Approval remains open.
 Record actual results and open obligations before handoff to [C04](../04-Design/DesignPlan.md#c04).
 First recheck the predecessor, scope and approvals. Preserve the
 [creation snapshot](../../.sessions/abe47307a01d7aa6c1fe96919a5f04e30e53ba82b826ba59b2a17eb772ac32e3.md).
+
+## T001 — Draft for owner review
+
+2026-12-23. The owner authorized preparation through design and
+implementation planning for review. Applied SDP, Project Leader 1.1.0,
+Planning, Architect and Traceability. One writer under
+[the scope check](session-%230028--C01-Study-and-owner-led-baseline.md#extended-owner-authority-and-concurrent-work-check).
+No product or pilot edits. Source contributions retained under the
+[card map](../01-Mandate/Cards.md). EVT-PM-SDP-000289 records the plan action.
+
+Mapped local control, four new logical units, source and model ownership and failure handling. M3 proposes one transition authority across three entrypoints. Architecture acceptance remains open. The next draft may use this input provisionally.
+A change reopens affected downstream checks. No approval, implementation
+grant or automatic advancement is implied.

@@ -4,7 +4,7 @@
 | --- | --- |
 | id | PLAN-SDP-0032 |
 | project | SDP |
-| state | planned |
+| state | active |
 | PlanType | ArchitecturePlan |
 | BranchPolicy | current |
 | CommitPolicy | milestone |
@@ -15,7 +15,7 @@
 
 Locate one authority for every transition. Decide where Go compiler queries, optional indexes, execution profiles and local steering attach to the shared service. Map deployment, trust, data lifetime and failure recovery before detailed design.
 
-Only [planning](../01-Mandate/Mandate.md) is authorized. Follow the
+The owner authorized design preparation for review under the [mandate](../01-Mandate/Mandate.md). Follow the
 [owner gate](../Decision.md) and [roadmap](../Roadmap.md) before selection.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
@@ -28,7 +28,7 @@ commits. Recheck concurrent work, grants, card selection and candidate pins
 before execution. No direct development on main or the handoff branch.
 A PR, merge or release needs its own authority.
 
-All steps below are pending. Follow the [case register](../06-Verification/Acceptance.md) for
+Draft delivered. The owner decision remains open. Follow the [case register](../06-Verification/Acceptance.md) for
 checks and the [handoff rules](../Roadmap.md#handoff) for accepted inputs.
 Record actual outputs, failed attempts, decisions and remaining risks under
 the milestone with links to evidence in its phase. Refer design and code proof
@@ -36,13 +36,17 @@ to the affected system trace. Keep management transitions in the shared ledger.
 
 ## C03
 
-**Architecture and trust boundaries** · 04-Design · Planned discussion
+**Architecture and trust boundaries** · 04-Design · Review draft
 
 Lead — SAD. Inputs — C02.
 
 Contributions — [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-054](../../../KanBan/backlog/%23054--Proposal--PG-attention-and-remote-coordination.md), [KB-SDP-066](../../../KanBan/backlog/%23066--Proposal--Revision-bound-code-facts.md), [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md), [KB-SDP-069](../../../KanBan/backlog/%23069--Proposal--Bounded-Blueprint-program.md), [KB-SDP-070](../../../KanBan/backlog/%23070--Proposal--Headless-PG-progression.md), [KB-SDP-067](../../../KanBan/backlog/%23067--Proposal--SDL-candidate-checks.md).
 
 Write the architecture delta under 04-Design. Map one owner request to one effect across service, controller, language adapter and model provider. Show exactly where a replay or forged grant stops.
+
+**Progress** · EVT-PM-SDP-000289 · [Architecture](Architecture.md) · [SESSION-SDP-0030](../Sessions/session-%230030--C03-Architecture-and-trust-boundaries.md)
+
+Mapped local control, four new logical units, source and model ownership and failure handling. M3 proposes one transition authority across three entrypoints. Architecture acceptance remains open.
 
 ### C03-M1
 
