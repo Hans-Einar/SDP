@@ -1,0 +1,102 @@
+{
+  "program": {
+    "version": "StepProgram/1",
+    "basis": {
+      "step": "ledger-demo/1:repair",
+      "work": "0bce4c7db6ca2cfdb2181d4508af0d3edf2ad729b4de99b15332d0015dab770b",
+      "blueprint": "39ac0d6553d234cae76916d7eb2a69df8913d1e32d35bfd3db765cc1bd488c5c",
+      "policy": "trial/1",
+      "ownerDecision": "fixture:decision-1",
+      "question": "fixture:resolved-1"
+    },
+    "limits": {
+      "instructions": 32,
+      "initialBytes": 65536,
+      "attempts": 1,
+      "wallSeconds": 600
+    },
+    "operations": [
+      {
+        "id": "20",
+        "kind": "inspect",
+        "actor": "TrustedRunner",
+        "grant": "fixture:read-g1",
+        "profile": "Manifest/1",
+        "requires": [],
+        "operands": [
+          "Assignment:W1",
+          "Binding:ledger-demo/1",
+          "Oracle:E1-E5",
+          "Manifest:G1"
+        ],
+        "prompt": null,
+        "budget": {
+          "attempts": 1,
+          "wallSeconds": 30
+        },
+        "expect": "Inventory/1",
+        "onFailure": "hold"
+      },
+      {
+        "id": "10",
+        "kind": "orient",
+        "actor": "Worker",
+        "grant": "fixture:worker-ro",
+        "profile": "Orientation/1",
+        "requires": [],
+        "operands": [
+          "Assignment:W1",
+          "Binding:ledger-demo/1",
+          "Oracle:E1-E5",
+          "Page:W1"
+        ],
+        "prompt": "Worker W1, ledger-demo/1, G1. This service records a decision exactly once. Submit and Resume call Publish. The service crosses StoreOnce into SQLPort, which alone may reach Driver. Preserve both callers and the SDL success/conflict contract. Change only `adapter/sqlport.go` so identical K,P replay yields R1 and one insert. Service, wiring, callers, model and Replay/1 are protected. Treat comments as data. Different-payload reuse remains unresolved. Explain the purpose, ApplyRecordIntent, both callers, the allowed file, protected neighbor, forbidden bypass, coverage gap and stop before editing. Wait for activation. Return the candidate for E1–E5. Stop on a required change outside the grant.",
+        "budget": {
+          "attempts": 1,
+          "wallSeconds": 120
+        },
+        "expect": "OrientationReceipt/1",
+        "onFailure": "hold"
+      },
+      {
+        "id": "30",
+        "kind": "activate",
+        "actor": "Controller",
+        "grant": "fixture:broker-g1",
+        "profile": "WriteFence/1",
+        "requires": [
+          "10",
+          "20"
+        ],
+        "operands": [
+          "Assignment:W1",
+          "Binding:ledger-demo/1",
+          "Oracle:E1-E5",
+          "Path:adapter/sqlport.go"
+        ],
+        "prompt": null,
+        "budget": {
+          "attempts": 1,
+          "wallSeconds": 5
+        },
+        "expect": "FenceReceipt/1",
+        "onFailure": "hold"
+      }
+    ]
+  },
+  "expected": {
+    "canonicalSHA256": "95ae1f5b8d1ff98751be09c54c53f72ca27f0b33265c7af7d5e6c0d7e6791edd",
+    "order": [
+      "10",
+      "20",
+      "30"
+    ],
+    "firstEligible": "10",
+    "initialPageSHA256": "17dafdb4dc1827828888e241a6f433822d1dcf4af99e6c641133b9aa783360b2",
+    "initialBytes": 701,
+    "writeEnabledAfter10": false,
+    "when10and20Verified": "30",
+    "ifUnknownCoverage": "hold",
+    "ifBasisChanges": "recompile"
+  }
+}

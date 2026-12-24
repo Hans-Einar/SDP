@@ -38,10 +38,10 @@ the affected operation. Advisory measurements cannot suppress failures.
 | --- | --- | --- | --- |
 | SDPTOOL-REQ-PG-01 · X01 | SAD shows validated, revision-bound views, baseline type, model ancestry and merge result. | New design with no RELEASE, unresolved conflict or changed approved input. | ModelGovernance inventory and exact owner record |
 | SDPTOOL-REQ-PG-02 · X02 | A worker can reproduce normalized facts for an identical build context. | Dirty overlay, generated input, tool, dependency or build flag changes invalidate the affected cache entry. | Language adapter and source manifest |
-| SDPTOOL-REQ-PG-03 · X03 | Map a reviewed endpoint to required production declaration, implementations and consumers per variant. | Test-only resolution, ambiguous rename or unsupported dispatch cannot satisfy required coverage. | Go type analysis and portability report |
+| SDPTOOL-REQ-PG-03 · X03 | Map a reviewed endpoint to required production declaration, implementations and consumers per variant. | Test-only resolution, ambiguous rename or unsupported dispatch cannot satisfy required coverage. | Capability and build coverage report per provider |
 | SDPTOOL-REQ-PG-04 · X04 | Keep an approved service boundary on the candidate. | Direct driver bypass fails with the exact edge even if functional tests pass. | Independent structural checker |
 | SDPTOOL-REQ-PG-05 · X05 | Preserve retry behavior under an identical request. | A well-typed repair returning a new receipt fails. | Trusted behavioral test on the same digest |
-| SDPTOOL-REQ-PG-06 · X06 | Deliver one task-specific first page to each assigned role before editing. | A role swap, required overflow, untrusted instruction or missing protected consumer stops unauthorized work. | Controller receipt plus fresh-agent orientation check |
+| SDPTOOL-REQ-PG-06 · X06 | Deliver one task-specific first page to each assigned role before editing. | A role swap, required overflow, untrusted instruction or missing protected consumer stops unauthorized work. | Broker denials, controller receipt and fresh-agent orientation check |
 | SDPTOOL-REQ-PG-07 · X07 | Resolve scoped read-only details and compare outcome and cost by role. | Reject stale, out-of-grant and path-escaping requests. Report misses even if faster. | Lookup audit and matched-task evidence |
 | SDPTOOL-REQ-PG-08 · X08 | Derive an immutable typed program deterministically for one selected step. | Refuse unknown handlers, forged permissions, cycles and unregistered profiles before effects. | Service validator and digest comparison |
 | SDPTOOL-REQ-PG-09 · X09 | Execute at most one eligible action per pass. | Race, duplicate, lease expiry and no progress cannot cause duplicate work. | Operation receipts, liveness observations and operator readout |
@@ -51,7 +51,7 @@ the affected operation. Advisory measurements cannot suppress failures.
 
 ## Support and trial proposal
 
-- First supported target for the new analysis is one pinned Linux amd64 Go
+- First proposed production profile for the new analysis is one pinned Linux amd64 Go
   workspace with explicit CGO, generated files and overlay manifest. Separate
   test and production variants. TypeScript is a portability experiment.
   Preserve the existing Codex 0.164.0 floor and capability-test later hosts.
@@ -79,3 +79,22 @@ limits, residual remote Steering and which actions may run unattended.
 Keep design approval, grant expansion, exceptions and final acceptance
 reserved to the authenticated owner. Continue into architecture on these
 assumptions for review only.
+
+## Revision predicates · owner review pending
+
+These refine existing cases. Keep their original identities and status.
+Require observed results at every affected release gate. A design example
+does not discharge a runtime test.
+
+| Finding and cases | Minimum additional acceptance condition | Decisive refusal |
+| --- | --- | --- |
+| B1 · PG-A20/28/29 | [One active execution home](../05-Implementation/Session-plans.md#sole-execution-membership) joins primary Session, plan contribution and live grant. | Reject a Session-only match, two owners or unresolved host on transfer. |
+| B2 · PG-A01–05/17/19–22/24/26 | [Route once](../04-Design/Design.md#service-routing-table) with checked leader routine each turn and explicit child limits. Preserve direct owner recovery and justified no-model work. | Replayed intake, absent routine or a bug label cannot widen rights. |
+| B3 · X06–07 | [Fence first write](../04-Design/Supervision.md#enforcing-the-first-write) on actual delivery and orientation. | Deny an early write even if later undone. Reject unsupported isolation. |
+| B4 · X01/04/05 | [Seal expected checks](../04-Design/Analysis.md#one-endpoint-and-a-protected-oracle) independently before the attempt. | Missing obligation or weakened test fails before trusting a green report. |
+| B5 · X02–05 | Require [portable evidence](../04-Design/Analysis.md#boundary-and-coverage) by capability, build root and rule across mixed languages. | Unsupported mandatory coverage holds its dependents. Independent navigation and planning remain usable. |
+| B6 · PG-A08/11/26/27, X08–09 | [One logical effect](../04-Design/Supervision.md#one-durable-effect) across callers and generations. Status observation requires no model call. | A lease timeout, old turn or completed question cannot authorize progression. |
+| B7 · PG-A07/22/23/27/28, X10–11 | [Revalidate dependencies and guard publication](../04-Design/Design.md#7-publication-and-validity) at the actual write. | A competing predecessor stops promotion. Reconcile a committed release without duplicate board effects. |
+
+[Composite gates and remote trial](../06-Verification/Acceptance.md#closure-evidence)
+remain open through integrated verification and owner disposition.

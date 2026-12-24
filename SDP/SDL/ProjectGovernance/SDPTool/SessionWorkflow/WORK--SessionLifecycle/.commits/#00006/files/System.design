@@ -1,0 +1,13 @@
+language design-core version 0.6.
+system SDPTool.
+includes "Completion.design".
+includes "CompletionContracts.design".
+includes "CompletionScenarios.design".
+includes "Contracts.design".
+includes "DesignGate.design".
+includes "Foundation.design".
+includes "ReviewBoundaries.design".
+includes "ReviewContracts.design".
+includes "ReviewScenarios.design".
+includes "Workflow.design".
+SDPTool contains SdpToolHost.

@@ -3,7 +3,7 @@
 ## Session roadmap
 
 T001 of Session 0028 authorized planning only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C05, C07, C08 before selecting M1.
+[owner decision](../Decision.md) and C05-M1, C07, C08 and approved automation limits before selecting M1.
 Sequence only. Equal slots show order without estimates.
 
 ```mermaid
@@ -18,7 +18,7 @@ gantt
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C09-M1](../05-Implementation/Plan.md#c09-m1) | Validate step | C05, C07, C08 | Pending |
+| planned | [C09-M1](../05-Implementation/Plan.md#c09-m1) | Validate step | C05-M1, C07, C08 and approved automation limits | Pending |
 | planned | [C09-M2](../05-Implementation/Plan.md#c09-m2) | Single action | M1 | Pending |
 | planned | [C09-M3](../05-Implementation/Plan.md#c09-m3) | Repeat and recover | M2 | Pending |
 
@@ -69,14 +69,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — governance, governanceapp, governancecontroller and cmd/sdp-controller. Narrow to actual files at selection.
-- Scenarios — ScheduleOneGrantedAction, SchedulerFindsUnknownAttempt, ScheduledOwnerWait.
+- Scenarios — ScheduleOneGrantedAction, SchedulerFindsUnknownAttempt, ScheduledOwnerWait, ReconcileRunningAttempt, RevokedAttemptReturnsLate.
 - Acceptance — X08–09, PG-A18, PG-A26. Check deterministic instruction digests and cycle rejection. Race two invocations for one grant, lose an acknowledgement and test identical no-progress results. CLI and MCP must show the same pending decision.
 - Stop and recover — Disable the single-pass entry. Keep mapped host recovery observable. Never install a timer or relaunch an uncertain attempt.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). Reconcile [host observations](../04-Design/Supervision.md) before one action.

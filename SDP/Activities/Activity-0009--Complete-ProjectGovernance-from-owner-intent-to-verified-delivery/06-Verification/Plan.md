@@ -46,15 +46,15 @@ Supply PGF7-C1 and the technical part of PGF8. Save a candidate manifest, negati
 
 ### C12-M1
 
-**Pin build.** Pin one PG build, supported hosts, test repositories, model lineage, policies and fixtures. Reconcile every PG-A case and added requirement with live plan state.
+**Pin build.** Pin one PG build, supported hosts, test repositories, model lineage, policies and fixtures. Reconcile every PG-A case and added requirement with live plan state. Pin all 51 rows to the candidate and identify unsatisfied closure evidence.
 
 ### C12-M2
 
-**Run combined matrix.** Execute the combined native matrix including owner rejection and change, repair, model drift, shared-card retention, real conflict, interruption, CLI takeover and exact release evidence. Exercise selected local/remote steering.
+**Run combined matrix.** Execute the combined native matrix including owner rejection and change, repair, model drift, shared-card retention, real conflict, interruption, CLI takeover and exact release evidence. Exercise selected local/remote steering. Include actual owner review, both independent Sessions, interrupted promotion and C11 restoration.
 
 ### C12-M3
 
-**Independent review.** Obtain independent review of PG itself. Record findings, fixes and affected reruns. Produce the final case-by-case verdict and residual risks on one candidate.
+**Independent review.** Obtain independent review of PG itself. Record findings, fixes and affected reruns. Produce the final case-by-case verdict and residual risks on one candidate. Verify independence from implementation. Reopen affected cases on any material fix.
 
 **Stop or recover.** Invalidate dependent results after any relevant change. Separate prior fixture evidence from the end-to-end verdict.
 
@@ -70,14 +70,18 @@ Supply the owner part of PGF8 and PGF9. Record the real trial, owner decision an
 
 ### C13-M1
 
-**Real trial.** Owner runs a representative task, steers it, resumes it, checks the actual result and explains remaining work using only supported surfaces. Record friction and requested changes.
+**Real trial.** Owner runs a representative task, steers it, resumes it, checks the actual result and explains remaining work using only supported surfaces. Record friction and requested changes. Record a real owner decision and observed control after disconnect. Keep remote proof distinct.
 
 ### C13-M2
 
-**Reconcile scope.** Resolve PGF9, remote Steering, old plan commitments, extension scope and remaining transfers explicitly. Reconcile milestones, cards, Sessions, model disposition and linked evidence with the ledger.
+**Reconcile scope.** Resolve PGF9, remote Steering, old plan commitments, extension scope and remaining transfers explicitly. Reconcile milestones, cards, Sessions, model disposition and linked evidence with the ledger. Apply the remote trial or signed transfer rule. Preserve open scope and residual risk.
 
 ### C13-M3
 
-**Owner verdict.** Record owner verdict and precise scope, documentation, known limitations and maintenance handoff. Prepare the agreed combined PR only when authorized and ready. Keep merge and publication separately controlled.
+**Owner verdict.** Record owner verdict and precise scope, documentation, known limitations and maintenance handoff. Prepare the agreed combined PR only when authorized and ready. Keep merge and publication separately controlled. Require explicit final acceptance and separate authority for any external action.
 
 **Stop or recover.** A rejected result returns to the responsible milestone. Keep overall completion open if any mandatory outcome or owner decision is missing.
+
+**2026-12-24 · Review revision** · EVT-PM-SDP-000298 · [Basis](Acceptance.md) · [Owner decision pending](../Revision.md)
+
+C12–13 retain integrated evidence, independent review, actual owner trial and separate remote disposition. No candidate or trial selected.

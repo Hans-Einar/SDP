@@ -7,3 +7,5 @@ This phase contains the Activity's relevant records and references. Readiness fo
 [Architecture](Architecture.md)
 
 [Design](Design.md)
+
+[Current evidence](Revision-evidence.md) · [Observation and write access](Supervision.md) · [Portable facts](Analysis.md) · [Shared instruction](Instruction.md)

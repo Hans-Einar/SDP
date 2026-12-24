@@ -1,0 +1,437 @@
+language design-core version 0.6.
+message AccessObserved.
+contract AccessObservedBody.
+field AccessObservedBodyFence.
+field AccessObservedBodyOutcome.
+channel ActionReservations.
+contract ActionReservationsProtocol.
+message ActivateScopedAccess.
+contract ActivateScopedAccessBody.
+field ActivateScopedAccessBodyDelivery.
+field ActivateScopedAccessBodyGrant.
+field ActivateScopedAccessBodyOrientation.
+field ActivateScopedAccessBodyReservation.
+message ArchitectAnswer.
+contract ArchitectAnswerBody.
+field ArchitectAnswerBodyProposal.
+field ArchitectAnswerBodyQuestion.
+channel ArchitectQuestions.
+contract ArchitectQuestionsProtocol.
+message AskBoundQuestion.
+contract AskBoundQuestionBody.
+field AskBoundQuestionBodyQuestion.
+field AskBoundQuestionBodyReservation.
+message CompareAndPromote.
+contract CompareAndPromoteBody.
+field CompareAndPromoteBodyIntent.
+field CompareAndPromoteBodyPredecessor.
+message DispositionObserved.
+contract DispositionObservedBody.
+field DispositionObservedBodyNext.
+field DispositionObservedBodyReceipt.
+message FencePriorAccess.
+contract FencePriorAccessBody.
+field FencePriorAccessBodyReservation.
+channel FreshReview.
+contract FreshReviewProtocol.
+channel HostSignals.
+contract HostSignalsProtocol.
+message InspectPromotion.
+contract InspectPromotionBody.
+field InspectPromotionBodyIntent.
+message ObservationRecorded.
+contract ObservationRecordedBody.
+field ObservationRecordedBodyDisposition.
+message OrientationReturned.
+contract OrientationReturnedBody.
+field OrientationReturnedBodyAnswer.
+field OrientationReturnedBodyDelivery.
+channel OwnerDecisions.
+contract OwnerDecisionsProtocol.
+message PresentReadOnlyContext.
+contract PresentReadOnlyContextBody.
+field PresentReadOnlyContextBodyChallenge.
+field PresentReadOnlyContextBodyDelivery.
+message ProfileReport.
+contract ProfileReportBody.
+field ProfileReportBodyCoverage.
+field ProfileReportBodyEvidence.
+channel PromotionChecks.
+contract PromotionChecksProtocol.
+message PromotionObserved.
+contract PromotionObservedBody.
+field PromotionObservedBodyOutcome.
+field PromotionObservedBodyReceipt.
+message PromotionResult.
+contract PromotionResultBody.
+field PromotionResultBodyOutcome.
+field PromotionResultBodyReceipt.
+channel ReleaseBoundary.
+contract ReleaseBoundaryProtocol.
+message ReleaseHistory.
+contract ReleaseHistoryBody.
+field ReleaseHistoryBodyObservation.
+channel ReleaseLookup.
+contract ReleaseLookupProtocol.
+message ReportTurnObservation.
+contract ReportTurnObservationBody.
+field ReportTurnObservationBodyCorrelation.
+field ReportTurnObservationBodyObservation.
+message RequestIndependentReview.
+contract RequestIndependentReviewBody.
+field RequestIndependentReviewBodyCandidate.
+field RequestIndependentReviewBodyReports.
+message ReservationObserved.
+contract ReservationObservedBody.
+field ReservationObservedBodyOutcome.
+field ReservationObservedBodyReservation.
+message ReserveAction.
+contract ReserveActionBody.
+field ReserveActionBodyAction.
+field ReserveActionBodyBasis.
+field ReserveActionBodyGeneration.
+message ResolvePromotion.
+contract ResolvePromotionBody.
+field ResolvePromotionBodyIntent.
+message ReviewReport.
+contract ReviewReportBody.
+field ReviewReportBodyFindings.
+field ReviewReportBodyVerdict.
+message RevocationObserved.
+contract RevocationObservedBody.
+field RevocationObservedBodyFence.
+field RevocationObservedBodyOutcome.
+channel Revocations.
+contract RevocationsProtocol.
+channel RoleOrientation.
+contract RoleOrientationProtocol.
+message RunPinnedProfile.
+contract RunPinnedProfileBody.
+field RunPinnedProfileBodyCandidate.
+field RunPinnedProfileBodyOracle.
+message SubmitOwnerDisposition.
+contract SubmitOwnerDispositionBody.
+field SubmitOwnerDispositionBodyBasis.
+field SubmitOwnerDispositionBodyDecision.
+channel TrustedChecks.
+contract TrustedChecksProtocol.
+channel WriteGate.
+contract WriteGateProtocol.
+AccessObserved has message-kind = result.
+AccessObserved replies-to ActivateScopedAccess.
+AccessObserved upholds AccessObservedBody.
+AccessObservedBody has completeness = closed.
+AccessObservedBody has-field AccessObservedBodyFence.
+AccessObservedBody has-field AccessObservedBodyOutcome.
+AccessObservedBodyFence has presence = required.
+AccessObservedBodyFence has value-type = text.
+AccessObservedBodyOutcome has presence = required.
+AccessObservedBodyOutcome has value-type = text.
+ActionReservations upholds ActionReservationsProtocol.
+ActionReservationsProtocol has completeness = closed.
+ActionReservationsProtocol permits ReservationObserved.
+ActionReservationsProtocol permits ReserveAction.
+ActivateScopedAccess has message-kind = request.
+ActivateScopedAccess upholds ActivateScopedAccessBody.
+ActivateScopedAccessBody has completeness = closed.
+ActivateScopedAccessBody has-field ActivateScopedAccessBodyDelivery.
+ActivateScopedAccessBody has-field ActivateScopedAccessBodyGrant.
+ActivateScopedAccessBody has-field ActivateScopedAccessBodyOrientation.
+ActivateScopedAccessBody has-field ActivateScopedAccessBodyReservation.
+ActivateScopedAccessBodyDelivery has presence = required.
+ActivateScopedAccessBodyDelivery has value-type = text.
+ActivateScopedAccessBodyGrant has presence = required.
+ActivateScopedAccessBodyGrant has value-type = text.
+ActivateScopedAccessBodyOrientation has presence = required.
+ActivateScopedAccessBodyOrientation has value-type = text.
+ActivateScopedAccessBodyReservation has presence = required.
+ActivateScopedAccessBodyReservation has value-type = text.
+ArchitectAnswer has message-kind = result.
+ArchitectAnswer replies-to AskBoundQuestion.
+ArchitectAnswer upholds ArchitectAnswerBody.
+ArchitectAnswerBody has completeness = closed.
+ArchitectAnswerBody has-field ArchitectAnswerBodyProposal.
+ArchitectAnswerBody has-field ArchitectAnswerBodyQuestion.
+ArchitectAnswerBodyProposal has presence = required.
+ArchitectAnswerBodyProposal has value-type = text.
+ArchitectAnswerBodyQuestion has presence = required.
+ArchitectAnswerBodyQuestion has value-type = text.
+ArchitectQuestions upholds ArchitectQuestionsProtocol.
+ArchitectQuestionsProtocol has completeness = closed.
+ArchitectQuestionsProtocol permits ArchitectAnswer.
+ArchitectQuestionsProtocol permits AskBoundQuestion.
+AskBoundQuestion has message-kind = request.
+AskBoundQuestion upholds AskBoundQuestionBody.
+AskBoundQuestionBody has completeness = closed.
+AskBoundQuestionBody has-field AskBoundQuestionBodyQuestion.
+AskBoundQuestionBody has-field AskBoundQuestionBodyReservation.
+AskBoundQuestionBodyQuestion has presence = required.
+AskBoundQuestionBodyQuestion has value-type = text.
+AskBoundQuestionBodyReservation has presence = required.
+AskBoundQuestionBodyReservation has value-type = text.
+CompareAndPromote has message-kind = request.
+CompareAndPromote upholds CompareAndPromoteBody.
+CompareAndPromoteBody has completeness = closed.
+CompareAndPromoteBody has-field CompareAndPromoteBodyIntent.
+CompareAndPromoteBody has-field CompareAndPromoteBodyPredecessor.
+CompareAndPromoteBodyIntent has presence = required.
+CompareAndPromoteBodyIntent has value-type = text.
+CompareAndPromoteBodyPredecessor has presence = required.
+CompareAndPromoteBodyPredecessor has value-type = text.
+DispositionObserved has message-kind = result.
+DispositionObserved replies-to SubmitOwnerDisposition.
+DispositionObserved upholds DispositionObservedBody.
+DispositionObservedBody has completeness = closed.
+DispositionObservedBody has-field DispositionObservedBodyNext.
+DispositionObservedBody has-field DispositionObservedBodyReceipt.
+DispositionObservedBodyNext has presence = required.
+DispositionObservedBodyNext has value-type = text.
+DispositionObservedBodyReceipt has presence = required.
+DispositionObservedBodyReceipt has value-type = text.
+ExternalAssignedRole uses RoleOrientation as receiver of PresentReadOnlyContext in mode RoutineHandling.
+ExternalAssignedRole uses RoleOrientation as sender of OrientationReturned in mode RoutineHandling.
+ExternalOwnerCli uses OwnerDecisions as receiver of DispositionObserved in mode RoutineHandling.
+ExternalOwnerCli uses OwnerDecisions as sender of SubmitOwnerDisposition in mode RoutineHandling.
+ExternalSAD uses ArchitectQuestions as receiver of AskBoundQuestion in mode RoutineHandling.
+ExternalSAD uses ArchitectQuestions as sender of ArchitectAnswer in mode RoutineHandling.
+FencePriorAccess has message-kind = request.
+FencePriorAccess upholds FencePriorAccessBody.
+FencePriorAccessBody has completeness = closed.
+FencePriorAccessBody has-field FencePriorAccessBodyReservation.
+FencePriorAccessBodyReservation has presence = required.
+FencePriorAccessBodyReservation has value-type = text.
+FreshReview upholds FreshReviewProtocol.
+FreshReviewProtocol has completeness = closed.
+FreshReviewProtocol permits RequestIndependentReview.
+FreshReviewProtocol permits ReviewReport.
+HostActionGateway uses ArchitectQuestions as receiver of ArchitectAnswer in mode RoutineHandling.
+HostActionGateway uses ArchitectQuestions as sender of AskBoundQuestion in mode RoutineHandling.
+HostActionGateway uses HostSignals as receiver of ObservationRecorded in mode RoutineHandling.
+HostActionGateway uses HostSignals as sender of ReportTurnObservation in mode RoutineHandling.
+HostActionGateway uses Revocations as receiver of FencePriorAccess in mode RoutineHandling.
+HostActionGateway uses Revocations as sender of RevocationObserved in mode RoutineHandling.
+HostActionGateway uses RoleOrientation as receiver of OrientationReturned in mode RoutineHandling.
+HostActionGateway uses RoleOrientation as sender of PresentReadOnlyContext in mode RoutineHandling.
+HostActionGateway uses WriteGate as receiver of ActivateScopedAccess in mode RoutineHandling.
+HostActionGateway uses WriteGate as sender of AccessObserved in mode RoutineHandling.
+HostSignals upholds HostSignalsProtocol.
+HostSignalsProtocol has completeness = closed.
+HostSignalsProtocol permits ObservationRecorded.
+HostSignalsProtocol permits ReportTurnObservation.
+IndependentReviewer uses FreshReview as receiver of RequestIndependentReview in mode RoutineHandling.
+IndependentReviewer uses FreshReview as sender of ReviewReport in mode RoutineHandling.
+InspectPromotion has message-kind = request.
+InspectPromotion upholds InspectPromotionBody.
+InspectPromotionBody has completeness = closed.
+InspectPromotionBody has-field InspectPromotionBodyIntent.
+InspectPromotionBodyIntent has presence = required.
+InspectPromotionBodyIntent has value-type = text.
+ModelGateAdapter uses PromotionChecks as receiver of ResolvePromotion in mode RoutineHandling.
+ModelGateAdapter uses PromotionChecks as sender of PromotionObserved in mode RoutineHandling.
+ModelGateAdapter uses ReleaseBoundary as receiver of PromotionResult in mode RoutineHandling.
+ModelGateAdapter uses ReleaseBoundary as sender of CompareAndPromote in mode RoutineHandling.
+ModelGateAdapter uses ReleaseLookup as receiver of ReleaseHistory in mode RoutineHandling.
+ModelGateAdapter uses ReleaseLookup as sender of InspectPromotion in mode RoutineHandling.
+ModelReleaseProvider uses ReleaseBoundary as receiver of CompareAndPromote in mode RoutineHandling.
+ModelReleaseProvider uses ReleaseBoundary as sender of PromotionResult in mode RoutineHandling.
+ModelReleaseProvider uses ReleaseLookup as receiver of InspectPromotion in mode RoutineHandling.
+ModelReleaseProvider uses ReleaseLookup as sender of ReleaseHistory in mode RoutineHandling.
+ObservationRecorded has message-kind = result.
+ObservationRecorded replies-to ReportTurnObservation.
+ObservationRecorded upholds ObservationRecordedBody.
+ObservationRecordedBody has completeness = closed.
+ObservationRecordedBody has-field ObservationRecordedBodyDisposition.
+ObservationRecordedBodyDisposition has presence = required.
+ObservationRecordedBodyDisposition has value-type = text.
+OrientationReturned has message-kind = result.
+OrientationReturned replies-to PresentReadOnlyContext.
+OrientationReturned upholds OrientationReturnedBody.
+OrientationReturnedBody has completeness = closed.
+OrientationReturnedBody has-field OrientationReturnedBodyAnswer.
+OrientationReturnedBody has-field OrientationReturnedBodyDelivery.
+OrientationReturnedBodyAnswer has presence = required.
+OrientationReturnedBodyAnswer has value-type = text.
+OrientationReturnedBodyDelivery has presence = required.
+OrientationReturnedBodyDelivery has value-type = text.
+OwnerDecisions upholds OwnerDecisionsProtocol.
+OwnerDecisionsProtocol has completeness = closed.
+OwnerDecisionsProtocol permits DispositionObserved.
+OwnerDecisionsProtocol permits SubmitOwnerDisposition.
+PresentReadOnlyContext has message-kind = request.
+PresentReadOnlyContext upholds PresentReadOnlyContextBody.
+PresentReadOnlyContextBody has completeness = closed.
+PresentReadOnlyContextBody has-field PresentReadOnlyContextBodyChallenge.
+PresentReadOnlyContextBody has-field PresentReadOnlyContextBodyDelivery.
+PresentReadOnlyContextBodyChallenge has presence = required.
+PresentReadOnlyContextBodyChallenge has value-type = text.
+PresentReadOnlyContextBodyDelivery has presence = required.
+PresentReadOnlyContextBodyDelivery has value-type = text.
+ProfileReport has message-kind = result.
+ProfileReport replies-to RunPinnedProfile.
+ProfileReport upholds ProfileReportBody.
+ProfileReportBody has completeness = closed.
+ProfileReportBody has-field ProfileReportBodyCoverage.
+ProfileReportBody has-field ProfileReportBodyEvidence.
+ProfileReportBodyCoverage has presence = required.
+ProfileReportBodyCoverage has value-type = text.
+ProfileReportBodyEvidence has presence = required.
+ProfileReportBodyEvidence has value-type = text.
+PromotionChecks upholds PromotionChecksProtocol.
+PromotionChecksProtocol has completeness = closed.
+PromotionChecksProtocol permits PromotionObserved.
+PromotionChecksProtocol permits ResolvePromotion.
+PromotionObserved has message-kind = result.
+PromotionObserved replies-to ResolvePromotion.
+PromotionObserved upholds PromotionObservedBody.
+PromotionObservedBody has completeness = closed.
+PromotionObservedBody has-field PromotionObservedBodyOutcome.
+PromotionObservedBody has-field PromotionObservedBodyReceipt.
+PromotionObservedBodyOutcome has presence = required.
+PromotionObservedBodyOutcome has value-type = text.
+PromotionObservedBodyReceipt has presence = required.
+PromotionObservedBodyReceipt has value-type = text.
+PromotionResult has message-kind = result.
+PromotionResult replies-to CompareAndPromote.
+PromotionResult upholds PromotionResultBody.
+PromotionResultBody has completeness = closed.
+PromotionResultBody has-field PromotionResultBodyOutcome.
+PromotionResultBody has-field PromotionResultBodyReceipt.
+PromotionResultBodyOutcome has presence = required.
+PromotionResultBodyOutcome has value-type = text.
+PromotionResultBodyReceipt has presence = required.
+PromotionResultBodyReceipt has value-type = text.
+ReleaseBoundary upholds ReleaseBoundaryProtocol.
+ReleaseBoundaryProtocol has completeness = closed.
+ReleaseBoundaryProtocol permits CompareAndPromote.
+ReleaseBoundaryProtocol permits PromotionResult.
+ReleaseHistory has message-kind = result.
+ReleaseHistory replies-to InspectPromotion.
+ReleaseHistory upholds ReleaseHistoryBody.
+ReleaseHistoryBody has completeness = closed.
+ReleaseHistoryBody has-field ReleaseHistoryBodyObservation.
+ReleaseHistoryBodyObservation has presence = required.
+ReleaseHistoryBodyObservation has value-type = text.
+ReleaseLookup upholds ReleaseLookupProtocol.
+ReleaseLookupProtocol has completeness = closed.
+ReleaseLookupProtocol permits InspectPromotion.
+ReleaseLookupProtocol permits ReleaseHistory.
+ReportTurnObservation has message-kind = request.
+ReportTurnObservation upholds ReportTurnObservationBody.
+ReportTurnObservationBody has completeness = closed.
+ReportTurnObservationBody has-field ReportTurnObservationBodyCorrelation.
+ReportTurnObservationBody has-field ReportTurnObservationBodyObservation.
+ReportTurnObservationBodyCorrelation has presence = required.
+ReportTurnObservationBodyCorrelation has value-type = text.
+ReportTurnObservationBodyObservation has presence = required.
+ReportTurnObservationBodyObservation has value-type = text.
+RequestIndependentReview has message-kind = request.
+RequestIndependentReview upholds RequestIndependentReviewBody.
+RequestIndependentReviewBody has completeness = closed.
+RequestIndependentReviewBody has-field RequestIndependentReviewBodyCandidate.
+RequestIndependentReviewBody has-field RequestIndependentReviewBodyReports.
+RequestIndependentReviewBodyCandidate has presence = required.
+RequestIndependentReviewBodyCandidate has value-type = text.
+RequestIndependentReviewBodyReports has presence = required.
+RequestIndependentReviewBodyReports has value-type = text.
+ReservationObserved has message-kind = result.
+ReservationObserved replies-to ReserveAction.
+ReservationObserved upholds ReservationObservedBody.
+ReservationObservedBody has completeness = closed.
+ReservationObservedBody has-field ReservationObservedBodyOutcome.
+ReservationObservedBody has-field ReservationObservedBodyReservation.
+ReservationObservedBodyOutcome has presence = required.
+ReservationObservedBodyOutcome has value-type = text.
+ReservationObservedBodyReservation has presence = required.
+ReservationObservedBodyReservation has value-type = text.
+ReserveAction has message-kind = request.
+ReserveAction upholds ReserveActionBody.
+ReserveActionBody has completeness = closed.
+ReserveActionBody has-field ReserveActionBodyAction.
+ReserveActionBody has-field ReserveActionBodyBasis.
+ReserveActionBody has-field ReserveActionBodyGeneration.
+ReserveActionBodyAction has presence = required.
+ReserveActionBodyAction has value-type = text.
+ReserveActionBodyBasis has presence = required.
+ReserveActionBodyBasis has value-type = text.
+ReserveActionBodyGeneration has presence = required.
+ReserveActionBodyGeneration has value-type = text.
+ResolvePromotion has message-kind = request.
+ResolvePromotion upholds ResolvePromotionBody.
+ResolvePromotionBody has completeness = closed.
+ResolvePromotionBody has-field ResolvePromotionBodyIntent.
+ResolvePromotionBodyIntent has presence = required.
+ResolvePromotionBodyIntent has value-type = text.
+ReviewReport has message-kind = result.
+ReviewReport replies-to RequestIndependentReview.
+ReviewReport upholds ReviewReportBody.
+ReviewReportBody has completeness = closed.
+ReviewReportBody has-field ReviewReportBodyFindings.
+ReviewReportBody has-field ReviewReportBodyVerdict.
+ReviewReportBodyFindings has presence = required.
+ReviewReportBodyFindings has value-type = text.
+ReviewReportBodyVerdict has presence = required.
+ReviewReportBodyVerdict has value-type = text.
+RevocationObserved has message-kind = result.
+RevocationObserved replies-to FencePriorAccess.
+RevocationObserved upholds RevocationObservedBody.
+RevocationObservedBody has completeness = closed.
+RevocationObservedBody has-field RevocationObservedBodyFence.
+RevocationObservedBody has-field RevocationObservedBodyOutcome.
+RevocationObservedBodyFence has presence = required.
+RevocationObservedBodyFence has value-type = text.
+RevocationObservedBodyOutcome has presence = required.
+RevocationObservedBodyOutcome has value-type = text.
+Revocations upholds RevocationsProtocol.
+RevocationsProtocol has completeness = closed.
+RevocationsProtocol permits FencePriorAccess.
+RevocationsProtocol permits RevocationObserved.
+RoleOrientation upholds RoleOrientationProtocol.
+RoleOrientationProtocol has completeness = closed.
+RoleOrientationProtocol permits OrientationReturned.
+RoleOrientationProtocol permits PresentReadOnlyContext.
+RunPinnedProfile has message-kind = request.
+RunPinnedProfile upholds RunPinnedProfileBody.
+RunPinnedProfileBody has completeness = closed.
+RunPinnedProfileBody has-field RunPinnedProfileBodyCandidate.
+RunPinnedProfileBody has-field RunPinnedProfileBodyOracle.
+RunPinnedProfileBodyCandidate has presence = required.
+RunPinnedProfileBodyCandidate has value-type = text.
+RunPinnedProfileBodyOracle has presence = required.
+RunPinnedProfileBodyOracle has value-type = text.
+RunRepository uses ActionReservations as receiver of ReserveAction in mode RoutineHandling.
+RunRepository uses ActionReservations as sender of ReservationObserved in mode RoutineHandling.
+SessionCoordinator uses ActionReservations as receiver of ReservationObserved in mode RoutineHandling.
+SessionCoordinator uses ActionReservations as sender of ReserveAction in mode RoutineHandling.
+SessionCoordinator uses FreshReview as receiver of ReviewReport in mode RoutineHandling.
+SessionCoordinator uses FreshReview as sender of RequestIndependentReview in mode RoutineHandling.
+SessionCoordinator uses HostSignals as receiver of ReportTurnObservation in mode RoutineHandling.
+SessionCoordinator uses HostSignals as sender of ObservationRecorded in mode RoutineHandling.
+SessionCoordinator uses OwnerDecisions as receiver of SubmitOwnerDisposition in mode RoutineHandling.
+SessionCoordinator uses OwnerDecisions as sender of DispositionObserved in mode RoutineHandling.
+SessionCoordinator uses PromotionChecks as receiver of PromotionObserved in mode RoutineHandling.
+SessionCoordinator uses PromotionChecks as sender of ResolvePromotion in mode RoutineHandling.
+SessionCoordinator uses Revocations as receiver of RevocationObserved in mode RoutineHandling.
+SessionCoordinator uses Revocations as sender of FencePriorAccess in mode RoutineHandling.
+SessionCoordinator uses TrustedChecks as receiver of ProfileReport in mode RoutineHandling.
+SessionCoordinator uses TrustedChecks as sender of RunPinnedProfile in mode RoutineHandling.
+SessionCoordinator uses WriteGate as receiver of AccessObserved in mode RoutineHandling.
+SessionCoordinator uses WriteGate as sender of ActivateScopedAccess in mode RoutineHandling.
+SubmitOwnerDisposition has message-kind = request.
+SubmitOwnerDisposition upholds SubmitOwnerDispositionBody.
+SubmitOwnerDispositionBody has completeness = closed.
+SubmitOwnerDispositionBody has-field SubmitOwnerDispositionBodyBasis.
+SubmitOwnerDispositionBody has-field SubmitOwnerDispositionBodyDecision.
+SubmitOwnerDispositionBodyBasis has presence = required.
+SubmitOwnerDispositionBodyBasis has value-type = text.
+SubmitOwnerDispositionBodyDecision has presence = required.
+SubmitOwnerDispositionBodyDecision has value-type = text.
+TrustedChecks upholds TrustedChecksProtocol.
+TrustedChecksProtocol has completeness = closed.
+TrustedChecksProtocol permits ProfileReport.
+TrustedChecksProtocol permits RunPinnedProfile.
+TrustedProfileRunner uses TrustedChecks as receiver of RunPinnedProfile in mode RoutineHandling.
+TrustedProfileRunner uses TrustedChecks as sender of ProfileReport in mode RoutineHandling.
+WriteGate upholds WriteGateProtocol.
+WriteGateProtocol has completeness = closed.
+WriteGateProtocol permits AccessObserved.
+WriteGateProtocol permits ActivateScopedAccess.

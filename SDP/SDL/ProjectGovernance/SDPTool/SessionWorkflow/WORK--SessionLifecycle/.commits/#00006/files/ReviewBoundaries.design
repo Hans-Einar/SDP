@@ -1,0 +1,48 @@
+language design-core version 0.6.
+functionality EnforceScopedWrites.
+unit ExternalAssignedRole.
+unit ExternalSAD.
+functionality GuardReleasePredecessor.
+unit IndependentReviewer.
+unit ModelReleaseProvider.
+functionality ReconcileObservedTurn.
+functionality RequireOrientation.
+functionality ReserveLogicalAction.
+unit TrustedProfileRunner.
+functionality ValidateIndependentExpectations.
+functionality VerifyBuildCoverage.
+ConformanceEvaluator owns ValidateIndependentExpectations.
+EnforceScopedWrites allocated-to SdpToolHost in mode RoutineHandling.
+EnforceScopedWrites contributes-to SessionExecution.
+EnforceScopedWrites realizes GovernedSessionLifecycle.
+GuardReleasePredecessor allocated-to SdpToolHost in mode RoutineHandling.
+GuardReleasePredecessor contributes-to SessionExecution.
+GuardReleasePredecessor realizes GovernedSessionLifecycle.
+HostActionGateway owns EnforceScopedWrites.
+ModelGateAdapter owns GuardReleasePredecessor.
+ReconcileObservedTurn allocated-to SdpToolHost in mode RoutineHandling.
+ReconcileObservedTurn contributes-to SessionExecution.
+ReconcileObservedTurn realizes GovernedSessionLifecycle.
+RequireOrientation allocated-to SdpToolHost in mode RoutineHandling.
+RequireOrientation contributes-to SessionExecution.
+RequireOrientation realizes GovernedSessionLifecycle.
+ReserveLogicalAction allocated-to SdpToolHost in mode RoutineHandling.
+ReserveLogicalAction contributes-to SessionExecution.
+ReserveLogicalAction realizes GovernedSessionLifecycle.
+SessionCoordinator owns ReconcileObservedTurn.
+SessionCoordinator owns RequireOrientation.
+SessionCoordinator owns ReserveLogicalAction.
+SessionWorkflowDelivery addresses EnforceScopedWrites.
+SessionWorkflowDelivery addresses GuardReleasePredecessor.
+SessionWorkflowDelivery addresses ReconcileObservedTurn.
+SessionWorkflowDelivery addresses RequireOrientation.
+SessionWorkflowDelivery addresses ReserveLogicalAction.
+SessionWorkflowDelivery addresses ValidateIndependentExpectations.
+SessionWorkflowDelivery addresses VerifyBuildCoverage.
+SourceFactResolver owns VerifyBuildCoverage.
+ValidateIndependentExpectations allocated-to SdpToolHost in mode RoutineHandling.
+ValidateIndependentExpectations contributes-to SessionExecution.
+ValidateIndependentExpectations realizes GovernedSessionLifecycle.
+VerifyBuildCoverage allocated-to SdpToolHost in mode RoutineHandling.
+VerifyBuildCoverage contributes-to SessionExecution.
+VerifyBuildCoverage realizes GovernedSessionLifecycle.

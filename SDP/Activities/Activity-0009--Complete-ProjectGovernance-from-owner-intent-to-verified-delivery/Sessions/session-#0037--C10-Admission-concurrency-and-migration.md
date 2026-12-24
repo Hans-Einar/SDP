@@ -71,14 +71,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — governance, governanceapp, governancemcp and cmd/sdp-controller. Narrow to actual files at selection.
-- Scenarios — StaleApprovalPreventsDispatch, ChangedCandidatePreventsPromotion.
+- Scenarios — StaleApprovalPreventsDispatch, ChangedCandidatePreventsPromotion, LeaderUsesSameWorkflowBoundary, OwnerDecidesOnInspectedDesign.
 - Acceptance — PGF1–4, PG-A01–05, PG-A19–22, PG-A24, PG-A28–29, X10. Exercise question, reuse, amendment, uncovered work and skill failure. Admit two disjoint Masters. Refuse a third on semantic, path or ledger overlap. Demonstrate drift at review, removed work and directed transfer without duplicate membership.
 - Stop and recover — Freeze new admission on ambiguous state. Preserve claim owners, original routine, partial cards, uncommitted edits and outstanding scope.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). Require distinct admission and short publication locks.

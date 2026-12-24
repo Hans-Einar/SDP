@@ -1,0 +1,3264 @@
+{
+  "ID": "PG-C04-REVISION",
+  "Intent": "Compare the review revision to the preserved 00005 design. No execution grant.",
+  "Context": [
+    "SDPTool/unit/SessionCoordinator",
+    "SDPTool/unit/HostActionGateway"
+  ],
+  "Exclude": [],
+  "AllowedChanges": [
+    {
+      "Element": "",
+      "Fact": "ConformanceEvaluator owns ValidateIndependentExpectations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "EnforceScopedWrites allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "EnforceScopedWrites contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "EnforceScopedWrites realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "GuardReleasePredecessor allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "GuardReleasePredecessor contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "GuardReleasePredecessor realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway owns EnforceScopedWrites.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter owns GuardReleasePredecessor.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileObservedTurn allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileObservedTurn contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileObservedTurn realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequireOrientation allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequireOrientation contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequireOrientation realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveLogicalAction allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveLogicalAction contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveLogicalAction realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator owns ReconcileObservedTurn.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator owns RequireOrientation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator owns ReserveLogicalAction.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses EnforceScopedWrites.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses GuardReleasePredecessor.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses ReconcileObservedTurn.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses RequireOrientation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses ReserveLogicalAction.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses ValidateIndependentExpectations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionWorkflowDelivery addresses VerifyBuildCoverage.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SourceFactResolver owns VerifyBuildCoverage.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ValidateIndependentExpectations allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ValidateIndependentExpectations contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ValidateIndependentExpectations realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyBuildCoverage allocated-to SdpToolHost in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyBuildCoverage contributes-to SessionExecution.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyBuildCoverage realizes GovernedSessionLifecycle.",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/EnforceScopedWrites",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/GuardReleasePredecessor",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/ReconcileObservedTurn",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/RequireOrientation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/ReserveLogicalAction",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/ValidateIndependentExpectations",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/functionality/VerifyBuildCoverage",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/unit/ExternalAssignedRole",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/unit/ExternalSAD",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/unit/IndependentReviewer",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/unit/ModelReleaseProvider",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/unit/TrustedProfileRunner",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObserved has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObserved replies-to ActivateScopedAccess.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObserved upholds AccessObservedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBody has-field AccessObservedBodyFence.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBody has-field AccessObservedBodyOutcome.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBodyFence has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBodyFence has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBodyOutcome has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AccessObservedBodyOutcome has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActionReservations upholds ActionReservationsProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActionReservationsProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActionReservationsProtocol permits ReservationObserved.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActionReservationsProtocol permits ReserveAction.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccess has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccess upholds ActivateScopedAccessBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBody has-field ActivateScopedAccessBodyDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBody has-field ActivateScopedAccessBodyGrant.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBody has-field ActivateScopedAccessBodyOrientation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBody has-field ActivateScopedAccessBodyReservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyDelivery has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyDelivery has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyGrant has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyGrant has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyOrientation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyOrientation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyReservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ActivateScopedAccessBodyReservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswer has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswer replies-to AskBoundQuestion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswer upholds ArchitectAnswerBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBody has-field ArchitectAnswerBodyProposal.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBody has-field ArchitectAnswerBodyQuestion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBodyProposal has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBodyProposal has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBodyQuestion has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectAnswerBodyQuestion has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectQuestions upholds ArchitectQuestionsProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectQuestionsProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectQuestionsProtocol permits ArchitectAnswer.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectQuestionsProtocol permits AskBoundQuestion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestion has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestion upholds AskBoundQuestionBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBody has-field AskBoundQuestionBodyQuestion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBody has-field AskBoundQuestionBodyReservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBodyQuestion has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBodyQuestion has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBodyReservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "AskBoundQuestionBodyReservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromote has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromote upholds CompareAndPromoteBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBody has-field CompareAndPromoteBodyIntent.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBody has-field CompareAndPromoteBodyPredecessor.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBodyIntent has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBodyIntent has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBodyPredecessor has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "CompareAndPromoteBodyPredecessor has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObserved has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObserved replies-to SubmitOwnerDisposition.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObserved upholds DispositionObservedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBody has-field DispositionObservedBodyNext.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBody has-field DispositionObservedBodyReceipt.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBodyNext has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBodyNext has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBodyReceipt has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DispositionObservedBodyReceipt has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalAssignedRole uses RoleOrientation as receiver of PresentReadOnlyContext in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalAssignedRole uses RoleOrientation as sender of OrientationReturned in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalOwnerCli uses OwnerDecisions as receiver of DispositionObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalOwnerCli uses OwnerDecisions as sender of SubmitOwnerDisposition in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalSAD uses ArchitectQuestions as receiver of AskBoundQuestion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ExternalSAD uses ArchitectQuestions as sender of ArchitectAnswer in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccess has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccess upholds FencePriorAccessBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccessBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccessBody has-field FencePriorAccessBodyReservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccessBodyReservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FencePriorAccessBodyReservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FreshReview upholds FreshReviewProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FreshReviewProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FreshReviewProtocol permits RequestIndependentReview.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "FreshReviewProtocol permits ReviewReport.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses ArchitectQuestions as receiver of ArchitectAnswer in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses ArchitectQuestions as sender of AskBoundQuestion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses HostSignals as receiver of ObservationRecorded in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses HostSignals as sender of ReportTurnObservation in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses Revocations as receiver of FencePriorAccess in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses Revocations as sender of RevocationObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses RoleOrientation as receiver of OrientationReturned in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses RoleOrientation as sender of PresentReadOnlyContext in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses WriteGate as receiver of ActivateScopedAccess in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostActionGateway uses WriteGate as sender of AccessObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostSignals upholds HostSignalsProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostSignalsProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostSignalsProtocol permits ObservationRecorded.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "HostSignalsProtocol permits ReportTurnObservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "IndependentReviewer uses FreshReview as receiver of RequestIndependentReview in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "IndependentReviewer uses FreshReview as sender of ReviewReport in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotion has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotion upholds InspectPromotionBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotionBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotionBody has-field InspectPromotionBodyIntent.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotionBodyIntent has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "InspectPromotionBodyIntent has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses PromotionChecks as receiver of ResolvePromotion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses PromotionChecks as sender of PromotionObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses ReleaseBoundary as receiver of PromotionResult in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses ReleaseBoundary as sender of CompareAndPromote in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses ReleaseLookup as receiver of ReleaseHistory in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelGateAdapter uses ReleaseLookup as sender of InspectPromotion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelReleaseProvider uses ReleaseBoundary as receiver of CompareAndPromote in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelReleaseProvider uses ReleaseBoundary as sender of PromotionResult in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelReleaseProvider uses ReleaseLookup as receiver of InspectPromotion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ModelReleaseProvider uses ReleaseLookup as sender of ReleaseHistory in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecorded has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecorded replies-to ReportTurnObservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecorded upholds ObservationRecordedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecordedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecordedBody has-field ObservationRecordedBodyDisposition.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecordedBodyDisposition has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ObservationRecordedBodyDisposition has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturned has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturned replies-to PresentReadOnlyContext.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturned upholds OrientationReturnedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBody has-field OrientationReturnedBodyAnswer.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBody has-field OrientationReturnedBodyDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBodyAnswer has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBodyAnswer has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBodyDelivery has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationReturnedBodyDelivery has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OwnerDecisions upholds OwnerDecisionsProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OwnerDecisionsProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OwnerDecisionsProtocol permits DispositionObserved.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OwnerDecisionsProtocol permits SubmitOwnerDisposition.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContext has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContext upholds PresentReadOnlyContextBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBody has-field PresentReadOnlyContextBodyChallenge.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBody has-field PresentReadOnlyContextBodyDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBodyChallenge has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBodyChallenge has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBodyDelivery has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PresentReadOnlyContextBodyDelivery has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReport has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReport replies-to RunPinnedProfile.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReport upholds ProfileReportBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBody has-field ProfileReportBodyCoverage.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBody has-field ProfileReportBodyEvidence.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBodyCoverage has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBodyCoverage has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBodyEvidence has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ProfileReportBodyEvidence has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionChecks upholds PromotionChecksProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionChecksProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionChecksProtocol permits PromotionObserved.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionChecksProtocol permits ResolvePromotion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObserved has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObserved replies-to ResolvePromotion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObserved upholds PromotionObservedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBody has-field PromotionObservedBodyOutcome.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBody has-field PromotionObservedBodyReceipt.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBodyOutcome has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBodyOutcome has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBodyReceipt has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionObservedBodyReceipt has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResult has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResult replies-to CompareAndPromote.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResult upholds PromotionResultBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBody has-field PromotionResultBodyOutcome.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBody has-field PromotionResultBodyReceipt.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBodyOutcome has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBodyOutcome has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBodyReceipt has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionResultBodyReceipt has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseBoundary upholds ReleaseBoundaryProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseBoundaryProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseBoundaryProtocol permits CompareAndPromote.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseBoundaryProtocol permits PromotionResult.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistory has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistory replies-to InspectPromotion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistory upholds ReleaseHistoryBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistoryBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistoryBody has-field ReleaseHistoryBodyObservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistoryBodyObservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseHistoryBodyObservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseLookup upholds ReleaseLookupProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseLookupProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseLookupProtocol permits InspectPromotion.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReleaseLookupProtocol permits ReleaseHistory.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservation has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservation upholds ReportTurnObservationBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBody has-field ReportTurnObservationBodyCorrelation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBody has-field ReportTurnObservationBodyObservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBodyCorrelation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBodyCorrelation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBodyObservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReportTurnObservationBodyObservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReview has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReview upholds RequestIndependentReviewBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBody has-field RequestIndependentReviewBodyCandidate.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBody has-field RequestIndependentReviewBodyReports.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBodyCandidate has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBodyCandidate has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBodyReports has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RequestIndependentReviewBodyReports has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObserved has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObserved replies-to ReserveAction.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObserved upholds ReservationObservedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBody has-field ReservationObservedBodyOutcome.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBody has-field ReservationObservedBodyReservation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBodyOutcome has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBodyOutcome has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBodyReservation has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReservationObservedBodyReservation has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveAction has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveAction upholds ReserveActionBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBody has-field ReserveActionBodyAction.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBody has-field ReserveActionBodyBasis.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBody has-field ReserveActionBodyGeneration.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyAction has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyAction has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyBasis has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyBasis has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyGeneration has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReserveActionBodyGeneration has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotion has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotion upholds ResolvePromotionBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotionBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotionBody has-field ResolvePromotionBodyIntent.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotionBodyIntent has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ResolvePromotionBodyIntent has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReport has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReport replies-to RequestIndependentReview.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReport upholds ReviewReportBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBody has-field ReviewReportBodyFindings.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBody has-field ReviewReportBodyVerdict.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBodyFindings has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBodyFindings has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBodyVerdict has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReviewReportBodyVerdict has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObserved has message-kind = result.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObserved replies-to FencePriorAccess.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObserved upholds RevocationObservedBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBody has-field RevocationObservedBodyFence.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBody has-field RevocationObservedBodyOutcome.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBodyFence has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBodyFence has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBodyOutcome has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationObservedBodyOutcome has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "Revocations upholds RevocationsProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationsProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationsProtocol permits FencePriorAccess.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevocationsProtocol permits RevocationObserved.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RoleOrientation upholds RoleOrientationProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RoleOrientationProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RoleOrientationProtocol permits OrientationReturned.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RoleOrientationProtocol permits PresentReadOnlyContext.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfile has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfile upholds RunPinnedProfileBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBody has-field RunPinnedProfileBodyCandidate.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBody has-field RunPinnedProfileBodyOracle.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBodyCandidate has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBodyCandidate has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBodyOracle has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunPinnedProfileBodyOracle has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunRepository uses ActionReservations as receiver of ReserveAction in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RunRepository uses ActionReservations as sender of ReservationObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses ActionReservations as receiver of ReservationObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses ActionReservations as sender of ReserveAction in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses FreshReview as receiver of ReviewReport in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses FreshReview as sender of RequestIndependentReview in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses HostSignals as receiver of ReportTurnObservation in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses HostSignals as sender of ObservationRecorded in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses OwnerDecisions as receiver of SubmitOwnerDisposition in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses OwnerDecisions as sender of DispositionObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses PromotionChecks as receiver of PromotionObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses PromotionChecks as sender of ResolvePromotion in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses Revocations as receiver of RevocationObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses Revocations as sender of FencePriorAccess in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses TrustedChecks as receiver of ProfileReport in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses TrustedChecks as sender of RunPinnedProfile in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses WriteGate as receiver of AccessObserved in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SessionCoordinator uses WriteGate as sender of ActivateScopedAccess in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDisposition has message-kind = request.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDisposition upholds SubmitOwnerDispositionBody.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBody has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBody has-field SubmitOwnerDispositionBodyBasis.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBody has-field SubmitOwnerDispositionBodyDecision.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBodyBasis has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBodyBasis has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBodyDecision has presence = required.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "SubmitOwnerDispositionBodyDecision has value-type = text.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedChecks upholds TrustedChecksProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedChecksProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedChecksProtocol permits ProfileReport.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedChecksProtocol permits RunPinnedProfile.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedProfileRunner uses TrustedChecks as receiver of RunPinnedProfile in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "TrustedProfileRunner uses TrustedChecks as sender of ProfileReport in mode RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "WriteGate upholds WriteGateProtocol.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "WriteGateProtocol has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "WriteGateProtocol permits AccessObserved.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "WriteGateProtocol permits ActivateScopedAccess.",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/ActionReservations",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/ArchitectQuestions",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/FreshReview",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/HostSignals",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/OwnerDecisions",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/PromotionChecks",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/ReleaseBoundary",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/ReleaseLookup",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/Revocations",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/RoleOrientation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/TrustedChecks",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/channel/WriteGate",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/AccessObservedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ActionReservationsProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ActivateScopedAccessBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ArchitectAnswerBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ArchitectQuestionsProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/AskBoundQuestionBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/CompareAndPromoteBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/DispositionObservedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/FencePriorAccessBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/FreshReviewProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/HostSignalsProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/InspectPromotionBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ObservationRecordedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/OrientationReturnedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/OwnerDecisionsProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/PresentReadOnlyContextBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ProfileReportBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/PromotionChecksProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/PromotionObservedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/PromotionResultBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReleaseBoundaryProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReleaseHistoryBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReleaseLookupProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReportTurnObservationBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/RequestIndependentReviewBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReservationObservedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReserveActionBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ResolvePromotionBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/ReviewReportBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/RevocationObservedBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/RevocationsProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/RoleOrientationProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/RunPinnedProfileBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/SubmitOwnerDispositionBody",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/TrustedChecksProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/contract/WriteGateProtocol",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/AccessObservedBodyFence",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/AccessObservedBodyOutcome",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ActivateScopedAccessBodyDelivery",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ActivateScopedAccessBodyGrant",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ActivateScopedAccessBodyOrientation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ActivateScopedAccessBodyReservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ArchitectAnswerBodyProposal",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ArchitectAnswerBodyQuestion",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/AskBoundQuestionBodyQuestion",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/AskBoundQuestionBodyReservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/CompareAndPromoteBodyIntent",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/CompareAndPromoteBodyPredecessor",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/DispositionObservedBodyNext",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/DispositionObservedBodyReceipt",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/FencePriorAccessBodyReservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/InspectPromotionBodyIntent",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ObservationRecordedBodyDisposition",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/OrientationReturnedBodyAnswer",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/OrientationReturnedBodyDelivery",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PresentReadOnlyContextBodyChallenge",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PresentReadOnlyContextBodyDelivery",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ProfileReportBodyCoverage",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ProfileReportBodyEvidence",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PromotionObservedBodyOutcome",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PromotionObservedBodyReceipt",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PromotionResultBodyOutcome",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/PromotionResultBodyReceipt",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReleaseHistoryBodyObservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReportTurnObservationBodyCorrelation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReportTurnObservationBodyObservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RequestIndependentReviewBodyCandidate",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RequestIndependentReviewBodyReports",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReservationObservedBodyOutcome",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReservationObservedBodyReservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReserveActionBodyAction",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReserveActionBodyBasis",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReserveActionBodyGeneration",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ResolvePromotionBodyIntent",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReviewReportBodyFindings",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/ReviewReportBodyVerdict",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RevocationObservedBodyFence",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RevocationObservedBodyOutcome",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RunPinnedProfileBodyCandidate",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/RunPinnedProfileBodyOracle",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/SubmitOwnerDispositionBodyBasis",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/field/SubmitOwnerDispositionBodyDecision",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/AccessObserved",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ActivateScopedAccess",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ArchitectAnswer",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/AskBoundQuestion",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/CompareAndPromote",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/DispositionObserved",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/FencePriorAccess",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/InspectPromotion",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ObservationRecorded",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/OrientationReturned",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/PresentReadOnlyContext",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ProfileReport",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/PromotionObserved",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/PromotionResult",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ReleaseHistory",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ReportTurnObservation",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/RequestIndependentReview",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ReservationObserved",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ReserveAction",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ResolvePromotion",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/ReviewReport",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/RevocationObserved",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/RunPinnedProfile",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/message/SubmitOwnerDisposition",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 12 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 13 sends SubmitOwnerDisposition from ExternalOwnerCli to SessionCoordinator via OwnerDecisions.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 14 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 15 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 14.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 16 sends DispositionObserved from SessionCoordinator to ExternalOwnerCli via OwnerDecisions reply-to 13.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 17 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 18 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 19 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 18.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 2 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 20 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 21 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 20.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 22 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 17.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 23 sends SubmitOwnerDisposition from ExternalOwnerCli to SessionCoordinator via OwnerDecisions.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 24 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 25 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 24.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 26 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 27 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 26.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 28 sends DispositionObserved from SessionCoordinator to ExternalOwnerCli via OwnerDecisions reply-to 23.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 3 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 2.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 4 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 5 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 6 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 7 sends AskBoundQuestion from HostActionGateway to ExternalSAD via ArchitectQuestions.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 8 sends ArchitectAnswer from ExternalSAD to HostActionGateway via ArchitectQuestions reply-to 7.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ArchitectReplyAndOwnerRevision step 9 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 6.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 12 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 13 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 12.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 15 sends PresentReadOnlyContext from HostActionGateway to ExternalAssignedRole via RoleOrientation.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 16 sends OrientationReturned from ExternalAssignedRole to HostActionGateway via RoleOrientation reply-to 15.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 17 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 18 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 19 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 18.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 20 sends ActivateScopedAccess from SessionCoordinator to HostActionGateway via WriteGate.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 21 sends AccessObserved from HostActionGateway to SessionCoordinator via WriteGate reply-to 20.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 22 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 5 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 6 sends ProjectSelectedStep from SessionCoordinator to StepProgramCompiler via ProgramQueries.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 7 sends ProgramInspected from StepProgramCompiler to SessionCoordinator via ProgramQueries reply-to 6.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 8 sends ProjectAgentPage from SessionCoordinator to RoleContextCompiler via RoleQueries.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "OrientationBeforeWriteAccess step 9 sends AgentPagePrepared from RoleContextCompiler to SessionCoordinator via RoleQueries reply-to 8.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 10 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 11 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 12 sends ResolvePromotion from SessionCoordinator to ModelGateAdapter via PromotionChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 13 sends InspectPromotion from ModelGateAdapter to ModelReleaseProvider via ReleaseLookup.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 14 sends ReleaseHistory from ModelReleaseProvider to ModelGateAdapter via ReleaseLookup reply-to 13.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 15 sends PromotionObserved from ModelGateAdapter to SessionCoordinator via PromotionChecks reply-to 12.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 16 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 17 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 16.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 18 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 11.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 6 sends ResolvePromotion from SessionCoordinator to ModelGateAdapter via PromotionChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 7 sends CompareAndPromote from ModelGateAdapter to ModelReleaseProvider via ReleaseBoundary.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 8 sends PromotionResult from ModelReleaseProvider to ModelGateAdapter via ReleaseBoundary reply-to 7.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "PromotionInterruptedBeforeBoard step 9 sends PromotionObserved from ModelGateAdapter to SessionCoordinator via PromotionChecks reply-to 6.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 1 sends ReportTurnObservation from HostActionGateway to SessionCoordinator via HostSignals.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 2 sends ObservationRecorded from SessionCoordinator to HostActionGateway via HostSignals reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 3 sends InspectEligibleAction from ExternalScheduler to SessionCoordinator via ScheduledPass.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 4 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 5 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ReconcileRunningAttempt step 6 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 3.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 2 sends FencePriorAccess from SessionCoordinator to HostActionGateway via Revocations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 3 sends RevocationObserved from HostActionGateway to SessionCoordinator via Revocations reply-to 2.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 6 sends WorkflowBlocked from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 7 sends ReportTurnObservation from HostActionGateway to SessionCoordinator via HostSignals.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "RevokedAttemptReturnsLate step 8 sends ObservationRecorded from SessionCoordinator to HostActionGateway via HostSignals reply-to 7.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate exercises ExecuteCardDerivedSession.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate has completeness = closed.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate illustrates SessionWorkflowDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate runs-in RoutineHandling.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 10 sends RequestIndependentReview from SessionCoordinator to IndependentReviewer via FreshReview.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 11 sends ReviewReport from IndependentReviewer to SessionCoordinator via FreshReview reply-to 10.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 12 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 13 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 12.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 14 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 4 sends RunPinnedProfile from SessionCoordinator to TrustedProfileRunner via TrustedChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 5 sends ProfileReport from TrustedProfileRunner to SessionCoordinator via TrustedChecks reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 6 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 7 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 6.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 8 sends CheckBoundCandidate from SessionCoordinator to ConformanceEvaluator via CandidateChecks.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "VerifyFrozenCandidate step 9 sends CandidateEvaluated from ConformanceEvaluator to SessionCoordinator via CandidateChecks reply-to 8.",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/ArchitectReplyAndOwnerRevision",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/OrientationBeforeWriteAccess",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/PromotionInterruptedBeforeBoard",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/ReconcileRunningAttempt",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/RevokedAttemptReturnsLate",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "SDPTool/scenario/VerifyFrozenCandidate",
+      "Fact": "",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 12 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 13 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 12.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 14 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 4 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 5 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 4.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 6 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 15 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 16 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.",
+      "Change": "removed"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 12 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 13 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 12.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 15 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "DeliverScopedAssignment step 16 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 4 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 5 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 4.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 6 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 7 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 6.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "LeaderRequestsArchitectInput step 8 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 14 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 15 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 14.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 16 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 17 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 16.",
+      "Change": "added"
+    },
+    {
+      "Element": "",
+      "Fact": "ScheduleOneGrantedAction step 18 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.",
+      "Change": "added"
+    }
+  ],
+  "AllowedModelPaths": [
+    "ReviewBoundaries.design",
+    "ReviewContracts.design",
+    "ReviewScenarios.design",
+    "CompletionScenarios.design",
+    "System.design"
+  ],
+  "AllowedCodePaths": [],
+  "Rules": [
+    {
+      "ID": "rev-1",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "ExistingRunFoundation has implementation-status = implemented.",
+      "Now": true,
+      "Target": true
+    },
+    {
+      "ID": "rev-2",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SessionWorkflowDelivery has implementation-status = planned.",
+      "Now": true,
+      "Target": true
+    },
+    {
+      "ID": "rev-3",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SessionCoordinator owns AdvanceWorkflowStage.",
+      "Now": true,
+      "Target": true
+    },
+    {
+      "ID": "rev-4",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "HostActionGateway owns EnforceScopedWrites.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-5",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SessionCoordinator owns ReserveLogicalAction.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-6",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SessionCoordinator owns ReconcileObservedTurn.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-7",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "ConformanceEvaluator owns ValidateIndependentExpectations.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-8",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SourceFactResolver owns VerifyBuildCoverage.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-9",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "ModelGateAdapter owns GuardReleasePredecessor.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-10",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "SessionCoordinator owns RequireOrientation.",
+      "Now": false,
+      "Target": true
+    },
+    {
+      "ID": "rev-11",
+      "Source": "B1\u2013B7 C04 structural review",
+      "Fact": "CanonicalEffectPublisher uses CanonicalEffects as receiver of ApplyRecordIntent in mode RoutineHandling.",
+      "Now": true,
+      "Target": true
+    }
+  ],
+  "Protect": []
+}

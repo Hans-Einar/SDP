@@ -542,3 +542,7 @@ C01 study delivered. C02–04 drafts and seven implementation Session plans awai
 2026-12-23T01:18:19.837871+00:00 · codex · EVT-KB-SDP-000511 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Review.md)
 
 in-progress → gate-review for the exact PG design package and seven planned implementation Sessions. Request owner approval, changes or rejection after external review. No product work selected.
+
+2026-12-24T00:53:58.239490+00:00 · codex · EVT-KB-SDP-000513 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Revision.md)
+
+C04-M3 revised dialogue, intake and sole admission for WORK 00006. Await owner design and execution decisions separately.

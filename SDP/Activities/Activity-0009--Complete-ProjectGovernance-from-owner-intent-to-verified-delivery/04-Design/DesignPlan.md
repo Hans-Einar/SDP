@@ -63,3 +63,7 @@ Validated SessionLifecycle WORK 00005 and produced a diagnostic Blueprint agains
 **Stop or recover.** No production edits before approval. Changes requested produce another WORK revision and impact review. Never invent a RELEASE for a first design.
 
 [Generated views, model pins and open obligations](Model-evidence.md).
+
+**2026-12-24 · Review revision** · EVT-PM-SDP-000295 · [Basis](Revision-evidence.md) · [Owner decision pending](../Revision.md)
+
+C04-M3 revised WORK to 00006 after review. Verified the structural delta and omission control. Runtime evidence and owner approval remain open.

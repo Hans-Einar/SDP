@@ -3,7 +3,7 @@
 ## Session roadmap
 
 T001 of Session 0028 authorized planning only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C04 approved scope plus independent pilot permission for lab edits before selecting M1.
+[owner decision](../Decision.md) and C04 accepted, sole admission and read-only trial grant before selecting M1.
 Sequence only. Equal slots show order without estimates.
 
 ```mermaid
@@ -11,15 +11,15 @@ gantt
     title C05 sequence only
     dateFormat YYYY-MM-DD
     section 05-Implementation
-    PLANNED Direct roles :m1,2000-01-01,1d
+    PLANNED Read-only dialogue :m1,2000-01-01,1d
     PLANNED Failure and repair :m2,after m1,1d
     PLANNED Bound evidence :m3,after m2,1d
 ```
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C05-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m1) | Direct roles | C04 approved scope plus independent pilot permission for lab edits | Pending |
-| planned | [C05-M2](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m2) | Failure and repair | M1 | Pending |
+| planned | [C05-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m1) | Read-only dialogue | C04 accepted, sole admission and read-only trial grant | Pending |
+| planned | [C05-M2](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m2) | Failure and repair | M1 and separate pilot write decision | Pending |
 | planned | [C05-M3](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m3) | Bound evidence | M2 | Pending |
 
 | Field | Value |
@@ -49,7 +49,7 @@ Extend PGF2-C1, PGF3-C1 and PGF4-C1. Use only selected controller and Session pa
 
 ## Inputs and handoff
 
-Project Leader with scoped Master leads the [written plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05). Follow the
+Project Leader with SAD for M1 and a separately granted Master for M2 leads the [written plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05). Follow the
 [baseline](../02-Study/Baseline.md), [case register](../06-Verification/Acceptance.md) and
 [handoff rules](../Roadmap.md#handoff). Preserve the separate pilot decision.
 Planning permits no code edits or model mutation.
@@ -69,14 +69,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — governance, governanceapp, governancemcp, governancecontroller, governancehost, cmd/sdp-controller. Narrow to actual files at selection.
-- Scenarios — LeaderRequestsArchitectInput, OwnerRejectsProposedDesign, StaleApprovalPreventsDispatch.
+- Scenarios — LeaderRequestsArchitectInput, OwnerRejectsProposedDesign, StaleApprovalPreventsDispatch, ArchitectReplyAndOwnerRevision, ReconcileRunningAttempt, RevokedAttemptReturnsLate.
 - Acceptance — PGF2–4, PG-A06, PG-A12–13, PG-A17, PG-A21, PG-A24. One scoped native role exchange returns the same question ID after disconnect. Exercise a rejected reply, a stale approval and rework. Native Master, fresh reviewer and real owner actions must be attributable. A manual relay fails the direct route.
 - Stop and recover — Reconcile the pending request and retain the previous terminal workflow. Do not launch a detached SAD run to fabricate success.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). M1 allows discussion only. M2 waits for the pilot and write fence.

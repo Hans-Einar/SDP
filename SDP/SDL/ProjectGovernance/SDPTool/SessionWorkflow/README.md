@@ -190,3 +190,7 @@ defines reference exchanges and CompletionScenarios.design illustrates
 the proposed interactions. Earlier reproduction examples describe their
 respective historical checkpoints. The new checkpoint has no execution
 approval, accepted candidate or release.
+
+## C04-M3 review revision · 00006
+
+[Revised evidence and generated interactions](../../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/Revision-evidence.md) compares the preserved ReviewedCompletion proposal from 00005 to the live WORK. ReviewBoundaries, ReviewContracts and ReviewScenarios extend the existing sources. The previous comparison remains historical. No accepted release or execution approval.

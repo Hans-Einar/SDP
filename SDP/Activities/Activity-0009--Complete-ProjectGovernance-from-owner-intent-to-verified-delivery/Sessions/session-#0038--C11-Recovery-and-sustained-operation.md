@@ -69,14 +69,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — governance, governancehost, governancecontroller and isolated fault fixtures. Narrow to actual files at selection.
-- Scenarios — OwnerResumesAfterInterruption, SchedulerFindsUnknownAttempt.
+- Scenarios — OwnerResumesAfterInterruption, SchedulerFindsUnknownAttempt, PromotionInterruptedBeforeBoard, OwnerRecoveryDetectsRecordConflict.
 - Acceptance — PGF5–6, PG-A08–15, PG-A18, PG-A23, PG-A27, X11. Interrupt before and after host acknowledgement, card publication, model freeze and promotion. Exercise duplicate requests, exhausted capacity, archive and restore. Verify every original receipt and unresolved hold. Include 0.164.0 and an available later supported host.
 - Stop and recover — Preserve raw failures privately. Stop on possible data loss, unidentified host or unconfirmed provider state. A short test cannot certify endurance.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). Prove actual rollover, restoration and interrupted promotion.

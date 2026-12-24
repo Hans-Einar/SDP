@@ -71,3 +71,9 @@ a PG SDL WORK revision and written implementation Sessions for review.
 Proceed with dependent drafts while keeping unresolved choices visible.
 This supersedes the earlier C01-only limit for preparation. Only explicit
 subsequent decisions can approve the design or select implementation.
+
+## Revision request · 2026-12-24
+
+The owner requested [B1–B7 design revisions](Revision.md) after the
+external review. This extends preparation only. Existing membership,
+pilot hold, owner-only decisions and execution restrictions remain in force.

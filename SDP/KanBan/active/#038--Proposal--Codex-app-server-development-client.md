@@ -606,3 +606,7 @@ Carry forward the current app-server controller and common Go service. Reconcile
 2026-12-23T01:04:26.147971+00:00 · codex · EVT-KB-SDP-000502 · [Session 0028](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Sessions/session-%230028--C01-Study-and-owner-led-baseline.md)
 
 in-progress → ready. Host execution paused in the 0008 handoff. Recheck scope and grants before resuming PLAN-SDP-0018.
+
+2026-12-24T00:53:58.238378+00:00 · codex · EVT-KB-SDP-000512 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/Supervision.md)
+
+C05 and C11 require the original controller connection and concrete host capability evidence. Schema inspection only. No host trial.

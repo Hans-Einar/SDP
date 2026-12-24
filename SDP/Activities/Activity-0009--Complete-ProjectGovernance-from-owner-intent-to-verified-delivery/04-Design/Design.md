@@ -2,7 +2,7 @@
 
 **Review draft.** [Requirements](../03-Requirements/Requirements.md) define
 the expected results. [Architecture](Architecture.md) identifies the writers.
-[Model evidence](Model-evidence.md) pins the actual validated WORK. The
+[Model evidence](Revision-evidence.md) pins the actual validated WORK. The
 contracts and numeric defaults below are proposals. No new operation is
 available by virtue of this document.
 
@@ -23,13 +23,58 @@ the actual change and consequences before deciding.
 | Permission | Resolve principal, role, selected operation, read set, allowed writes, protected subjects, cost limits and expiry. | Refuse stale grants. Narrow the task or request a new decision. |
 | Candidate | Snapshot tracked changes, untracked additions, deleted and renamed paths, dependency versions and generated inputs. | Invalidate affected checks, comparison and review. Preserve historical attempts. |
 
-A binding plan must represent at least one complete card contribution. If
-the owner asks for something new while agents are working, classify it before
-changing their scope. A pure question only reads state. Covered work reuses
-its existing route. A coherent amendment follows impact assessment and
-reviewed replan. For a distinct uncovered goal, explain the gap, register
-the primary card and establish a Session and plan before dispatch. Never
-attach an unrelated task merely because it shares a repository.
+### Service routing table
+
+B2 · PG-A01–05, 17, 19–22, 24 and 26. Authenticate before disclosing
+records. [Leader skill checks](../../../../SDPTool/governance/session_leader.go#L12)
+establish a bounded local identity and committed registration. Add a
+per-coordination-turn receipt for the compatible skill, version, digest,
+turn, selected routine and actual delivery. Require an observable routing
+result. Discovery, a launch pin or agent assertion alone is insufficient.
+
+| Owner input compared to active goals, scope, dependencies and acceptance | Service decision, evidence and stop |
+| --- | --- |
+| Pure status or explanation | Read authorized projection only. Return revision, holds and uncertainty without new work records. |
+| Covered request, e.g. repeat the selected repair check | Show current card, Session, plan milestone, grant, role and next allowed action. Reuse exact chain without duplicate card, plan or consent. |
+| Coherent amendment, e.g. a bug changes receipt semantics | Record delta and affected subjects. Fence affected work, reconcile attempts, revise card, Session and plan, refresh owner authority and design basis before dependent execution. |
+| Distinct goal while a Master runs | Explain required KB card, Session and selected card-derived plan. Reuse another matching chain or prepare missing records only with coordination authority. Leave current assignment unchanged. Block new work until admitted. |
+| Ambiguous fit or uncertain impact | Record the precise decision needed, show alternatives and hold dependent operations. Never infer wider scope from a repository name. |
+
+Use one durable intake identity per project and source request with normalized
+payload digest. Changed payload under the same key conflicts. Resolve repeated
+equivalent submissions against open goal and contribution identity under the
+record writer lock. If multiple candidates fit, ask. Compare preimages and
+commit card state, worklog, index, links and ledger in one recoverable intent.
+A repeated unrelated request after interrupted registration finds its original
+card and completes only missing postconditions. Deduplicate routine gap cards
+by subject, policy revision and failure class. Each child receives an explicit
+subset of parent assignment, actions, paths, role, limits and expiry with
+its own identity. Recheck both grants on continuation. Deny escalation.
+
+- **Leader via MCP.** Require the leader check on every coordination turn,
+  including reconnect and closeout. Record routine-missing, routine-unreadable,
+  routine-incompatible or routine-conflict separately with source identity.
+  Missing delivery or version mismatch blocks coordination. Record the reason
+  and no agent action. A read-only diagnostic remains available to an
+  authorized principal.
+- **Owner CLI.** [ResumeSession](../../../../SDPTool/governance/session.go#L503)
+  and [owner operations](../../../../SDPTool/governance/session_owner.go#L329)
+  retain identity and revision checks. Permit direct takeover of an existing
+  decision without a leader or leader impersonation. Return the same pending
+  question, revision, receipt and next action. Refuse stale basis, missing
+  required workflow routine or incorrect principal. Reconnecting leader
+  refreshes before acting.
+- **Timer, controller and child tools.** Observation only unless a specific
+  operation is already admitted. Deny creation of authority, owner replies
+  and out-of-grant mutations. A worker cannot acknowledge for another role.
+
+Record impact and Blueprint need independently in the selected step.
+A behavior-changing bug needs governed SDL WORK and reviewed delta before
+implementation even if no separate Blueprint is needed. A missing model
+is a prerequisite gap. Pure spelling maintenance with documented unchanged
+contracts and no required handoff may proceed without a model store or
+Blueprint. An optional unavailable reference stays explicit. Changed
+behavior, uncertainty or a required missing Blueprint stops that route.
 
 ## 2. State and authority
 
@@ -41,7 +86,7 @@ independent projections.
 | Observation | Required guard and action | Stop or recovery |
 | --- | --- | --- |
 | Admission | Resolve selection, dependencies, ownership and compatible routine. Assess impact. | Block on missing skill, unknown impact, overlap or stale binding. |
-| Design | SAD receives the question and authorized references. Return alternatives and validated WORK. The owner chooses approve, request changes or reject against the exact basis. | No vote by inference. A change request supersedes the old basis. A rejection closes that proposal and preserves remaining scope. |
+| Design | SAD receives the question and authorized references. Return alternatives and validated WORK. The owner chooses approve, request changes or reject against the exact basis. | No vote by inference. A change request supersedes the old basis. Read-only consultation returns advice only. Any subsequent WORK edit needs its own grant. A rejection closes that proposal and preserves remaining scope. |
 | Implementation | Require current design decision or justified no-design route. Check real write grants, claims and protected context. Prepare one attempt after record effects commit. | Unknown acknowledgement requires reconciliation. Denied access returns a visible reason. |
 | Verification | Bind observations to the exact candidate. Run mandatory structural, behavioral and negative checks under registered profiles. | Failed, unknown or contradictory mandatory evidence blocks. Keep failing artifacts. |
 | Review | A fresh reviewer examines approved obligations, full change and independent reports. Verify identity and independence. | A material finding or changed candidate returns to rework. |
@@ -64,7 +109,7 @@ resolve them outside the model before trusting them.
 | Value | Required content | Acceptable result |
 | --- | --- | --- |
 | Endpoint binding | SDL identity, side, head, role, direction, contract, build variant, required cardinality and approval source | Explicit add, preserve, remove, prohibit or unresolved. A rename requires reviewed continuity. |
-| Source manifest | Repository tree, overlay inventory, dependencies, generated sources, OS, architecture, CGO, tags, compiler and adapter versions | Ordered normalized facts identified by digest. Never substitute a nearby checkout. |
+| Source manifest | Repository tree, overlay inventory, dependencies, generated sources, build roots, variant, normalized provider options and tool versions | Ordered normalized facts identified by digest. Never substitute a nearby checkout. |
 | Site | Module, package, receiver, declaration kind, signature, location, variant and production or test role | Resolved, absent, ambiguous, stale or unsupported with reason. Surface uncovered callers. |
 | Edge | Source and destination identities, relation, provider, scope and evidence | Distinguish direct, inferred and unknown. No claim of complete dynamic reachability. |
 | Obligation | Rule ID, affected subject, baseline and target expectation, severity, check profile and evidence source | Pass, fail, unknown or conflicting. Required checks must pass individually. |
@@ -72,9 +117,12 @@ resolve them outside the model before trusting them.
 
 Canonicalize UTF-8 values with a versioned deterministic encoding. Sort sets
 by stable identity, preserve ordered steps and reject duplicate keys, unknown
-required fields and ambiguous paths. Digest content separately from time and
+required fields and ambiguous paths. Require a selected plan milestone to cover at least one complete card contribution.
+Digest content separately from time and
 host-local paths. Bind grants to the resolved root, exact identities and
 actual authorization. A digest by itself grants no authority.
+
+Use [SourceFacts/1 and the independent E1–E5 oracle](Analysis.md) for the binding and verdict contract.
 
 **Worked boundary.** For a proposed storage-port binding enumerate service,
 adapter, test doubles, consumers and protected driver edge before editing.
@@ -106,6 +154,7 @@ read-only. A reviewer must additionally see the independent binding discrepancy
 and confirmation on the reviewed candidate. A leader needs the unresolved
 coverage decision and consequences, without every source excerpt.
 
+Apply the [write broker and orientation contract](Supervision.md#enforcing-the-first-write).
 At launch the trusted controller passes the bounded first page in the
 supported host input. Persist a redacted envelope digest, actual attempt,
 role, grant, observed host acceptance and negotiated capabilities. Test
@@ -122,6 +171,7 @@ and on the complete candidate tree.
 
 ## 5. Program, steering and restart
 
+Use the [shared C08/C09 example](Instruction.md) and [reservation protocol](Supervision.md#one-durable-effect).
 Compile one selected step to a versioned acyclic set of operations with
 stable IDs, typed input references, dependencies, required actor class,
 trusted profile, budget, expected evidence, failure policy and applicable
@@ -152,7 +202,7 @@ takeover does not duplicate the attempt. Checkpoints retain partial results.
 The next leader reconstructs pending work from receipts and committed state.
 
 Proposed trial bounds are 32 instructions, up to 64 KiB of initial text
-including guards, two identical no-progress outcomes before intervention
+including guards, two consecutive no-progress outcomes across restarts before intervention
 and one action per invocation. Apply the stricter negotiated cap. Require
 an explicit attempt/time/resource budget before unattended use. Missing
 limits disable unattended progress. Count verified evidence changes and
@@ -160,8 +210,8 @@ meaningful read results. A timestamp or repeated error alone is no progress.
 
 ## 6. Drift, migration and release
 
-- Acquire code paths, SDL identities, shared contracts and plan or ledger
-  writer claims together. Two independent Masters may proceed on disjoint
+- Reserve code, SDL, shared contracts and plan contributions for the assignment.
+  Serialize short ledger writes at publication. Two independent Masters may proceed on disjoint
   grants. Refuse a conflicting third. Merge compatible WORKs only with known
   ancestry. Revalidate the combined result and renew affected approvals.
 - Never edit a pinned routine in place. For a removed step, stop new intake,
@@ -176,5 +226,60 @@ meaningful read results. A timestamp or repeated error alone is no progress.
   Reject work at capacity rather than discarding live records. The rollout
   order and rollback boundaries are in the implementation Session plans.
 
-Review the [generated scenarios and limitations](Model-evidence.md) before
+Review the [generated scenarios and limitations](Revision-evidence.md) before
 authorizing any implementation. No tool has approved these proposed rules.
+
+## 7. Publication and validity
+
+B7 · [rebind preimages](../../../../SDPTool/governance/session_rebind.go#L211)
+and [result preparation](../../../../SDPTool/governance/session_result.go#L43)
+supply anchors for selected inputs. Keep two comparisons.
+
+1. Inventory the whole candidate, including new, ignored material inputs,
+   links, generated files, renames, deletions and recorded external edits.
+   Check provenance against protection and actual grants. Quarantine an
+   unauthorized edit even if it does not affect a test. Preserve external
+   work. Unknown attribution requires reconciliation.
+2. For each result pin the selected code and transitive inputs, build and
+   coverage inventory, oracle, policy, model, contract, authority, acceptance
+   and review scope. A valid unrelated ledger append with preserved prefix
+   or independently attributed excluded file change permits checked refresh.
+   Rebind a still-valid result to the new inventory with a receipt recording
+   equality of its dependency set. Never rewrite its original digest. A
+   protected neighbor change, new caller, changed root or selected prose
+   invalidates dependent outcomes and approvals. Recheck the full review
+   when its scope changes. Unknown dependency impact prevents reuse.
+
+Hold long-lived assignment claims on specific code, model identities, semantic
+contracts and selected plan sections. A shared ledger is a short serialized
+write target. Two disjoint Masters can work concurrently. A third touching
+either contract waits. Serialize publication by project and canonical
+destination, lock in stable order, re-read preimages and authorize the
+actual write under the same lock. Retry only an unchanged intent. Rebase
+compatible WORKs from proven ancestry, revalidate merged views and refresh
+affected decisions. Unknown ancestry or semantic conflict stops integration.
+
+Freeze CANDIDATE from the clean checked WORK after implementation. Bind
+the code digest, model candidate, reports, independent review, required
+owner approval and intended predecessor before allowing RELEASE. Preserve
+the initial-baseline decision explicitly when no release exists.
+[Freeze](../../../../SDPTool/model/frozen.go#L144) already locks the model
+area, checks candidate ancestry against latest and rechecks the input tree
+during publication. [CheckPromotion](../../../../SDPTool/model/promotion.go#L41)
+and [Session disposition](../../../../SDPTool/governance/session_model.go#L148)
+inspect promotion evidence. Reuse this guard. Verify expected predecessor
+equals candidate base and selected evidence before calling it. Require one
+authoritative release area and writers respecting the same lock. A separate
+checkout or unverifiable provider cannot issue a competing release.
+
+Example with A and B based on R0. A wins under lock. B must fail on R1
+inside the provider even if both prechecks saw R0. Record conflict, reconcile
+and rebase before a new approval. Persist a unique promotion intent and
+reserved target version first. After a crash following RELEASE and before
+board updates, inspect immutable history by exact candidate, predecessor,
+target and evidence. Match the observed effect once. A mismatch or ambiguous
+result stops. On proven absence only the original authorized intent may run.
+Apply pending card and ledger postconditions under the canonical writer,
+checking event identity and original bytes. If already present, recover
+the receipt. If partial, complete missing effects only. A conflicting external
+edit stops repair. Keep any shared card open for its remaining contributions.

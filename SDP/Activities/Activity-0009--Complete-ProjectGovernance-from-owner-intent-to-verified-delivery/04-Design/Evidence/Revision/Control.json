@@ -1,0 +1,14 @@
+{
+  "source": "Task.json",
+  "omitted": "HostActionGateway owns EnforceScopedWrites.",
+  "revision": "bfd89852b86986ba19302c3d3490f3beacb569f662f280193f612fa4a07257f1",
+  "constraintsPass": false,
+  "failed": [
+    {
+      "ID": "change/added/8f856aa1b450991c6847670ac3ade9fd2e95eafc57813f4741f6abeed92c8fa9",
+      "Result": "fail",
+      "NowPresent": false,
+      "TargetPresent": true
+    }
+  ]
+}

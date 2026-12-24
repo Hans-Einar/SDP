@@ -40,7 +40,12 @@ flowchart LR
     S --> H[HostActionGateway]
     H --> X[Trusted controller]
     X --> A[Isolated agent or registered test runner]
-    F --> G[Go type analysis and optional index]
+    F --> G[Capability adapters per build and language]
+    G --> I[Compiler services or matching index]
+    X --> Q[Read-only role and fenced mutation broker]
+    X --> H
+    H --> S
+    V --> E[Independent oracle and trusted reports]
     M --> W[ModelGovernance and Blueprint catalogue]
     P --> L[Canonical project records]
     R --> O[ObservationProjector]
@@ -56,16 +61,18 @@ flowchart LR
 | Source facts | SourceFactResolver asks isolated language adapters for the selected build | Content-addressed, disposable cache. Report unsupported edges and refresh on drift. |
 | Step program | StepProgramCompiler derives a schedule for one selected step | Service validates the next action. No separate execution cursor. |
 | Agent first page and detail handles | RoleContextCompiler projects the current grant and known facts | Host gateway records delivery. Read-only queries recheck authorization. Expired handles reveal no paths. |
-| Obligations and verdicts | ConformanceEvaluator derives checks independently of the implementation response | Trusted execution supplies observations. Fresh review and owner acceptance remain separate. |
+| Obligations and verdicts | ConformanceEvaluator compares compiled checks with independently sealed expectations | Trusted execution supplies observations. Fresh review and owner acceptance remain separate. |
 | CLI, MCP and future remote readouts | ObservationProjector derives status, wait reasons, receipts and uncertainty | An adapter cannot persist a replacement decision. Local access remains available if a remote client fails. |
 
 ## M2 · Tradeoffs and trust
 
-- **Compiler first, optional index.** Native Go type analysis resolves builds
-  and implementation relationships. SCIP can accelerate repeated navigation
-  when its manifest matches. The [measured omission](../02-Study/Findings.md)
-  makes index-only acceptance unsafe. A universal parser would duplicate
-  language tooling. A TypeScript fixture should test the adapter contract.
+- **Capability-based analysis.** Keep language switches, subprocesses,
+  paths specific to a build and raw provider types behind adapters. The
+  service joins [SourceFacts/1](Analysis.md) by requested capability and
+  variant. A matching SCIP index may supply sufficient facts directly.
+  Supplement uncovered relations with existing compiler services. The
+  [measured omission](../02-Study/Findings.md) motivates independent coverage.
+  Go is the proposed first implementation. TypeScript is a feasibility case.
 - **Keep projections in the Go core.** A separate daemon would need its own
   availability, storage, principal and retry protocol. Split only the bounded
   analysis process when resource isolation requires it. Use an explicit file
@@ -108,3 +115,20 @@ compaction. At capacity stop with a visible reason.
 read isolation, the first build matrix and retention limits. Remote Steering
 must still be exercised or explicitly transferred before PGF9. The separate
 Hub UI, service, deployment and general runtime capture stay outside scope.
+
+## Revision · authority at each boundary
+
+- SessionCoordinator checks the [execution join](../05-Implementation/Session-plans.md#sole-execution-membership)
+  and routing table for every caller. RunRepository persists reservation,
+  generation, question, actual host correlation, observations and cost.
+  [Single-pass selection](Instruction.md) projects that state only.
+- HostActionGateway reuses the live controller for [events and reconciliation](Supervision.md).
+  The trusted broker owns the only candidate write capability. A timer
+  can request reconciliation without a model call. A fresh server cannot
+  establish another process's liveness by assumption.
+- The independent runner reads protected expectations and a frozen candidate.
+  The reviewer receives results under a distinct grant. The evaluator
+  cannot declare its own emitted checks complete. [Publication](Design.md#7-publication-and-validity)
+  serializes short effects separately from long assignment claims.
+  The model provider guards the actual predecessor and the service
+  reconciles promotion before applying remaining card effects.

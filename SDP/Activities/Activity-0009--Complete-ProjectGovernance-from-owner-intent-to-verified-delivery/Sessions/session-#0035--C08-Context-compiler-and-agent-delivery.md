@@ -3,7 +3,7 @@
 ## Session roadmap
 
 T001 of Session 0028 authorized planning only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C06, C07 evidence vocabulary before selecting M1.
+[owner decision](../Decision.md) and C06, C07 evidence, C04 instruction and narrow owner scope before selecting M1.
 Sequence only. Equal slots show order without estimates.
 
 ```mermaid
@@ -18,7 +18,7 @@ gantt
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C08-M1](../05-Implementation/Plan.md#c08-m1) | Role projections | C06, C07 evidence vocabulary | Pending |
+| planned | [C08-M1](../05-Implementation/Plan.md#c08-m1) | Role projections | C06, C07 evidence, C04 instruction and narrow owner scope | Pending |
 | planned | [C08-M2](../05-Implementation/Plan.md#c08-m2) | Real injection | M1 | Pending |
 | planned | [C08-M3](../05-Implementation/Plan.md#c08-m3) | Matched comparison | M2 | Pending |
 
@@ -70,14 +70,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — governance, governancecontroller, governancehost and governancemcp. Narrow to actual files at selection.
-- Scenarios — DeliverScopedAssignment, ReceiptMismatchBlocksContinuation.
+- Scenarios — DeliverScopedAssignment, ReceiptMismatchBlocksContinuation, OrientationBeforeWriteAccess, RevokedAttemptReturnsLate.
 - Acceptance — X06–07. Compare five projections for one assignment. Verify delivery by observation and orientation. Swap roles, exceed the required bound, insert hostile comments and revoke a detail handle. Measure matched tasks under KB058.
 - Stop and recover — Retain the original brief where its scope suffices. Split required overflow. Do not silently drop required caller or grant facts.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). Use the [shared example](../04-Design/Instruction.md) and stop on an unenforceable write boundary.

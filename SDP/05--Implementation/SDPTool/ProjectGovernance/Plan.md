@@ -1468,7 +1468,7 @@ T060 evidence — [coverage register](../../../Activities/Activity-0009--Complet
 
 **Native handoff and first vertical slice** · 05-Implementation · Conditional proposal
 
-Lead — Project Leader with scoped Master. Inputs — C04 approved scope plus independent pilot permission for lab edits.
+Lead — Project Leader with SAD for M1 and separately scoped Master for M2. Inputs — C04 accepted, sole admission and read-only trial grant.
 
 Contributions — [KB-SDP-038](../../../KanBan/active/%23038--Proposal--Codex-app-server-development-client.md), [KB-SDP-052](../../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchestration.md), [KB-SDP-050](../../../KanBan/active/%23050--Proposal--Semantic-blueprints.md), [KB-SDP-068](../../../KanBan/backlog/%23068--Proposal--Role-specific-assignment-context.md).
 
@@ -1476,15 +1476,15 @@ Extend PGF2-C1, PGF3-C1 and PGF4-C1. Use only selected controller and Session pa
 
 ### C05-M1
 
-**Direct roles.** Close the observed leader-to-SAD dispatch and bootstrap gaps on the supported host. Demonstrate direct dialogue, durable reply, changes requested, rejection, approval and reconnect without duplicate assignments.
+**Direct read-only dialogue.** Check sole membership, per-turn skill, scoped authority and unknown-host refusal first. Persist Q1 and reserve the action before direct leader–SAD delivery. Disconnect the leader, take over via owner CLI and recover the exact reply. Request changes, reject an obsolete answer and record owner rejection. No implementation Master or lab write. Race two callers and lose a start reply without a second send.
 
 ### C05-M2
 
-**Failure and repair.** Run a bounded lab change with real Master and independent review. Force a real failure and repair, change the selected WORK and require replan. Check the no-design route remains usable.
+**Failure and repair.** Run a bounded lab change with real Master and independent review. Force a real failure and repair, change the selected WORK and require replan. Check the no-design route remains usable. Require a distinct real owner decision, approved pilot rules, exact WORK and an independently enforced write boundary before the first lab edit. If unavailable leave this milestone open. With an approved split, take isolated C06–08 evidence first and return here before C10.
 
 ### C05-M3
 
-**Bound evidence.** Capture version, actual role identities, sealed candidate, test failure and success, review, owner decision and gate outcomes. Produce a replayable case for later conformance testing.
+**Bound evidence.** Capture version, actual role identities, sealed candidate, test failure and success, review, owner decision and gate outcomes. Produce a replayable case for later conformance testing. Separate the read-only receipt from pilot acceptance. Preserve actual owner decisions, role correlation and changed-basis refusal. A fixture cannot close this pilot.
 
 **Stop or recover.** Block a stale approval and record any manual relay. A manual relay cannot pass direct-role acceptance.
 
@@ -1500,15 +1500,15 @@ Extend PGF1-C2 and PGF2-C1. Limit writes to admitted service and fixture scopes.
 
 ### C10-M1
 
-**Intake and claims.** Prove reuse, missing-coverage intake, distinct new work and authority refusal. Exercise two independent native Masters, disjoint grants and a conflicting third request.
+**Intake and claims.** Prove reuse, missing-coverage intake, distinct new work and authority refusal. Exercise two independent native Masters, disjoint grants and a conflicting third request. Exercise all five service routes, four distinct routine failures, child limits, duplicate membership, uncertain takeover and unrelated intake twice while a Master runs.
 
 ### C10-M2
 
-**Replan and migrate.** Exercise concurrent WORKs, semantic conflict, dirty external edits, in-flight scope change, removed steps, retirement, reviewed rebind and successor transfer. Verify old routines keep their pinned semantics.
+**Replan and migrate.** Exercise concurrent WORKs, semantic conflict, dirty external edits, in-flight scope change, removed steps, retirement, reviewed rebind and successor transfer. Verify old routines keep their pinned semantics. Separate long assignment claims from short serialized publication. Refresh unrelated append and excluded change. Invalidate altered coverage or protected input. Reject a competing release head.
 
 ### C10-M3
 
-**Convergence.** Record before/after coverage, ownership and receipts across CLI takeover, live dialogue, reconnect and no-design/design convergence. No selected step disappears or executes twice.
+**Convergence.** Record before/after coverage, ownership and receipts across CLI takeover, live dialogue, reconnect and no-design/design convergence. No selected step disappears or executes twice. Check every coordination turn and direct owner takeover without a leader. Keep partial contributions open after a Session ends.
 
 **Stop or recover.** Quiesce or reconcile uncertain assignments before transfer. Preserve unresolved work and partial cards.
 
@@ -1524,15 +1524,15 @@ Extend PGF5-C1 and PGF6. Use disposable stores only. Save the fault matrix and b
 
 ### C11-M1
 
-**Interrupt effects.** Inject interruptions before and after dispatch, host acknowledgement, review, canonical publication, model freeze and promotion. Kill an active host in a disposable environment and exercise recovery across stores.
+**Interrupt effects.** Inject interruptions before and after dispatch, host acknowledgement, review, canonical publication, model freeze and promotion. Kill an active host in a disposable environment and exercise recovery across stores. Lose IDs after actual start, return a retired generation and interrupt after RELEASE before the board. Require one matching effect or an explicit unresolved state.
 
 ### C11-M2
 
-**Stress and restore.** Exercise concurrent writers, duplicate delivery, malformed protocol input, exhausted capacity, rotation and restoration. Run a timed workload across selected actual bounds and host versions.
+**Stress and restore.** Exercise concurrent writers, duplicate delivery, malformed protocol input, exhausted capacity, rotation and restoration. Run a timed workload across selected actual bounds and host versions. Select time and capacity before trial. Cross an actual rollover, restore archived receipts and live decisions, replay an old operation and reject duplicate effects.
 
 ### C11-M3
 
-**Runbook.** Publish a fault table, resource measurements, retention checks and a recovery runbook. Reconcile all operations and prove restart does not orphan work or overwrite unrelated edits.
+**Runbook.** Publish a fault table, resource measurements, retention checks and a recovery runbook. Reconcile all operations and prove restart does not orphan work or overwrite unrelated edits. Include authenticated takeover, observer gaps, recovery of exact predecessor and retained references. At capacity hold safely and document residual risks.
 
 **Stop or recover.** Retain raw failure evidence with sensitive data excluded. Document every untested boundary. An abbreviated run cannot establish endurance.
 
@@ -1546,3 +1546,7 @@ a free active slot, fresh claim checks and owner disposition before resuming 000
 ## Implementation planning under 0009
 
 EVT-PM-SDP-000292 · [Planning documents for C05, C10 and C11](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Session-plans.md). No execution transfer. Retain the T061 pause.
+
+**2026-12-24 · Review revision** · EVT-PM-SDP-000296 · [Basis](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/05-Implementation/Session-plans.md) · [Owner decision pending](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Revision.md)
+
+C05-M1 proposes a read-only SAD exchange. C10 and C11 retain full admission, migration and recovery checks. Execution remains paused in 0008.

@@ -1,0 +1,119 @@
+schema: sdp-model/0.1
+id: 74c55063-16ec-431e-85f8-291c85b7e628
+kind: proposal
+name: ReviewedCompletion
+head: 74c55063-16ec-431e-85f8-291c85b7e628:00000
+sequence: 0
+sourceDigest: b4b3a440d1b4d32810b06db049a210567c52ac881eb284199cbb494887722879
+metadataDigest: c99349b7b45f8111a6a92f3412ed894858c4302a32fc959d511619e3b6365e71
+ledger:
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00000
+      parents: []
+      kind: baseline
+      message: WORK baseline
+      recordedAt: "2026-10-24T18:27:40.786513437Z"
+      sourceDigest: 4585f3ebe7e43550a374592cb06f5148d1d09a27601439b90a8daf263120561c
+      inventory: {}
+      deleted: []
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00001
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00000
+      kind: commit
+      message: 'T041: capture bounded existing PG foundation from 7850fdf'
+      recordedAt: "2026-10-24T18:31:16.292593239Z"
+      sourceDigest: 339cd8889e0217e43118ccf57d1fda85de8508219054962bf628656a258944b9
+      inventory:
+        Foundation.design: c6c35abbb8efd6f742e35ec052d349e2033f4fcdf616a5d30ff355f58f237725
+        System.design: 40707572c01915eeb46f1c9a80254ed0129b534b07b70b750c1ef7d89860b87b
+      deleted: []
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00002
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00001
+      kind: commit
+      message: 'T041: model Session workflow ownership, checked effects and recovery boundaries'
+      recordedAt: "2026-10-24T18:32:24.643663595Z"
+      sourceDigest: d647838cf92b693ed23bb15c04e4f37c24e3bdc7efb00caac7f0b5a75260fd61
+      inventory:
+        Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+        Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+        System.design: 835abf7be06461e0dbcb2ad73c9250c9b5af2ca1924ec7e4ac0d6caac1076871
+        Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+      deleted: []
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00003
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00002
+      kind: commit
+      message: 'PGF3-C1a: define exact Session model-basis inspection before owner disposition'
+      recordedAt: "2026-11-03T21:33:08.841334731Z"
+      sourceDigest: 3ca418bedb135935605b75a7aa88647ef5fe01098777b323a69e30b8b946e495
+      inventory:
+        Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+        DesignGate.design: 0ec5e2490de59c28ff1bb1366af7b14075b2060b8be49a59f0d773b72f331f8f
+        Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+        System.design: c92607cb3cfe7a835e371c8f8ca3c659588cbf78d75dafd9829ddd4bcb227eeb
+        Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+      deleted: []
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00004
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00003
+      kind: commit
+      message: PGF3-C1b Bind owner design disposition and recheck the approved session handoff
+      recordedAt: "2026-12-21T14:24:15.825956132Z"
+      sourceDigest: a274d9dad652a83d8f6c7847eaa18a91ded136fd14b4bb80e0d85c4bbc8610ba
+      inventory:
+        Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+        DesignGate.design: 8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64
+        Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+        System.design: c92607cb3cfe7a835e371c8f8ca3c659588cbf78d75dafd9829ddd4bcb227eeb
+        Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+      deleted: []
+    - author: warloc
+      artifactName: SessionLifecycle
+      id: 29973936-d34d-4751-b15a-66c2d0f64a2b:00005
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00004
+      kind: commit
+      message: C04-M2 Model typed Session projections, conformance checks, role delivery and headless recovery
+      recordedAt: "2026-12-23T01:11:19.05869856Z"
+      sourceDigest: b4b3a440d1b4d32810b06db049a210567c52ac881eb284199cbb494887722879
+      inventory:
+        Completion.design: 01e4c4be396603d15602b0c5773f40114ea3ddd33794e50a8de09880fc839d1a
+        CompletionContracts.design: e3734edba5cd547f27248ea8dbac5e39e3baece7a29f58bf5b068d8a6a76da5f
+        CompletionScenarios.design: 8d3c542a3f10033cbadea217646e06bbf3bf2ec82a15224ec83659787f1537cc
+        Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+        DesignGate.design: 8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64
+        Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+        System.design: c3bfc575eae8fb468880020b7fdfde8f2ea253ab71a3bb29a14feccc2edea21d
+        Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+      deleted: []
+    - author: warloc
+      artifactName: ReviewedCompletion
+      id: 74c55063-16ec-431e-85f8-291c85b7e628:00000
+      parents:
+        - 29973936-d34d-4751-b15a-66c2d0f64a2b:00005
+      kind: proposal
+      message: create proposal
+      recordedAt: "2026-12-24T00:40:57.635603706Z"
+      sourceDigest: b4b3a440d1b4d32810b06db049a210567c52ac881eb284199cbb494887722879
+      inventory:
+        Completion.design: 01e4c4be396603d15602b0c5773f40114ea3ddd33794e50a8de09880fc839d1a
+        CompletionContracts.design: e3734edba5cd547f27248ea8dbac5e39e3baece7a29f58bf5b068d8a6a76da5f
+        CompletionScenarios.design: 8d3c542a3f10033cbadea217646e06bbf3bf2ec82a15224ec83659787f1537cc
+        Contracts.design: b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072
+        DesignGate.design: 8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64
+        Foundation.design: b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc
+        System.design: c3bfc575eae8fb468880020b7fdfde8f2ea253ab71a3bb29a14feccc2edea21d
+        Workflow.design: cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38
+      deleted: []
+validationTargets:
+    - System.design

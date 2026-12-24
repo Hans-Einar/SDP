@@ -87,3 +87,7 @@ Reconciled the 30 original case predicates and twelve draft extensions with scop
 **Scope review.** Review the matrix with the owner. Record required versus advisory checks, support limits, residual scope and explicitly selected extensions. Publish a Requirements delta and the approved test oracle.
 
 **Stop or recover.** Resolve conflicting requirements through a recorded decision. Keep a deferred extension out of implementation.
+
+**2026-12-24 · Review revision** · EVT-PM-SDP-000293 · [Basis](Requirements.md) · [Owner decision pending](../Revision.md)
+
+C02 refined existing predicates for admission, per-turn routing, write control, provider coverage, supervision and recovery. Scope approval remains open.

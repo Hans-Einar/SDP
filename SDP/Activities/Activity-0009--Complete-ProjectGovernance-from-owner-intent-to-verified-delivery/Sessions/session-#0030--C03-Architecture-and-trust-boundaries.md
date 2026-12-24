@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T001 · 2026-12-23. The owner selected drafting through implementation planning.
+T002 · 2026-12-24. Revised for owner review under C04.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -81,3 +81,7 @@ No product or pilot edits. Source contributions retained under the
 Mapped local control, four new logical units, source and model ownership and failure handling. M3 proposes one transition authority across three entrypoints. Architecture acceptance remains open. The next draft may use this input provisionally.
 A change reopens affected downstream checks. No approval, implementation
 grant or automatic advancement is implied.
+
+## T002 — Review amendment
+
+2026-12-24. The owner requested the complete follow-up for Activity 0009. Separated language adapters, independent verification, the live controller and write enforcement from sole Session authority. See [coordinating turn](session-%230031--C04-Detailed-design-and-governed-SDL-delta.md#t003--bounded-review-revision) for skills and preflight. M1–M2 revised, M3 awaits explicit owner disposition. No implementation selection.

@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T001 · 2026-12-23. The owner selected drafting through implementation planning.
+T002 · 2026-12-24. Revised for owner review under C04.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -83,3 +83,7 @@ No product or pilot edits. Source contributions retained under the
 Reconciled the 30 original case predicates and twelve draft extensions with scope and evidence providers. M3 awaits owner review of the proposed requirements and support matrix. The next draft may use this input provisionally.
 A change reopens affected downstream checks. No approval, implementation
 grant or automatic advancement is implied.
+
+## T002 — Review amendment
+
+2026-12-24. The owner requested the complete follow-up for Activity 0009. Refined B1–B7 acceptance predicates, capability limits and composite evidence. See [coordinating turn](session-%230031--C04-Detailed-design-and-governed-SDL-delta.md#t003--bounded-review-revision) for skills and preflight. M1–M2 revised, M3 awaits explicit owner disposition. No implementation selection.

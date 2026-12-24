@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T002 · 2026-12-23. The owner requested a public review copy. C04-M3 awaits feedback.
+T003 · 2026-12-24. Review incorporated. C04-M3 awaits owner disposition.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -19,7 +19,7 @@ gantt
 | --- | --- | --- | --- | --- |
 | completed | [C04-M1](../04-Design/DesignPlan.md#c04-m1) | Establish ancestry | C03 draft | [Design](../04-Design/Design.md) · Ancestry recorded |
 | completed | [C04-M2](../04-Design/DesignPlan.md#c04-m2) | Model change | M1 | [Design](../04-Design/Design.md) · Validated SDL |
-| waiting | [C04-M3](../04-Design/DesignPlan.md#c04-m3) | Review exact design | M2 | [Design](../04-Design/Design.md) · Owner review outstanding |
+| waiting | [C04-M3](../04-Design/DesignPlan.md#c04-m3) | Review exact design | M2 | [WORK 00006](../04-Design/Revision-evidence.md) · [Owner decisions](../Revision.md) |
 
 | Field | Value |
 | --- | --- |
@@ -112,3 +112,39 @@ of Start.md, Review.md and the archive byte for byte without credentials.
 The development branch, private pilot records and main were not pushed.
 KB052 remains at gate-review. Await review findings and owner disposition
 before changing the design or selecting execution.
+
+## T003 — Bounded review revision
+
+2026-12-24. The owner requested the complete [follow-up](https://github.com/Hans-Einar/SDP/blob/d56047836c8b51da62ac38b773f8ab86e293275a/PG-Review/PG-Codex-oppfolging-36773b9.md)
+and [design review](https://github.com/Hans-Einar/SDP/blob/d56047836c8b51da62ac38b773f8ab86e293275a/PG-Review/PG-designgjennomgang-36773b9.md),
+particularly supervision and portable analysis. Apply SDP, Project Leader
+1.1.0, architecture, planning and traceability routines. Keep C02–04 under
+owner review. Plan C05–11 only.
+
+Preflight at bb337dba on sdp/pg-session-design. Since 36773b9 only the
+review handoff changed. Matched the packet sources, WORK 00005 and
+Blueprint output hashes. Seven worktrees checked including committed
+ancestry and dirty state. Six older release checkouts have no competing
+changes here. Exclude the local ledger lock. No competing identity found.
+0008 held with 0007 paused, 0009 active, 052 at gate-review, separate
+050 and held 059 untouched. Checked board, catalog, plans, model journals
+and adopted store de5cb7e24d33 (no registered runs, Sessions, commands or
+assignments). Separate pilot history 28909dfbd982 confers no grant.
+Green for one writer revising these drafts and the clean SessionLifecycle
+WORK only. Execution blocked by unresolved admission, host and owner gates.
+No pilot, Hub, issue 61 or implementation changes.
+
+Revised C02–C04 and the existing six plans, preserved the seven planned
+implementation Sessions and amended their handoffs. Updated KB038, 052
+and 066–070 without changing states. EVT-PM-SDP-000293 through 000298
+and EVT-KB-SDP-000512 through 000518 record these amendments. The
+[revision comparison](../04-Design/Revision-evidence.md) preserves
+00005, validates WORK 00006 and records five unresolved mapping/provider
+gaps. Checked local host schemas only. No runtime trial. See the
+[decision list](../Revision.md) before any implementation selection.
+
+Planning checks confirmed unchanged membership and historical prefixes,
+51 register rows, 25 scenarios, seven planned boundaries and 21 revised
+milestones. Management and Toolkit validation passed. Next obtain owner
+disposition on C02–04. No transfer, launch, implementation or publication
+until separately authorized.

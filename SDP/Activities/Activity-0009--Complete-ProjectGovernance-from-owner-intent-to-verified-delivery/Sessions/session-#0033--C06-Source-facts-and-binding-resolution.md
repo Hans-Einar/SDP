@@ -3,7 +3,7 @@
 ## Session roadmap
 
 T001 of Session 0028 authorized planning only. No Session turn or dispatch. Await the
-[owner decision](../Decision.md) and C04 approved contracts, C05 fixture for integration before selecting M1.
+[owner decision](../Decision.md) and C04 contracts, isolated fixture grant and C05-M1 handoff or approved split before selecting M1.
 Sequence only. Equal slots show order without estimates.
 
 ```mermaid
@@ -18,7 +18,7 @@ gantt
 
 | State | Step | Outcome | Requires | Evidence |
 | --- | --- | --- | --- | --- |
-| planned | [C06-M1](../05-Implementation/Plan.md#c06-m1) | Go facts | C04 approved contracts, C05 fixture for integration | Pending |
+| planned | [C06-M1](../05-Implementation/Plan.md#c06-m1) | Go facts | C04 contracts, isolated fixture grant and C05-M1 handoff or approved split | Pending |
 | planned | [C06-M2](../05-Implementation/Plan.md#c06-m2) | Resolve sites | M1 | Pending |
 | planned | [C06-M3](../05-Implementation/Plan.md#c06-m3) | Portability | M2 | Pending |
 
@@ -67,14 +67,16 @@ First recheck the predecessor, scope and approvals. Preserve the
 ## Proposed assignment boundary
 
 Read the [reviewed inputs and admission prerequisites](../05-Implementation/Session-plans.md#before-the-first-assignment),
-[WORK and Blueprint pins](../04-Design/Model-evidence.md) and [technical design](../04-Design/Design.md).
+[WORK and Blueprint pins](../04-Design/Revision-evidence.md) and [technical design](../04-Design/Design.md).
 An approved decision must replace these draft assumptions before launch.
 
 - Proposed surfaces under SDPTool — blueprints and a bounded provider interface in governance. Narrow to actual files at selection.
-- Scenarios — MissingProductionBindingStopsWork.
+- Scenarios — MissingProductionBindingStopsWork, DeliverScopedAssignment.
 - Acceptance — X02–03. Start with the C01 port. Assert two production callers and one production adapter distinct from the two test doubles. Vary build, overlay and generated source. Missing SCIP relationships must not suppress compiler results. Prove rename and ambiguous binding handling.
 - Stop and recover — Invalidate only affected cache entries. Revert to an explicit unknown if the required compiler profile cannot run. No repository-wide indexing mandate.
 
 At each milestone link failed and successful receipts, candidate, tool and
 model pins, scope disposition and remaining work to the selected plan.
 No execution result has been recorded.
+
+2026-12-24 · C04 planning revision only. See [scenario outcomes](../04-Design/Revision-evidence.md#scenario-outcomes) and [sole admission](../05-Implementation/Session-plans.md#sole-execution-membership). An isolated sample cannot close the pilot.

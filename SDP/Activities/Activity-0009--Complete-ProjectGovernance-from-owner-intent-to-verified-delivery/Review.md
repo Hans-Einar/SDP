@@ -7,6 +7,10 @@ correction and a test that would expose the error. Distinguish a blocker from
 a useful refinement. Highlight missing owner decisions. Do not assume that
 any proposed mechanism or numeric limit has been approved.
 
+**Current owner review** · [B1–B7 revision and decision list](Revision.md).
+The original export describes WORK 00005. Use the revised 00006 pins
+for any new decision.
+
 ## What changed
 
 The owner selected one Activity for completion. Activity 0008 is held.
@@ -57,7 +61,7 @@ acceptable context overhead and required retention and recovery trials.
 The pilot has separate owner questions. Resolve the held plan contribution
 and cross-Activity claims before dispatch.
 
-Review basis — WORK 29973936-d34d-4751-b15a-66c2d0f64a2b:00005 and
+Historical review basis — WORK 29973936-d34d-4751-b15a-66c2d0f64a2b:00005 and
 Blueprint 1ba183dc248a37bcc6fb044c931358b3ef593939f3d74e3c2697665595daf254.
 Record changes against the exact reviewed basis. An external review supplies
 advice. The owner decides scope, acceptance and permission to implement.

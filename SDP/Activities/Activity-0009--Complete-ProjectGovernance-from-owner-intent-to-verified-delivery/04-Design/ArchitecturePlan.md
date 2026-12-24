@@ -61,3 +61,7 @@ Mapped local control, four new logical units, source and model ownership and fai
 **Choose contracts.** Publish an ArchitecturePlan outcome with chosen interfaces and alternatives, failure boundaries, retention and upgrade rules. Demonstrate on paper that terminal, MCP and scheduled use share one transition path.
 
 **Stop or recover.** Reject designs with a second scheduler, ledger, model authority or privilege channel. Return ambiguous responsibilities to C02.
+
+**2026-12-24 · Review revision** · EVT-PM-SDP-000294 · [Basis](Architecture.md) · [Owner decision pending](../Revision.md)
+
+C03 clarified sole service authority, the controller observation path, isolated role writes, protected expectations and language adapters. Owner review pending.

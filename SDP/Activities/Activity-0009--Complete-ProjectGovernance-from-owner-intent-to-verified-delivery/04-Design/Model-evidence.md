@@ -2,10 +2,15 @@
 
 [Design](Design.md) · [Task](Evidence/Task.json) · [Canonical model](../../../SDL/ProjectGovernance/SDPTool/SessionWorkflow/README.md)
 
+**Historical checkpoint.** This comparison targets 00005 at 36773b9.
+Use that checkout for the reproduction commands. The same source bytes
+are preserved in [ReviewedCompletion](../../../SDL/ProjectGovernance/SDPTool/SessionWorkflow/PROPOSAL--ReviewedCompletion--e628/System.design).
+The [revision comparison](Revision-evidence.md) now covers the live WORK.
+
 ## Comparison and lineage
 
 - [before](../../../SDL/ProjectGovernance/SDPTool/SessionWorkflow/PROPOSAL--BeforeCompletion--8991/System.design) · [check](Evidence/before-check.json) · 36 diagrams · 100 manifest outputs verified.
-- [target](../../../SDL/ProjectGovernance/SDPTool/SessionWorkflow/WORK--SessionLifecycle/System.design) · [check](Evidence/target-check.json) · 73 diagrams · 174 manifest outputs verified.
+- [target](../../../SDL/ProjectGovernance/SDPTool/SessionWorkflow/PROPOSAL--ReviewedCompletion--e628/System.design) · [check](Evidence/target-check.json) · 73 diagrams · 174 manifest outputs verified.
 - [Blueprint manifest](Evidence/Blueprint-manifest.json) · 22 outputs verified.
 
 Baseline `48877a3e-1175-4a45-9092-da157fd48991:00000` is a frozen proposal from

@@ -43,9 +43,11 @@ DeliverScopedAssignment runs-in RoutineHandling.
 DeliverScopedAssignment step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
 DeliverScopedAssignment step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
 DeliverScopedAssignment step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.
-DeliverScopedAssignment step 12 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
-DeliverScopedAssignment step 13 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 12.
-DeliverScopedAssignment step 14 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+DeliverScopedAssignment step 12 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.
+DeliverScopedAssignment step 13 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 12.
+DeliverScopedAssignment step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
+DeliverScopedAssignment step 15 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.
+DeliverScopedAssignment step 16 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
 DeliverScopedAssignment step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
 DeliverScopedAssignment step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
 DeliverScopedAssignment step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
@@ -73,9 +75,11 @@ LeaderRequestsArchitectInput runs-in RoutineHandling.
 LeaderRequestsArchitectInput step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
 LeaderRequestsArchitectInput step 2 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
 LeaderRequestsArchitectInput step 3 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 2.
-LeaderRequestsArchitectInput step 4 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.
-LeaderRequestsArchitectInput step 5 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 4.
-LeaderRequestsArchitectInput step 6 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+LeaderRequestsArchitectInput step 4 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.
+LeaderRequestsArchitectInput step 5 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 4.
+LeaderRequestsArchitectInput step 6 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.
+LeaderRequestsArchitectInput step 7 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 6.
+LeaderRequestsArchitectInput step 8 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
 MissingProductionBindingStopsWork exercises ExecuteCardDerivedSession.
 MissingProductionBindingStopsWork has completeness = closed.
 MissingProductionBindingStopsWork illustrates SessionWorkflowDelivery.
@@ -123,9 +127,11 @@ ScheduleOneGrantedAction step 10 sends ProjectAgentPage from SessionCoordinator 
 ScheduleOneGrantedAction step 11 sends AgentPagePrepared from RoleContextCompiler to SessionCoordinator via RoleQueries reply-to 10.
 ScheduleOneGrantedAction step 12 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
 ScheduleOneGrantedAction step 13 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 12.
-ScheduleOneGrantedAction step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
-ScheduleOneGrantedAction step 15 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.
-ScheduleOneGrantedAction step 16 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.
+ScheduleOneGrantedAction step 14 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.
+ScheduleOneGrantedAction step 15 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 14.
+ScheduleOneGrantedAction step 16 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
+ScheduleOneGrantedAction step 17 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 16.
+ScheduleOneGrantedAction step 18 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 1.
 ScheduleOneGrantedAction step 2 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
 ScheduleOneGrantedAction step 3 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 2.
 ScheduleOneGrantedAction step 4 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.

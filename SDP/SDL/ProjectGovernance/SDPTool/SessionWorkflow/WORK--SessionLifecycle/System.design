@@ -6,5 +6,8 @@ includes "CompletionScenarios.design".
 includes "Contracts.design".
 includes "DesignGate.design".
 includes "Foundation.design".
+includes "ReviewBoundaries.design".
+includes "ReviewContracts.design".
+includes "ReviewScenarios.design".
 includes "Workflow.design".
 SDPTool contains SdpToolHost.

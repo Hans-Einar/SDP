@@ -1,0 +1,239 @@
+[
+  {
+    "version": "0.164.0",
+    "origin": "retained floor schema",
+    "v2BundleSHA256": "705a08b903fecb9457a6c888040b16ff20be4bc74682ee3896c61cb27ce43060",
+    "methods": [
+      "thread/status/changed",
+      "turn/completed",
+      "thread/read",
+      "thread/turns/list",
+      "thread/items/list"
+    ],
+    "thread": [
+      "notLoaded",
+      "idle",
+      "systemError",
+      "active"
+    ],
+    "flags": [
+      "waitingOnApproval",
+      "waitingOnUserInput"
+    ],
+    "turn": [
+      "completed",
+      "interrupted",
+      "failed",
+      "inProgress"
+    ],
+    "history": {
+      "ThreadReadParams": [
+        "includeTurns",
+        "threadId"
+      ],
+      "ThreadTurnsListParams": [
+        "cursor",
+        "itemsView",
+        "limit",
+        "sortDirection",
+        "threadId"
+      ],
+      "ThreadTurnsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ],
+      "ThreadItemsListParams": [
+        "cursor",
+        "limit",
+        "sortDirection",
+        "threadId",
+        "turnId"
+      ],
+      "ThreadItemsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ]
+    }
+  },
+  {
+    "version": "0.177.4",
+    "origin": "local app-server generate-json-schema",
+    "v2BundleSHA256": "07815987d36dbce253fcbc4d09a1cc1e375c724be0ebd4a7eb42df714cd2d890",
+    "methods": [
+      "thread/status/changed",
+      "turn/completed",
+      "thread/read",
+      "thread/turns/list",
+      "thread/items/list"
+    ],
+    "thread": [
+      "notLoaded",
+      "idle",
+      "systemError",
+      "active"
+    ],
+    "flags": [
+      "waitingOnApproval",
+      "waitingOnUserInput"
+    ],
+    "turn": [
+      "completed",
+      "interrupted",
+      "failed",
+      "inProgress"
+    ],
+    "history": {
+      "ThreadReadParams": [
+        "includeTurns",
+        "threadId"
+      ],
+      "ThreadTurnsListParams": [
+        "cursor",
+        "itemsView",
+        "limit",
+        "sortDirection",
+        "threadId"
+      ],
+      "ThreadTurnsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ],
+      "ThreadItemsListParams": [
+        "cursor",
+        "deferOutput",
+        "limit",
+        "sortDirection",
+        "threadId",
+        "turnId"
+      ],
+      "ThreadItemsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ]
+    }
+  },
+  {
+    "version": "0.179.0",
+    "origin": "local app-server generate-json-schema",
+    "v2BundleSHA256": "9d6e129226b769314b881529e52056686d6072a0d2addd9be269912f09e3a67c",
+    "methods": [
+      "thread/status/changed",
+      "turn/completed",
+      "thread/read",
+      "thread/turns/list",
+      "thread/items/list"
+    ],
+    "thread": [
+      "notLoaded",
+      "idle",
+      "systemError",
+      "active"
+    ],
+    "flags": [
+      "waitingOnApproval",
+      "waitingOnUserInput"
+    ],
+    "turn": [
+      "completed",
+      "interrupted",
+      "failed",
+      "inProgress"
+    ],
+    "history": {
+      "ThreadReadParams": [
+        "includeTurns",
+        "threadId"
+      ],
+      "ThreadTurnsListParams": [
+        "cursor",
+        "itemsView",
+        "limit",
+        "sortDirection",
+        "threadId"
+      ],
+      "ThreadTurnsListResponse": [
+        "backwardsCursor",
+        "data",
+        "itemsRevision",
+        "nextCursor"
+      ],
+      "ThreadItemsListParams": [
+        "cursor",
+        "deferOutput",
+        "limit",
+        "sortDirection",
+        "threadId",
+        "turnId"
+      ],
+      "ThreadItemsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ]
+    }
+  },
+  {
+    "version": "0.180.0",
+    "origin": "local app-server generate-json-schema",
+    "v2BundleSHA256": "68b720a428fddd590266098214a1c7708ffdab8c9ca26e57c4af2e118e03ad57",
+    "methods": [
+      "thread/status/changed",
+      "turn/completed",
+      "thread/read",
+      "thread/turns/list",
+      "thread/items/list"
+    ],
+    "thread": [
+      "notLoaded",
+      "idle",
+      "systemError",
+      "active"
+    ],
+    "flags": [
+      "waitingOnApproval",
+      "waitingOnUserInput"
+    ],
+    "turn": [
+      "completed",
+      "interrupted",
+      "failed",
+      "inProgress"
+    ],
+    "history": {
+      "ThreadReadParams": [
+        "includeTurns",
+        "threadId"
+      ],
+      "ThreadTurnsListParams": [
+        "cursor",
+        "itemsView",
+        "limit",
+        "sortDirection",
+        "threadId"
+      ],
+      "ThreadTurnsListResponse": [
+        "backwardsCursor",
+        "data",
+        "itemsRevision",
+        "nextCursor"
+      ],
+      "ThreadItemsListParams": [
+        "cursor",
+        "deferOutput",
+        "limit",
+        "sortDirection",
+        "threadId",
+        "turnId"
+      ],
+      "ThreadItemsListResponse": [
+        "backwardsCursor",
+        "data",
+        "nextCursor"
+      ]
+    }
+  }
+]

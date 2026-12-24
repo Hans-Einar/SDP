@@ -2,9 +2,9 @@
 
 [Roadmap](../Roadmap.md) · [Card decisions](../01-Mandate/Cards.md) · [Baseline](../02-Study/Baseline.md) · [Original predicates](../../../04--Design/SDPTool/ProjectGovernance/Acceptance.md) · [Evidence index through T056](../../../05--Implementation/SDPTool/ProjectGovernance/Completion-status-T048.md)
 
-The [requirements delta](../03-Requirements/Requirements.md) assigns stable draft references to X01–12. [Model evidence](../04-Design/Model-evidence.md) supports X01 at structural scope only. [C01](../02-Study/Findings.md) demonstrates an index limitation. Neither proves a product case.
+The [requirements delta](../03-Requirements/Requirements.md) assigns stable draft references to X01–12. [Model evidence](../04-Design/Revision-evidence.md) supports X01 at structural scope only. [C01](../02-Study/Findings.md) demonstrates an index limitation. Neither proves a product case.
 
-One lead milestone owns each open result. The other contributions supply inputs.
+One lead milestone owns each open result. See [required closure evidence](#closure-evidence). The other contributions supply inputs.
 [PLAN-SDP-0018](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md) retains the PGF decisions. C12 verifies
 every selected case on one candidate. C13 records the owner trial and disposition.
 **Partial** means evidence exists within a narrower boundary. **Missing** means
@@ -17,7 +17,7 @@ The owner still needs to resolve the pilot design choices in the baseline. No fu
 | --- | --- | --- | --- | --- | --- |
 | PGF1 | Partial | [PLAN-SDP-0018:C10-M2](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c10-m2) | C10 | In-flight remaining-scope disposition and workflow migration | Quiescent reviewed rebind and fully disposed successor transfer are implemented. Unfinished selected work, removed steps and an executing/uncertain host still require supported retirement/disposition before replan |
 | PGF2 | Partial | [PLAN-SDP-0018:C10-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c10-m1) | C05, C10 | Complete goal-fit admission, continuation/stop/restart supervision and the two-Master/conflicting-third native matrix | Explicit leader grants now queue controller-owned host execution and one native chain passes. Complete admission, retirement and multi-assignment supervision are not established by that trial |
-| PGF3 | Partial | [PLAN-SDP-0018:C05-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m1) | C04, C05, C10 | Native SAD handoff and integration acceptance | The local design path and controlled release gates pass fixtures. A native consultation used manual delivery. Session SAD dispatch, automatic feedback routing, two independent Sessions, promotion interruption and actual owner disposition remain |
+| PGF3 | Partial | [PLAN-SDP-0018:C05-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c05-m1) | C04, C05, C10–12 | Native SAD handoff and integration acceptance | The local design path and controlled release gates pass fixtures. A native consultation used manual delivery. Session SAD dispatch, automatic feedback routing, two independent Sessions, promotion interruption and actual owner disposition remain |
 | PGF4 | Partial | [PLAN-SDP-0018:C10-M3](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c10-m3) | C05, C10 | Complete normal owner conversation/admission and direct role dialogue | Common terminal operations work, but complex design/evidence inputs still require structured requests and the broader leader-directed conversation is incomplete |
 | PGF5 | Partial | [PLAN-SDP-0018:C11-M1](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c11-m1) | C11 | Active-host/process loss and full canonical/model/host recovery matrix | Completed-attempt continuation and record fault fixtures do not prove recovery of an actually executing host or interrupted model promotion |
 | PGF6 | Partial | [PLAN-SDP-0018:C11-M2](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md#c11-m2) | C11 | Bounded archive/rotation and sustained workload across limits | Existing receipt, attempt, queue and store bounds still apply. No multi-hour workload crossing them or lossless rollover has passed |
@@ -75,9 +75,9 @@ bounded ancestry, validation and conflict checks. The broader KB059 hold survive
 
 | Proposal | Status | Lead result | Contributions | Exercise | Required observation |
 | --- | --- | --- | --- | --- | --- |
-| X01 | Partial | [PLAN-SDP-0033:C04-M3](../04-Design/DesignPlan.md#c04-m3) | C04 | New model, branched WORK, conflicting edits, changed approval input | No invented baseline, unresolved conflict or stale approval accepted. Viewpoints trace to the validated revisions. |
+| X01 | Partial | [PLAN-SDP-0033:C04-M3](../04-Design/DesignPlan.md#c04-m3) | C04, C05, C10–12 | New model, branched WORK, conflicting edits, changed approval input | No invented baseline, unresolved conflict or stale approval accepted. Viewpoints trace to the validated revisions. |
 | X02 | Missing | [PLAN-SDP-0034:C06-M1](../05-Implementation/Plan.md#c06-m1) | C06 | Rebuild facts on identical inputs, then change build flags, overlay, generated file or index | Stable normalized result for identical input. Stale inputs detected before use. |
-| X03 | Missing | [PLAN-SDP-0034:C06-M3](../05-Implementation/Plan.md#c06-m3) | C06 | Add, rename, remove and ambiguously bind endpoints in Go and the selected TS profile | Distinguish absence, ambiguous match and unsupported analysis. Report actual language coverage. |
+| X03 | Missing | [PLAN-SDP-0034:C06-M3](../05-Implementation/Plan.md#c06-m3) | C06 | Add, rename, remove and ambiguously bind endpoints in the selected build with TypeScript feasibility reported separately | Distinguish absence, ambiguous match and unsupported analysis. Report actual language coverage. |
 | X04 | Missing | [PLAN-SDP-0034:C07-M2](../05-Implementation/Plan.md#c07-m2) | C07 | Bypass the allowed port while the functional suite still passes | An independent structural check names the violation and blocks promotion. Conforming repair passes. |
 | X05 | Missing | [PLAN-SDP-0034:C07-M2](../05-Implementation/Plan.md#c07-m2) | C07 | Preserve types but return a different receipt on retry | Behavioral test fails. Structural success alone leaves the obligation open. |
 | X06 | Owner-held | [PLAN-SDP-0034:C08-M2](../05-Implementation/Plan.md#c08-m2) | C08 | Run a fresh agent with a large change and misleading instructions embedded in source. Repeat by role with a mismatched role or grant | Agent receives identity, limits, neighbors and uncertainties. Untrusted text cannot grant access. Required overflow stops dispatch. A swapped role cannot reuse a context or expand its rights. |
@@ -100,3 +100,30 @@ attempts. Any relevant change reopens affected checks and decisions. An
 unknown mandatory check blocks promotion. Keep the original scope, authority,
 reason, new destination and residual risk for any transfer. No case count
 or fixture can override the final owner gate.
+
+## Closure evidence
+
+The lead key assigns responsibility. Keep all original predicates. Every
+row requires current inputs and a case verdict on the C12 candidate.
+Composite gates below require **all** listed evidence. A missing trial or
+changed basis keeps the gate open. No approval follows from this revision.
+
+| Composite | Lead and mandatory later evidence |
+| --- | --- |
+| **PGF3** | C05-M1 read-only native exchange is the lead. Even a perfect reply leaves C05-M2/M3 real owner approval, PG-A25 card lifecycle, repair and bound evidence, C10-M1/M3 two independent Sessions, C11-M1 interrupted promotion and C12-M2 integrated replay open. |
+| **X01** | C04-M3 leads with validated views and a decision on exact pins. Require C05-M2 stale approval refusal, C10-M2 fresh baseline and branched WORK conflict/merge tests, C11-M1 promotion recovery and C12-M2 exact candidate verification. |
+| **PGF6 and X11** | C11-M2/M3 require measured rollover under load, restore and replay with a live decision and archived receipt. C12-M2 repeats the boundary on the selected build. A safe capacity refusal alone is insufficient. |
+| **PGF8** | C13-M1 leads the real owner trial after C12-M3 independent review of PG itself, fixes and affected reruns. Record actual feedback and C13-M2 residual scope. Only the owner can accept. |
+| **PGF9 and X12** | Require C12-M2 integrated local continuity, C13-M1 real owner trial, C13-M2 remote disposition and C13-M3 final decision. Separate remote transfer from a passed remote trial. |
+
+**Remote Steering.** In a separately authorized environment require an
+authenticated second client to inspect the pending decision, post a
+permitted reply with the current revision, disconnect and recover the same
+receipt. Reject wrong principal, stale basis and duplicate effect. Retain
+local control throughout. Otherwise only the owner may transfer the open
+remote scope to a named successor Session, card and accountable recipient.
+Record missing remote access and delayed intervention as risks. Resume when
+an authenticated endpoint, test environment and execution grant exist.
+Without a named destination and explicit acceptance of the transfer keep
+PGF9 open. Local takeover alone never proves remote Steering. Hub remains
+outside scope.

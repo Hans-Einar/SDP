@@ -1,0 +1,127 @@
+language design-core version 0.6.
+scenario ArchitectReplyAndOwnerRevision.
+scenario OrientationBeforeWriteAccess.
+scenario PromotionInterruptedBeforeBoard.
+scenario ReconcileRunningAttempt.
+scenario RevokedAttemptReturnsLate.
+scenario VerifyFrozenCandidate.
+ArchitectReplyAndOwnerRevision exercises ExecuteCardDerivedSession.
+ArchitectReplyAndOwnerRevision has completeness = closed.
+ArchitectReplyAndOwnerRevision illustrates SessionWorkflowDelivery.
+ArchitectReplyAndOwnerRevision runs-in RoutineHandling.
+ArchitectReplyAndOwnerRevision step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+ArchitectReplyAndOwnerRevision step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ArchitectReplyAndOwnerRevision step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.
+ArchitectReplyAndOwnerRevision step 12 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+ArchitectReplyAndOwnerRevision step 13 sends SubmitOwnerDisposition from ExternalOwnerCli to SessionCoordinator via OwnerDecisions.
+ArchitectReplyAndOwnerRevision step 14 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ArchitectReplyAndOwnerRevision step 15 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 14.
+ArchitectReplyAndOwnerRevision step 16 sends DispositionObserved from SessionCoordinator to ExternalOwnerCli via OwnerDecisions reply-to 13.
+ArchitectReplyAndOwnerRevision step 17 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+ArchitectReplyAndOwnerRevision step 18 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+ArchitectReplyAndOwnerRevision step 19 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 18.
+ArchitectReplyAndOwnerRevision step 2 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ArchitectReplyAndOwnerRevision step 20 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ArchitectReplyAndOwnerRevision step 21 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 20.
+ArchitectReplyAndOwnerRevision step 22 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 17.
+ArchitectReplyAndOwnerRevision step 23 sends SubmitOwnerDisposition from ExternalOwnerCli to SessionCoordinator via OwnerDecisions.
+ArchitectReplyAndOwnerRevision step 24 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+ArchitectReplyAndOwnerRevision step 25 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 24.
+ArchitectReplyAndOwnerRevision step 26 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+ArchitectReplyAndOwnerRevision step 27 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 26.
+ArchitectReplyAndOwnerRevision step 28 sends DispositionObserved from SessionCoordinator to ExternalOwnerCli via OwnerDecisions reply-to 23.
+ArchitectReplyAndOwnerRevision step 3 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 2.
+ArchitectReplyAndOwnerRevision step 4 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.
+ArchitectReplyAndOwnerRevision step 5 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 4.
+ArchitectReplyAndOwnerRevision step 6 sends RequestDesignConsultation from SessionCoordinator to HostActionGateway via ArchitectDialogue.
+ArchitectReplyAndOwnerRevision step 7 sends AskBoundQuestion from HostActionGateway to ExternalSAD via ArchitectQuestions.
+ArchitectReplyAndOwnerRevision step 8 sends ArchitectAnswer from ExternalSAD to HostActionGateway via ArchitectQuestions reply-to 7.
+ArchitectReplyAndOwnerRevision step 9 sends ConsultationObserved from HostActionGateway to SessionCoordinator via ArchitectDialogue reply-to 6.
+OrientationBeforeWriteAccess exercises ExecuteCardDerivedSession.
+OrientationBeforeWriteAccess has completeness = closed.
+OrientationBeforeWriteAccess illustrates SessionWorkflowDelivery.
+OrientationBeforeWriteAccess runs-in RoutineHandling.
+OrientationBeforeWriteAccess step 1 sends RequestWorkflowChange from ExternalLeaderMcp to SessionCoordinator via WorkflowCommands.
+OrientationBeforeWriteAccess step 10 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+OrientationBeforeWriteAccess step 11 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 10.
+OrientationBeforeWriteAccess step 12 sends ReserveAction from SessionCoordinator to RunRepository via ActionReservations.
+OrientationBeforeWriteAccess step 13 sends ReservationObserved from RunRepository to SessionCoordinator via ActionReservations reply-to 12.
+OrientationBeforeWriteAccess step 14 sends DeliverGrantedPage from SessionCoordinator to HostActionGateway via PageDelivery.
+OrientationBeforeWriteAccess step 15 sends PresentReadOnlyContext from HostActionGateway to ExternalAssignedRole via RoleOrientation.
+OrientationBeforeWriteAccess step 16 sends OrientationReturned from ExternalAssignedRole to HostActionGateway via RoleOrientation reply-to 15.
+OrientationBeforeWriteAccess step 17 sends DeliveryObserved from HostActionGateway to SessionCoordinator via PageDelivery reply-to 14.
+OrientationBeforeWriteAccess step 18 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+OrientationBeforeWriteAccess step 19 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 18.
+OrientationBeforeWriteAccess step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+OrientationBeforeWriteAccess step 20 sends ActivateScopedAccess from SessionCoordinator to HostActionGateway via WriteGate.
+OrientationBeforeWriteAccess step 21 sends AccessObserved from HostActionGateway to SessionCoordinator via WriteGate reply-to 20.
+OrientationBeforeWriteAccess step 22 sends WorkflowAdvanced from SessionCoordinator to ExternalLeaderMcp via WorkflowCommands reply-to 1.
+OrientationBeforeWriteAccess step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+OrientationBeforeWriteAccess step 4 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+OrientationBeforeWriteAccess step 5 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 4.
+OrientationBeforeWriteAccess step 6 sends ProjectSelectedStep from SessionCoordinator to StepProgramCompiler via ProgramQueries.
+OrientationBeforeWriteAccess step 7 sends ProgramInspected from StepProgramCompiler to SessionCoordinator via ProgramQueries reply-to 6.
+OrientationBeforeWriteAccess step 8 sends ProjectAgentPage from SessionCoordinator to RoleContextCompiler via RoleQueries.
+OrientationBeforeWriteAccess step 9 sends AgentPagePrepared from RoleContextCompiler to SessionCoordinator via RoleQueries reply-to 8.
+PromotionInterruptedBeforeBoard exercises ExecuteCardDerivedSession.
+PromotionInterruptedBeforeBoard has completeness = closed.
+PromotionInterruptedBeforeBoard illustrates SessionWorkflowDelivery.
+PromotionInterruptedBeforeBoard runs-in RoutineHandling.
+PromotionInterruptedBeforeBoard step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+PromotionInterruptedBeforeBoard step 10 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+PromotionInterruptedBeforeBoard step 11 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+PromotionInterruptedBeforeBoard step 12 sends ResolvePromotion from SessionCoordinator to ModelGateAdapter via PromotionChecks.
+PromotionInterruptedBeforeBoard step 13 sends InspectPromotion from ModelGateAdapter to ModelReleaseProvider via ReleaseLookup.
+PromotionInterruptedBeforeBoard step 14 sends ReleaseHistory from ModelReleaseProvider to ModelGateAdapter via ReleaseLookup reply-to 13.
+PromotionInterruptedBeforeBoard step 15 sends PromotionObserved from ModelGateAdapter to SessionCoordinator via PromotionChecks reply-to 12.
+PromotionInterruptedBeforeBoard step 16 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+PromotionInterruptedBeforeBoard step 17 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 16.
+PromotionInterruptedBeforeBoard step 18 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 11.
+PromotionInterruptedBeforeBoard step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+PromotionInterruptedBeforeBoard step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+PromotionInterruptedBeforeBoard step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+PromotionInterruptedBeforeBoard step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.
+PromotionInterruptedBeforeBoard step 6 sends ResolvePromotion from SessionCoordinator to ModelGateAdapter via PromotionChecks.
+PromotionInterruptedBeforeBoard step 7 sends CompareAndPromote from ModelGateAdapter to ModelReleaseProvider via ReleaseBoundary.
+PromotionInterruptedBeforeBoard step 8 sends PromotionResult from ModelReleaseProvider to ModelGateAdapter via ReleaseBoundary reply-to 7.
+PromotionInterruptedBeforeBoard step 9 sends PromotionObserved from ModelGateAdapter to SessionCoordinator via PromotionChecks reply-to 6.
+ReconcileRunningAttempt exercises ExecuteCardDerivedSession.
+ReconcileRunningAttempt has completeness = closed.
+ReconcileRunningAttempt illustrates SessionWorkflowDelivery.
+ReconcileRunningAttempt runs-in RoutineHandling.
+ReconcileRunningAttempt step 1 sends ReportTurnObservation from HostActionGateway to SessionCoordinator via HostSignals.
+ReconcileRunningAttempt step 2 sends ObservationRecorded from SessionCoordinator to HostActionGateway via HostSignals reply-to 1.
+ReconcileRunningAttempt step 3 sends InspectEligibleAction from ExternalScheduler to SessionCoordinator via ScheduledPass.
+ReconcileRunningAttempt step 4 sends ObservePriorAttempt from SessionCoordinator to HostActionGateway via AttemptRecovery.
+ReconcileRunningAttempt step 5 sends AttemptReconciled from HostActionGateway to SessionCoordinator via AttemptRecovery reply-to 4.
+ReconcileRunningAttempt step 6 sends PassDisposition from SessionCoordinator to ExternalScheduler via ScheduledPass reply-to 3.
+RevokedAttemptReturnsLate exercises ExecuteCardDerivedSession.
+RevokedAttemptReturnsLate has completeness = closed.
+RevokedAttemptReturnsLate illustrates SessionWorkflowDelivery.
+RevokedAttemptReturnsLate runs-in RoutineHandling.
+RevokedAttemptReturnsLate step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+RevokedAttemptReturnsLate step 2 sends FencePriorAccess from SessionCoordinator to HostActionGateway via Revocations.
+RevokedAttemptReturnsLate step 3 sends RevocationObserved from HostActionGateway to SessionCoordinator via Revocations reply-to 2.
+RevokedAttemptReturnsLate step 4 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+RevokedAttemptReturnsLate step 5 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 4.
+RevokedAttemptReturnsLate step 6 sends WorkflowBlocked from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+RevokedAttemptReturnsLate step 7 sends ReportTurnObservation from HostActionGateway to SessionCoordinator via HostSignals.
+RevokedAttemptReturnsLate step 8 sends ObservationRecorded from SessionCoordinator to HostActionGateway via HostSignals reply-to 7.
+VerifyFrozenCandidate exercises ExecuteCardDerivedSession.
+VerifyFrozenCandidate has completeness = closed.
+VerifyFrozenCandidate illustrates SessionWorkflowDelivery.
+VerifyFrozenCandidate runs-in RoutineHandling.
+VerifyFrozenCandidate step 1 sends RequestWorkflowChange from ExternalOwnerCli to SessionCoordinator via WorkflowCommands.
+VerifyFrozenCandidate step 10 sends RequestIndependentReview from SessionCoordinator to IndependentReviewer via FreshReview.
+VerifyFrozenCandidate step 11 sends ReviewReport from IndependentReviewer to SessionCoordinator via FreshReview reply-to 10.
+VerifyFrozenCandidate step 12 sends ApplyRecordIntent from SessionCoordinator to CanonicalEffectPublisher via CanonicalEffects.
+VerifyFrozenCandidate step 13 sends RecordsCommitted from CanonicalEffectPublisher to SessionCoordinator via CanonicalEffects reply-to 12.
+VerifyFrozenCandidate step 14 sends WorkflowAdvanced from SessionCoordinator to ExternalOwnerCli via WorkflowCommands reply-to 1.
+VerifyFrozenCandidate step 2 sends CheckCurrentDesignBasis from SessionCoordinator to ModelGateAdapter via SessionModelChecks.
+VerifyFrozenCandidate step 3 sends SessionDesignBasisChecked from ModelGateAdapter to SessionCoordinator via SessionModelChecks reply-to 2.
+VerifyFrozenCandidate step 4 sends RunPinnedProfile from SessionCoordinator to TrustedProfileRunner via TrustedChecks.
+VerifyFrozenCandidate step 5 sends ProfileReport from TrustedProfileRunner to SessionCoordinator via TrustedChecks reply-to 4.
+VerifyFrozenCandidate step 6 sends ResolveEndpointSet from SessionCoordinator to SourceFactResolver via SourceQueries.
+VerifyFrozenCandidate step 7 sends EndpointFactsObserved from SourceFactResolver to SessionCoordinator via SourceQueries reply-to 6.
+VerifyFrozenCandidate step 8 sends CheckBoundCandidate from SessionCoordinator to ConformanceEvaluator via CandidateChecks.
+VerifyFrozenCandidate step 9 sends CandidateEvaluated from ConformanceEvaluator to SessionCoordinator via CandidateChecks reply-to 8.

@@ -1,0 +1,53 @@
+{
+  "profile": "design-core/0.6",
+  "revision": "897e4d78775bbbb05283cc97840bceb2ecb309a5a6c299d4a60e5b8001e415d4",
+  "sources": [
+    {
+      "path": "Completion.design",
+      "sha256": "01e4c4be396603d15602b0c5773f40114ea3ddd33794e50a8de09880fc839d1a"
+    },
+    {
+      "path": "CompletionContracts.design",
+      "sha256": "e3734edba5cd547f27248ea8dbac5e39e3baece7a29f58bf5b068d8a6a76da5f"
+    },
+    {
+      "path": "CompletionScenarios.design",
+      "sha256": "71530d58f8cf131ed90452cf373764658bd040df4e908ac92f1a362fe367e4aa"
+    },
+    {
+      "path": "Contracts.design",
+      "sha256": "b6f367149d229c7a09d3bae67677b77db7a79a3dbc230794bae254b8f6e36072"
+    },
+    {
+      "path": "DesignGate.design",
+      "sha256": "8bb48ae1cfb92a10d9e1cb0feeedf1bbbced1aaa5d24e4fd56c0404f42269e64"
+    },
+    {
+      "path": "Foundation.design",
+      "sha256": "b705dc3815ba8075001dbf2e4dbb46152b74abe1c6c8d85d89f968edddbd9edc"
+    },
+    {
+      "path": "ReviewBoundaries.design",
+      "sha256": "3cd43c2f18cdc73585aa0a091d626c1bcfd10f9a41857bb328dd08354cc35856"
+    },
+    {
+      "path": "ReviewContracts.design",
+      "sha256": "1fb484778aeadd6b74219e1f118bbb3d9bfdcaa3f6e433ff4b3c8e2c822f6ab2"
+    },
+    {
+      "path": "ReviewScenarios.design",
+      "sha256": "29005ec71b6f3b97c3cd631d2bf08f3ffcfe38ee9957d8681b69987d583061db"
+    },
+    {
+      "path": "System.design",
+      "sha256": "64b7358b39de7ece3f419c1266185c19f433e634f8bf95e4b9841a9a01fdc71f"
+    },
+    {
+      "path": "Workflow.design",
+      "sha256": "cca9cf67c5a6e03fcacaaaa9036c5268ed6f03b41ef082f15cf4548e961b8d38"
+    }
+  ],
+  "system": "SDPTool",
+  "valid": true,
+  "warnings": []
+}
