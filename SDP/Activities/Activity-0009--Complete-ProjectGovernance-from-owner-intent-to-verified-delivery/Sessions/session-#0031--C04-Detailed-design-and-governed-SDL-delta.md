@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T004 · 2026-12-26. Review revision pushed. C04-M3 awaits owner disposition.
+T005 · 2026-12-26. GitHub handoff rule updated. C04-M3 awaits owner disposition.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -163,3 +163,27 @@ and Session plans. The unauthenticated memo download matched the local bytes.
 KB052 remains at gate-review. Activity 0009 awaits owner disposition of
 C02–C04 before any execution selection. No implementation, pilot activity,
 merge or release was authorized by this handoff.
+
+## T005 — Verified GitHub handoffs and a possible mailbox
+
+2026-12-26. The owner requested routine pushes of finished work so the
+next reviewer can find it, and suggested a small web interface for exchanges
+between Codex and ChatGPT. The previous [handoff](https://github.com/Hans-Einar/SDP/commit/f4c90024c8664cd676e5de55e3afa6a0e5f6f3bd)
+confirmed the [revision](../Revision.md). Updated the repository
+[handoff instructions](../../../../AGENTS.md#required-github-handoff--owner-decision-2026-12-26)
+to require a verified working-branch push and a link at each delivery.
+
+The existing [KB054](../../../KanBan/backlog/%23054--Proposal--PG-attention-and-remote-coordination.md)
+and [coordination design](../../../03--Architecture/ProjectGovernance/Attention-and-Remote-Coordination.md)
+cover this need. A first exchange could use one GitHub discussion thread
+per review through a dedicated issue, with a message ID, author, intended
+recipient, Session, exact commit, review link, pending question and reply
+reference. Show who is expected to act next. Keep replies advisory and
+distinguish receipt from owner approval. A later authenticated web inbox
+could project that exchange. No issue, listener or external service started.
+
+Read the SDP entrypoint, document workflow, Project Leader and Architect
+guidance, current board and review records. Remote-only coordination at
+f4c9002. Local worktrees and running hosts were outside observation.
+No change to WORK 00006, plan membership, selected scope or card states.
+KB052 remains at gate-review. Next obtain owner disposition on C02–C04.

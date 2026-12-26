@@ -29,6 +29,25 @@ The [development history](SDP/Development-Branch-Stack.md) describes the branch
 stack and handling of earlier uncommitted work. Read applicable subdirectory
 AGENTS.md files before making changes.
 
+## Required GitHub handoff — owner decision 2026-12-26
+
+- Before reporting a finished assignment or handing work back for review,
+  commit and push the agreed changes to the designated GitHub working branch.
+  This includes documentation, design, model and planning deliveries. The
+  accountable integrator handles the push for delegated work. A read-only
+  task with no changes needs no commit.
+- Check the remote branch and review the complete outgoing commit range.
+  Preserve unrelated work and exclude credentials, private pilot material
+  and unapproved changes. Respect explicit owner instructions to keep work
+  local. Never force-push, merge or release as part of a handoff.
+- Verify the remote branch contains the delivered commit using a fresh
+  remote read. Check that the key review file opens at that commit when
+  applicable. Report the repository, branch, commit link, entry document
+  and next decision or action. Identify any work still local.
+- If pushing or verifying is blocked, report the local commit, remote
+  state if known, blocker and safe next step. Keep delivery pending until
+  verified. A local commit alone does not establish GitHub delivery.
+
 ## Agent usage and verification budget
 
 Owner decision of 2026-11-03: conserve the shared weekly quota while completing
