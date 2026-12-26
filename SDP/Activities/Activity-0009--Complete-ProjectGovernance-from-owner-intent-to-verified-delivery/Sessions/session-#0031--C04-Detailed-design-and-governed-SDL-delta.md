@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T003 · 2026-12-24. Review incorporated. C04-M3 awaits owner disposition.
+T004 · 2026-12-26. Review revision pushed. C04-M3 awaits owner disposition.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -148,3 +148,18 @@ Planning checks confirmed unchanged membership and historical prefixes,
 milestones. Management and Toolkit validation passed. Next obtain owner
 disposition on C02–04. No transfer, launch, implementation or publication
 until separately authorized.
+
+## T004 — GitHub handoff of the completed revision
+
+2026-12-26. The owner requested a local completion check and authorized
+pushing existing work to GitHub. Applied SDP 1.2.0 and Project Leader 1.1.0.
+The linked assignment still resolved to d560478. T003 had already delivered
+the requested revision. Pushed the existing development history through
+[25c861b](https://github.com/Hans-Einar/SDP/commit/25c861b4c4b7415829be26e408bb06c1457e8910)
+to sdp/pg-session-design. Verified the remote ref and GitHub file identities
+for the [decision memo](../Revision.md), supervision, analysis, model evidence
+and Session plans. The unauthenticated memo download matched the local bytes.
+
+KB052 remains at gate-review. Activity 0009 awaits owner disposition of
+C02–C04 before any execution selection. No implementation, pilot activity,
+merge or release was authorized by this handoff.
