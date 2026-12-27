@@ -1,12 +1,42 @@
 # SDPHub · A project mailbox for people and agents
 
-Discussion draft · 2026-12-26 · No project creation, deployment, execution grant or change to WORK 00006 is implied.
+Revised concept · 2026-12-27 · [Codex assignment](Start.md) · [Original proposal](https://github.com/Hans-Einar/SDP/blob/cf0f02df1fd5f4e9b3195ef1e6cc22bd7100e18f/docs/SDPHub/SDPHub-Mailbox-Concept.md)
+
+The owner selected an optional Hub connection through SDPTool. SDPHub owns each enrolled project's mailbox outside source checkouts. This replaces the earlier proposal for a writable mailbox under each project's SDP directory. Schemas, commands, storage layout and milestone details below are design proposals.
 
 ## First useful outcome
 
 Open the project after several days away. Within one screen identify who reported what, which revision they inspected, who owes the next response and whether a requested action actually ran. Ask a follow-up from the same screen. A lost connection, different branch or repeated delivery must never create duplicate work or silently redirect a decision.
 
-Use **SDP Mailbox** for the portable project communication contract. Use **SDPHub** for a separate service and SharedUI client aggregating registered mailboxes. ProjectGovernance (PG) can use this service for external input and results. Projects with no active Activity, Git remote or PG runtime still have useful conversations.
+**SDP Mailbox** is a portable communication contract. **SDPHub** is an optional, self-hostable service with a SharedUI client. It owns one mailbox per registered project, whether or not PG is running. **SDPTool** links a local project to that mailbox. **ProjectGovernance (PG)** remains the authority for local work, admission and decisions.
+
+## Connected and standalone behavior
+
+| Mode | What works | What waits |
+| --- | --- | --- |
+| Standalone SDP or PG | Existing local plans, CLI, model checks, reports, questions, owner replies and execution under current permissions | Nothing depends on registering a Hub. No automatic Hub discovery or network calls. |
+| Hub without PG | Inbox, threads, chat, assignment, read state and timeline | No implied PG controls or live status |
+| Linked and online | Authorized exchange of selected messages and PG projections with local rechecks | Required owner decisions still need an authorized path |
+| Linked and offline | Normal local work and local responses, with optional bounded retry of approved outbound events | Remote status is marked stale. Only work requiring an unresolved answer waits. |
+| Disconnected or revoked | Normal standalone behavior resumes. Existing Hub history stays under Hub retention policy. | No further synchronization or automatic replay to a different Hub |
+
+### Proposed SDPTool connection contract
+
+These are **future command examples** for the SDP maintainers. Check actual CLI conventions before adopting names. The SDPHub agent designs and tests the service side with a fake client first.
+
+```sh
+gh sdp hub connect --url https://hub.example.org --project 'example-project-id'
+gh sdp hub status --json
+gh sdp hub disconnect
+```
+
+1. The owner creates or selects a project in SDPHub. The Hub supplies a stable opaque project ID and a short-lived pairing challenge. Display the verified Hub identity, project name, local project root, device and requested capabilities before confirmation. Use a protected interactive or device flow. Never put credentials in arguments, tracked files or logs.
+2. On confirmation, associate the local project with the verified Hub ID and project ID in private user or machine configuration outside the source tree. Use secure credential storage for a separately revocable device grant. Link worktrees through a stable local registration, retain distinct checkout identities and require explicit enrollment for another clone. A branch, folder name, remote URL or copied configuration never establishes trust.
+3. Make pairing repeatable. A retry for the same authorized binding returns the existing outcome. Switching projects or Hubs requires an explicit new binding. Scope retry queues and cursors to the original binding. Default to the minimum messaging rights. Enable local PG forwarding and remote actions independently.
+4. Status shows configured identity, effective capabilities, last successful exchange, pending delivery count and unavailable or revoked state. Disconnection stops local exchange immediately even offline. Distinguish a removed local credential from confirmed server-side revocation. No deletion of shared history by disconnect.
+5. Use outbound communication from the local adapter. Expose no arbitrary local command or filesystem endpoint. The adapter may keep a bounded private outbox of explicitly selected events and replay keys. It cannot own a second mailbox. Remote unavailability never changes local grants or disables normal SDPTool operations.
+
+For a first demonstration, enroll two worktrees of Project A and a separate Project B. A sees one conversation across both worktrees, B cannot read it. A branch switch preserves the thread and marks stale decisions. Disconnect one client without deleting the thread or interrupting local PG.
 
 ## Existing boundaries
 
@@ -33,9 +63,11 @@ An informational message creates no work item. A question, review request or act
 
 Request states are `new`, `assigned`, `in-progress`, `on-hold` and `done`. A hold records the reason, who is expected to act and a resume condition. A reply can satisfy a question without resolving every other request. Explicit resolution records an outcome such as answered, declined, withdrawn or superseded. A follow-up can reference the resolved request. Read/unread is per recipient. Inbox, sent, assigned to me, waiting for me, waiting for others and completed are views.
 
-## Portable storage
+## Hub-owned storage
 
-Use a project-wide logical root `SDP/Mailbox/` independent of Activity directories. Multiple checkouts of one project must share the same registered mailbox authority. Resolve the path once against a stable project home outside branch switching, or map it to a dedicated private store. Never create a writable mailbox per branch by accident. Keep real traffic out of normal Git commits, build inputs, agent prompts, logs and public exports. Version only the contract, sanitized examples and deliberately exported references. Verify the chosen setup before writing real messages.
+Use an application data root such as `<hub-data>/projects/<opaque-project-id>/mailbox/`, outside both the SDPHub source checkout and connected repositories. The Hub is the only writer of the shared history. The directory structure below describes a portable initial storage profile. A transactional database with a lossless YAML and NDJSON export is an alternative to evaluate. Choose one authoritative representation. The client never supplies a filesystem path.
+
+Keep conversation bodies, event segments, read markers, pairing data, tokens, outbox entries and caches out of all source repositories. Store only deliberate project references in SDP records, such as an opaque thread ID and a reviewed decision summary. No implicit attachment of private material. Test backup, access restrictions and restoration before admitting real traffic.
 
 | Relative path | Purpose |
 | --- | --- |
@@ -109,7 +141,7 @@ Base path `/v1/projects/{project}/mailbox`. Resolve the path through an authoriz
 | POST /requests/{id}/transitions | Assign, start, hold, resume or resolve after checking authority and revision |
 | GET /events?after={cursor} | Authorized catch-up after disconnect. Poll first. Add a live stream only if useful. |
 
-A first implementation can serve one local project through a single service, with no internet exposure. Later a hub can index multiple local authorities through authenticated adapters. Avoid concurrent writable copies. Remote clients must distinguish queued delivery, confirmed receipt and the result of any separate PG action.
+A first implementation can serve synthetic projects through one local Hub without internet exposure. Add a pairing boundary for enrollment, grant status and revocation. Make delivery replay-safe across connections and isolate cursors per authorized project. Avoid concurrent writable copies. Remote clients must distinguish queued delivery, confirmed receipt and the result of any separate PG action.
 
 ## PG and agent integration
 
@@ -127,7 +159,9 @@ A later ChatGPT or Codex adapter may expose a small set of scoped tools for list
 4. Switch branch during a draft. Keep the reviewed revision visible and reject a stale action. Verify that the live mailbox survives the checkout change.
 5. With a simulated PG source, import a report and a blocking question twice. Show each once. Resolve the communication and prove that no job, card or release was completed by this action.
 6. Verify that unauthorized projects and message bodies are absent from ordinary source commits, public review exports and unrelated agent context.
+7. Confirm that a fresh standalone SDP project can do its normal work without Hub credentials, files, network calls or a running Hub. Repeat with a linked project during an outage.
+8. Pair twice, link two worktrees, revoke one device and reconnect after losing a receipt. No duplicate mailbox, lost history, cross-project disclosure or duplicate PG effect. Test a local answer arriving before a stale remote reply.
 
-## Suggested next assignment for Codex
+## Next assignment
 
-Review this concept with the owner. Compare the actual PG inbox, attention and coordination contracts with the proposed mailbox. Identify which historical SDP handoff mechanisms can be reused. Propose one primary identity for each message, request and delivery, the smallest crash-safe storage arrangement, the SharedUI component map and a single end-to-end demonstration. Show unresolved decisions about project home, identity, visibility, retention and integration. Keep SDPHub separate from existing applications. Stop after the design decision memo. No repository creation, production changes, deployment or agent execution is authorized by this draft.
+Use [Start.md](Start.md) for the first local design assignment. Keep KB054 as the existing SDP-side coordination reference. The Hub product owns its own project records. A separate authorized change to SDPTool will be needed to deliver the real client commands.
