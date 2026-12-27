@@ -1,5 +1,7 @@
 # Codex follow-up — revise ProjectGovernance before implementation
 
+> **2026-12-27 · [Continue with the SDP-side SDPHub assignment](SDP-Agent-SDPHub.md).** The B1–B7 revision below was delivered as WORK 00006 and remains subject to owner review. Keep this earlier brief for reference. Do not repeat the 00005 revision.
+
 Read the [review request](https://github.com/Hans-Einar/SDP/blob/99813d9656a375af2155df38809455a5b085ae57/PG-Review/Start.md), its eleven documents and the SDL sources. Work against the current authorized local SDP development checkout. The review branch is an older tree with a snapshot in PG-Review. Never use it as the product baseline. Use English for project records and Norwegian when reporting to the owner.
 
 ## Follow-up clarification · 2026-12-24
