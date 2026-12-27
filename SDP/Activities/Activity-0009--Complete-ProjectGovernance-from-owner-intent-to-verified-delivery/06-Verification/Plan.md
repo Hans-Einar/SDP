@@ -19,7 +19,7 @@ Only [planning](../01-Mandate/Mandate.md) is authorized. Follow the
 [owner gate](../Decision.md) and [roadmap](../Roadmap.md) before selection.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
-pilot gate. No Hub, issue #61, Ponsse, external deployment or release.
+pilot gate. No Hub implementation, issue #61, Ponsse, external deployment or release.
 
 ## Git policy and verification
 
@@ -85,3 +85,7 @@ Supply the owner part of PGF8 and PGF9. Record the real trial, owner decision an
 **2026-12-24 · Review revision** · EVT-PM-SDP-000298 · [Basis](Acceptance.md) · [Owner decision pending](../Revision.md)
 
 C12–13 retain integrated evidence, independent review, actual owner trial and separate remote disposition. No candidate or trial selected.
+
+**T006 · 2026-12-27** · EVT-PM-SDP-000303 · [KB-SDP-054](../../../KanBan/backlog/%23054--Proposal--PG-attention-and-remote-coordination.md) · [SDPTool integration handoff](../04-Design/SDPHub.md)
+
+C12–13 preserve PGF9/X12. Require separate live evidence or explicit transfer even if the mailbox works.

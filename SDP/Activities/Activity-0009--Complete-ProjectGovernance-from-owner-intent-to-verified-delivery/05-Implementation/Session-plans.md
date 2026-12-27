@@ -95,6 +95,17 @@ active Activity. Unknown live host blocks transfer and duplicate dispatch.
 A sole matching grant permits only the selected step. Revoke it on scope
 drift. A successful hold, update or resume alone starts no agent.
 
+## Optional integration order
+
+C05-M1 uses local leader, SAD and owner only. No account, running Hub,
+mailbox or connector fixture is a prerequisite. Leave C06–11 and their
+predecessor chain intact. KB054 retains the [separate connector proposal](../04-Design/SDPHub.md).
+First reconcile examples with the Hub team. After separate owner selection,
+model the adapter, test local opt-out and pairing against a fake Hub,
+then verify outbound status and reports against the peer fake client
+contract. Only later select questions, suggested replies and any direct
+remote operation. No connector implementation is assigned to these Sessions.
+
 ## Execution order
 
 | Session | Scope and milestone home | Required inputs | Acceptance references |

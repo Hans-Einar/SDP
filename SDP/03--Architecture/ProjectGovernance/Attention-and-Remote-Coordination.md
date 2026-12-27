@@ -7,6 +7,16 @@ under [KB052](../../KanBan/active/%23052--Change--Project-Leader-and-SAD-orchest
 and [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md).
 No remote service, deployment or installed app is delivered by this document.
 
+## Current boundary · 2026-12-27
+
+The owner selected a separate, optional SDPHub. See the
+[SDPTool integration handoff](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/SDPHub.md) for the current interface. SDPHub owns the mailbox
+outside all source checkouts. SDPTool owns only the optional local link
+and bounded delivery state. Local PG remains authoritative without a
+connection. An authenticated mailbox answer is advisory in the initial
+profile. GitHub hosts handoff documents only. The earlier broader control
+and notification design below is historical and creates no granted actions.
+
 ## Owner decision and current gap
 
 The owner selects as much automatic execution as possible, including status/result

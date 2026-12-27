@@ -283,3 +283,36 @@ Apply pending card and ledger postconditions under the canonical writer,
 checking event identity and original bytes. If already present, recover
 the receipt. If partial, complete missing effects only. A conflicting external
 edit stops repair. Keep any shared card open for its remaining contributions.
+
+## Optional exchange and model impact
+
+The [connector handoff](SDPHub.md) is an external adapter proposal.
+Use the current [review comparison](Revision-evidence.md) unchanged.
+SessionLifecycle `29973936-d34d-4751-b15a-66c2d0f64a2b:00006`
+and Blueprint `39ac0d6553d234cae76916d7eb2a69df8913d1e32d35bfd3db765cc1bd488c5c`
+still describe the local path. Report projection does not change a
+SessionCoordinator transition, a delivery message, the host attempt or
+the write fence. No Hub call is added to the [supervision loop](Supervision.md).
+No new approval or regenerated comparison is claimed.
+
+**Proposed delta before connector implementation.** SDPTool owns the
+[command and service responsibility model](../../../SDL/ProjectGovernance/SDPTool/ArchitectureMigration/README.md).
+Select a governed connector WORK under that system with explicit ancestry
+or a declared first baseline. Model CommandLineAdapter → ProjectFacade
+for local selection, protected pairing and link status in SdpToolHost,
+a private device/registration adapter, and ControllerProcess → optional
+outbound exchange → external SDPHub for scoped observation and receipts.
+Show unlinked bypass, unavailable and incompatible results, enrollment,
+retry, disconnect fencing and stale refusal. Keep mailbox storage and
+web behavior in the other system. No provider implementation is implied.
+This extends the current Activity's model scope and needs separate
+selection before any such write.
+
+**Additional delta for direct action.** If a remote answer can mutate
+PG without fresh local input, first revise SessionWorkflow under its
+model owner. Model the trusted principal verifier, exact question,
+binding, revision and authorization, refusal, single disposition and
+receipt recovery. Do not repurpose ExternalOwnerCli or an agent grant.
+For either delta, validate affected WORK, regenerate views and Blueprint,
+review changed inputs anew, and require applicable integration and release
+evidence. These proposals have no inherited approval.

@@ -132,3 +132,16 @@ Hub UI, service, deployment and general runtime capture stay outside scope.
   serializes short effects separately from long assignment claims.
   The model provider guards the actual predecessor and the service
   reconciles promotion before applying remaining card effects.
+
+## Optional SDPHub boundary
+
+The [SDPTool handoff](SDPHub.md) adds a proposed outbound connector at the
+project facade and trusted controller edges. Reuse discovery, explicit
+command routing and typed local projections. No new PG writer or local
+listener. Only the optional adapter knows a registration, device grant
+and delivery spool. No Hub initialization on normal standalone paths.
+The separate service owns persistent communication, authenticated API,
+SharedUI client and simulated client. Observe availability independently
+from host liveness, assignment eligibility and owner authority. The
+[earlier architecture](../../../03--Architecture/ProjectGovernance/Attention-and-Remote-Coordination.md)
+retains future ideas outside the v1 boundary.

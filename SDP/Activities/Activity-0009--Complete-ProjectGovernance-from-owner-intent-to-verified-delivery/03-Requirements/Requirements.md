@@ -98,3 +98,24 @@ does not discharge a runtime test.
 
 [Composite gates and remote trial](../06-Verification/Acceptance.md#closure-evidence)
 remain open through integrated verification and owner disposition.
+
+## Optional SDPHub · refinement of existing scope
+
+The [connector proposal](../04-Design/SDPHub.md) refines KB054 and the
+local guarantees in PG-A01, PG-A07–09, PG-A11–14, PG-A20, PG-A26–30
+and X12. Keep their original acceptance owners and gates.
+
+- An installation never linked to a Hub requires no Hub configuration,
+  account, credential lookup or network activity throughout normal use.
+  Linked outages, revocation and spool exhaustion preserve CLI/MCP, local
+  questions, recovery and local completion. A blocking question still
+  holds only dependent work.
+- Only deliberate enrollment and scoped export enable communication.
+  Hub owns the mailbox and communication state. SDPTool must distinguish
+  authorized local registrations, devices and checkout targets, surface
+  stale observations and delivery gaps and isolate prior bindings.
+- Every remote suggestion remains advisory until checked local action.
+  Duplicate delivery, late answers and branch changes cannot redirect an
+  operation. Neither device authentication nor communication status
+  satisfies human approval. A live remote Steering claim still requires
+  the [separate evidence](../06-Verification/Acceptance.md#closure-evidence).

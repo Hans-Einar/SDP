@@ -19,7 +19,7 @@ The owner authorized design preparation for review under the [mandate](../01-Man
 [owner gate](../Decision.md) and [roadmap](../Roadmap.md) before selection.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
-pilot gate. No Hub, issue #61, Ponsse, external deployment or release.
+pilot gate. No Hub implementation, issue #61, Ponsse, external deployment or release.
 
 ## Git policy and verification
 
@@ -67,3 +67,7 @@ Validated SessionLifecycle WORK 00005 and produced a diagnostic Blueprint agains
 **2026-12-24 · Review revision** · EVT-PM-SDP-000295 · [Basis](Revision-evidence.md) · [Owner decision pending](../Revision.md)
 
 C04-M3 revised WORK to 00006 after review. Verified the structural delta and omission control. Runtime evidence and owner approval remain open.
+
+**T006 · 2026-12-27** · EVT-PM-SDP-000301 · [KB-SDP-054](../../../KanBan/backlog/%23054--Proposal--PG-attention-and-remote-coordination.md) · [SDPTool integration handoff](SDPHub.md)
+
+C04-M3 compares the peer draft, records the optional boundary and proposes fixtures without changing WORK 00006.

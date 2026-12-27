@@ -9,7 +9,7 @@
 | Systems | SDPTOOL |
 | created | 2026-10-18T22:33:35.255668+00:00 |
 | source | Owner Session0007 T025: autonomous work, call attention and self-hosted multi-machine oversight |
-| next_review | Select external project destination and hub/client handoff; local attention/replies remain KB052 |
+| next_review | Review the SDPHub compatibility proposal and synthetic cases before selecting SDPTool adapter work. Local authority remains with KB052. |
 | tags | project-governance, autonomy, attention, mailbox, remote-control, web, mobile, pwa |
 
 ## Requested outcome and ownership
@@ -22,7 +22,7 @@ not the baseline. ProjectGovernance / Session0007 owns this registration.
 
 [Architecture proposal](../../03--Architecture/ProjectGovernance/Attention-and-Remote-Coordination.md)
 records the workflow, responsibility split, alternatives, platform evidence and
-remaining design choices. The working name PG Hub is provisional. No new runtime,
+remaining design choices. The selected name is SDPHub. No new runtime,
 public protocol, hosting or deployment is selected by card registration alone.
 
 ## Relationship to existing work
@@ -31,9 +31,8 @@ public protocol, hosting or deployment is selected by card registration alone.
 [PLAN-SDP-0018](../../05--Implementation/SDPTool/ProjectGovernance/Plan.md) keep the
 local leader, report/inbox, authority and continuation implementation. The owner's
 choice of automatic reporting applies there immediately as product direction.
-Owner T026 assigns the hub and web application to a separate project. This card
-retains the cross-project handoff and SDPTool adapter requirements until that project
-has an actual destination. Do not implement the hub or client in this repository or
+Owner T026 assigns the hub and web application to a separate project. SDPHub now owns its own product. This card
+retains the cross-project handoff and optional SDPTool adapter requirements. Do not implement the hub or client in this repository or
 make their delivery a completion requirement for the existing local Session milestones.
 
 [KB038](../active/%23038--Proposal--Codex-app-server-development-client.md) remains
@@ -82,3 +81,7 @@ as a backlog handoff rather than inventing a Ref destination or starting hub wor
 2026-12-23T00:22:47.985470+00:00 · codex · EVT-KB-SDP-000494 · [ACTIVITY-SDP-0009](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Roadmap.md) · [PLAN-SDP-0032](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/ArchitecturePlan.md), [PLAN-SDP-0035](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/06-Verification/Plan.md)
 
 Retain the external service and frontend handoff. C03 defines the local authenticated steering boundary. C12–C13 must demonstrate the selected remote-Steering obligation or secure an explicit owner disposition. No external deployment, repository or new remote authority is selected.
+
+2026-12-27T13:13:58.475867+00:00 · codex · EVT-KB-SDP-000519 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/SDPHub.md)
+
+SDPHub selected as separate mailbox owner. Proposed the optional SDPTool interface and examples against peer revision 1c75557. Retain backlog until review. PGF9 and X12 remain open.

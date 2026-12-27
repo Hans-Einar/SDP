@@ -125,5 +125,11 @@ remote scope to a named successor Session, card and accountable recipient.
 Record missing remote access and delayed intervention as risks. Resume when
 an authenticated endpoint, test environment and execution grant exist.
 Without a named destination and explicit acceptance of the transfer keep
-PGF9 open. Local takeover alone never proves remote Steering. Hub remains
-outside scope.
+PGF9 open. Local takeover alone never proves remote Steering.
+
+[SDPHub integration cases](../04-Design/SDPHub.md#shared-examples-and-verification-order)
+refine this existing obligation. Compare a clean unlinked baseline to a
+linked outage and revocation. For live evidence show committed versus
+dirty inputs and the result on the exact checkout. Mailbox availability,
+simulated clients and locally retyped answers cannot close remote Steering.
+An optional deployment is independent from the required PGF9/X12 disposition.

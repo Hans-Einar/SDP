@@ -546,3 +546,7 @@ in-progress → gate-review for the exact PG design package and seven planned im
 2026-12-24T00:53:58.239490+00:00 · codex · EVT-KB-SDP-000513 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/Revision.md)
 
 C04-M3 revised dialogue, intake and sole admission for WORK 00006. Await owner design and execution decisions separately.
+
+2026-12-27T13:13:58.476418+00:00 · codex · EVT-KB-SDP-000520 · [Evidence](../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/SDPHub.md)
+
+Local reports, attention and controller authority stay unchanged. KB054 holds the optional adapter. C05-M1 remains Hub-independent and awaits approval.

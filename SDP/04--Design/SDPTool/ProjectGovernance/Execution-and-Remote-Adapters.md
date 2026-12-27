@@ -117,6 +117,12 @@ Analyzer disposition. Keep [the local/external split](../../../03--Architecture/
 
 ### Proposed /v1 API
 
+**Historical proposal.** On 2026-12-27 the owner selected a separate SDPHub.
+Use the [SDPTool integration handoff](../../../Activities/Activity-0009--Complete-ProjectGovernance-from-owner-intent-to-verified-delivery/04-Design/SDPHub.md) for current coordination.
+The paths below describe the earlier control concept. They are excluded
+from the selected mailbox proposal. No machine-command queue, competing
+API or remote start capability is authorized.
+
 Local SDPTool owns transitions, execution, provider reads, claims, audit and final
 receipts. A self-hosted Hub owns registration, routing, mailbox, subscriptions,
 delivery audit and cached projections. A machine connector makes outbound

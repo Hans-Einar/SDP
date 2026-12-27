@@ -2,7 +2,7 @@
 
 ## Session roadmap
 
-T005 · 2026-12-26. GitHub handoff rule updated. C04-M3 awaits owner disposition.
+T006 · 2026-12-27. Optional SDPHub boundary proposed. C04-M3 awaits owner disposition.
 Sequence only. Equal slots represent order without duration estimates.
 
 ```mermaid
@@ -187,3 +187,45 @@ guidance, current board and review records. Remote-only coordination at
 f4c9002. Local worktrees and running hosts were outside observation.
 No change to WORK 00006, plan membership, selected scope or card states.
 KB052 remains at gate-review. Next obtain owner disposition on C02–C04.
+
+## T006 — Optional SDPHub integration review
+
+2026-12-27. The owner selected a separate optional SDPHub project and
+requested the [SDP-side contract](https://github.com/Hans-Einar/SDP/blob/d50ecfd5b4d20aad43281cfa55804fb96c8b30cc/PG-Review/SDP-Agent-SDPHub.md)
+on GitHub before implementation. The Hub owns the mailbox independently
+of GitHub. This supersedes the T005 Issues suggestion. GitHub still hosts
+design handoffs. Applied SDP 1.2.0, Project Leader 1.1.0, Architect 2.1.0,
+Planning 1.0.0, Traceability 2.0.0 and the concurrent-work preflight.
+
+Recovered the development line from f4c9002 through d00c88a (T005 and
+handoff policy only). Compared seven SDP worktrees, committed ancestry,
+dirty inventory, active cards and Sessions, catalog, ID namespaces and
+model heads. Six old release trees have deletions only and no unique
+commits. Exclude the untracked history lock. 0008 held, 0009 active,
+0029–0030 paused, 0031 active, KB052 at gate-review. Adopted generation
+de5cb7e24d33 has no registered runs, assignments, Sessions or host commands.
+Separate pilot state gives no grant. Clean SessionLifecycle 00006, 32
+completed model journals. Reuse KB054 for the connector and KB052 for
+local authority. No new identities or competing writers found.
+
+Direct coordination with the existing Hub agent confirmed their local
+design/mailbox-mvp at 1c755576391af142830128b6b96a4bd51402ac64, with
+no remote at inspection. Their M1 is a separate single-project browser
+demo. They own the wire proposal and fake client. Green for this agent's
+SDP-only contract and planning records. Hold implementation and model
+changes. Recheck the boundary and grants before any later selection.
+
+[SDPTool handoff](../04-Design/SDPHub.md) and
+[synthetic examples](../04-Design/Evidence/SDPHub/Examples.json)
+refine C02–04 and the existing C12–13 evidence boundary. Updated
+PLAN-SDP-0031–0035 under EVT-PM-SDP-000299–000303 and KB054/052
+under EVT-KB-SDP-000519–000520. The prior control API remains historical.
+No new board item, plan, membership, model or execution grant.
+
+Management and Toolkit checks passed. Verified schema examples, source
+and operation correlation, relative links, catalog and ledger continuity,
+51 case owners, seven unchanged implementation Sessions, 21 milestones
+and matching WORK/Blueprint pins. These are document and structural
+checks only. Next review the interface and unresolved fixture decisions
+with both maintainers. C05-M1 is independent and still requires owner
+selection and admission. Remote Steering remains open.

@@ -19,7 +19,7 @@ Owner selection EVT-PM-SDP-000285 initially selected the [C01 study](../Sessions
 Use the [mandate](../01-Mandate/Mandate.md), [decision](../Decision.md) and [roadmap](../Roadmap.md) before proceeding to C02.
 Use the [baseline](../02-Study/Baseline.md) and [existing PGF plan](../../../05--Implementation/SDPTool/ProjectGovernance/Plan.md)
 as inputs. Keep prior decisions, existing claim boundaries and the separate
-pilot gate. No Hub, issue #61, Ponsse, external deployment or release.
+pilot gate. No Hub implementation, issue #61, Ponsse, external deployment or release.
 
 ## Git policy and verification
 
@@ -91,3 +91,7 @@ Reconciled the 30 original case predicates and twelve draft extensions with scop
 **2026-12-24 · Review revision** · EVT-PM-SDP-000293 · [Basis](Requirements.md) · [Owner decision pending](../Revision.md)
 
 C02 refined existing predicates for admission, per-turn routing, write control, provider coverage, supervision and recovery. Scope approval remains open.
+
+**T006 · 2026-12-27** · EVT-PM-SDP-000299 · [KB-SDP-054](../../../KanBan/backlog/%23054--Proposal--PG-attention-and-remote-coordination.md) · [SDPTool integration handoff](../04-Design/SDPHub.md)
+
+C02 preserves the standalone path and scopes failure and identity checks to optional exchange.

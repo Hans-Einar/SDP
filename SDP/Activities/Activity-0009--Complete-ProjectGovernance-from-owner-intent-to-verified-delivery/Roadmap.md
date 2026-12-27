@@ -1,4 +1,4 @@
-# PG completion roadmap · 2026-12-24
+# PG completion roadmap · 2026-12-27
 
 [Current owner review](Revision.md) · [Earlier review](Review.md) · [Authority](Decision.md) · [Mandate](01-Mandate/Mandate.md) · [Cards](01-Mandate/Cards.md) · [Baseline](02-Study/Baseline.md) · [Acceptance](06-Verification/Acceptance.md) · [Registration](01-Mandate/Registration.md)
 
@@ -32,6 +32,11 @@ The documented predecessor chain is preserved. C05-M1 is a read-only
 trial after separate selection. C05-M2 waits for a real pilot grant and
 write enforcement. If C08 is needed first, explicitly approve the isolated
 C06–08 handoff, preserve unfinished C05 scope and return to it before C10.
+
+**C04-M3 update.** The [SDPHub handoff](04-Design/SDPHub.md) adds an
+optional connector proposal to KB054. C05–11 retain the same seven
+Sessions and 21 milestones. Remote Steering still requires evidence or
+explicit transfer at C12–13. No Hub dependency on the local path.
 
 ## What each plan owns
 

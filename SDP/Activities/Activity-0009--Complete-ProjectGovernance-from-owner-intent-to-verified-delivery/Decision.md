@@ -77,3 +77,15 @@ subsequent decisions can approve the design or select implementation.
 The owner requested [B1–B7 design revisions](Revision.md) after the
 external review. This extends preparation only. Existing membership,
 pilot hold, owner-only decisions and execution restrictions remain in force.
+
+## SDPHub boundary
+
+2026-12-27 · The owner selected SDPHub as a separate optional extension.
+The single Hub-owned mailbox per enrolled project supersedes the
+[T005 Issues idea](Sessions/session-%230031--C04-Detailed-design-and-governed-SDL-delta.md#t005--verified-github-handoffs-and-a-possible-mailbox).
+The [new assignment](https://github.com/Hans-Einar/SDP/blob/d50ecfd5b4d20aad43281cfa55804fb96c8b30cc/PG-Review/SDP-Agent-SDPHub.md)
+selects an SDPTool contract for review only. The
+[handoff](04-Design/SDPHub.md) records the peer proposal, open fields and
+test responsibilities. No enrollment, application code, model write,
+Activity contract change, remote transfer or approval. Keep the C04-M3
+owner gate and the verified GitHub handoff rule.

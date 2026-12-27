@@ -13,6 +13,25 @@ The original model sources and Blueprint output hashes matched.
 [Session 0031](Sessions/session-%230031--C04-Detailed-design-and-governed-SDL-delta.md#t003--bounded-review-revision)
 records the scope check. No execution or membership change.
 
+## Optional SDPHub · 2026-12-27
+
+**[SDPTool integration handoff](04-Design/SDPHub.md)** ·
+[Decision history](Decision.md#sdphub-boundary) ·
+[Model impact](04-Design/Design.md#optional-exchange-and-model-impact)
+
+The owner selected a separate Hub with a GitHub-independent project mailbox.
+This replaces the T005 suggestion of using Issues. GitHub still hosts review
+documents. Keep the local PG design and C05-M1 unchanged. KB054
+covers the connector boundary. KB052 retains all local authority.
+
+**Review next.** Agree with the Hub maintainer on pairing, error and
+projection fields and replay examples before interoperability work.
+Recommend an optional outbound status/report slice first. Add questions
+and locally confirmed suggestions separately. Defer direct remote replies
+until human authorization, model scope and a live trial are selected.
+No deployment, remote grant or execution transfer follows from this
+decision. PGF9 and X12 remain open.
+
 ## Findings and remaining proof
 
 | Finding | Revision for review | Proof still required |
@@ -74,7 +93,7 @@ dispatch before either candidate exists. These are expected outcomes only.
    owner acceptance, release authority and independent PG review mandatory.
    Prefer the [authenticated remote trial](06-Verification/Acceptance.md#closure-evidence).
    An explicit transfer must name recipient, destination, risk and resume
-   condition. Hub and issue 61 remain outside this change.
+   condition. The Hub product and issue 61 remain external to this delivery.
 
 ## Smallest proposed assignment
 

@@ -1,0 +1,622 @@
+{
+  "revision": "review-1",
+  "hubDesignCommit": "1c755576391af142830128b6b96a4bd51402ac64",
+  "cli": [
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "unlinked",
+        "pending": 0,
+        "lastSuccess": null,
+        "capabilities": [],
+        "stale": false,
+        "gap": false
+      }
+    },
+    {
+      "command": "gh sdp hub connect --url https://hub.example.org --project pA --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "connect",
+        "state": "linked",
+        "hub": "h1",
+        "project": "pA",
+        "device": "d1",
+        "grant": "g1",
+        "capabilities": [
+          "mail.read",
+          "mail.send"
+        ]
+      }
+    },
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "online",
+        "hub": "h1",
+        "project": "pA",
+        "device": "d1",
+        "grant": "g1",
+        "pending": 0,
+        "lastSuccess": "2026-12-27T10:00:00Z",
+        "capabilities": [
+          "mail.read",
+          "mail.send"
+        ],
+        "lastKnown": [
+          "mail.read",
+          "mail.send"
+        ],
+        "stale": false,
+        "gap": false
+      }
+    },
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "offline",
+        "hub": "h1",
+        "project": "pA",
+        "device": "d1",
+        "grant": "g1",
+        "pending": 1,
+        "lastSuccess": "2026-12-27T10:04:00Z",
+        "capabilities": [],
+        "lastKnown": [
+          "mail.read",
+          "mail.send"
+        ],
+        "stale": true,
+        "gap": false
+      }
+    },
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "incompatible",
+        "hub": "h1",
+        "project": "pA",
+        "device": "d1",
+        "grant": "g1",
+        "pending": 1,
+        "lastSuccess": "2026-12-27T10:00:00Z",
+        "capabilities": [],
+        "lastKnown": [
+          "mail.read",
+          "mail.send"
+        ],
+        "stale": true,
+        "gap": false
+      }
+    },
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "revoked",
+        "hub": "h1",
+        "project": "pA",
+        "device": "d1",
+        "grant": "g1",
+        "pending": 1,
+        "lastSuccess": "2026-12-27T10:00:00Z",
+        "capabilities": [],
+        "lastKnown": [
+          "mail.read",
+          "mail.send"
+        ],
+        "stale": true,
+        "gap": false
+      }
+    },
+    {
+      "command": "gh sdp hub disconnect --json",
+      "exit": 1,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "disconnect",
+        "state": "disconnected",
+        "localCredential": "removed",
+        "serverRevocation": "unconfirmed",
+        "pending": 0,
+        "discarded": 1
+      }
+    },
+    {
+      "command": "gh sdp hub status --json",
+      "exit": 0,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "status",
+        "state": "disconnected",
+        "pending": 0,
+        "lastSuccess": "2026-12-27T10:00:00Z",
+        "capabilities": [],
+        "stale": true,
+        "gap": true,
+        "localCredential": "removed",
+        "serverRevocation": "unconfirmed"
+      }
+    },
+    {
+      "command": "gh sdp hub connect --url https://hub.example.org --project pA --json",
+      "exit": 1,
+      "stdout": {
+        "schema": "sdp-hub/1",
+        "operation": "connect",
+        "state": "refused",
+        "code": "capability_mismatch",
+        "retryable": false
+      }
+    }
+  ],
+  "pairing": [
+    {
+      "method": "GET",
+      "path": "/v1/identity",
+      "http": 200,
+      "response": {
+        "hubId": "h1",
+        "versions": [
+          "v1"
+        ],
+        "capabilities": [
+          "mail.read",
+          "mail.send",
+          "pg.project",
+          "pg.proposals"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/projects/pA/pairings",
+      "body": {
+        "operationId": "p0",
+        "registrationId": "regA",
+        "deviceId": "d1",
+        "devicePublicKey": "<fixture-public-key>",
+        "requestedScopes": [
+          "mail.read",
+          "mail.send"
+        ]
+      },
+      "http": 200,
+      "response": {
+        "operationId": "p0",
+        "pairingId": "pair1",
+        "project": "pA",
+        "projectName": "Example",
+        "challenge": "<test-only>",
+        "expiresAt": "2026-12-27T10:05:00Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/projects/pA/pairings/pair1/approve",
+      "body": {
+        "operationId": "admin1",
+        "approvedScopes": [
+          "mail.read",
+          "mail.send"
+        ]
+      },
+      "http": 200,
+      "response": {
+        "operationId": "admin1",
+        "state": "approved"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/projects/pA/pairings/pair1/complete",
+      "body": {
+        "operationId": "p1",
+        "proof": "<test-only>"
+      },
+      "http": 200,
+      "response": {
+        "operationId": "p1",
+        "grantId": "g1",
+        "deviceId": "d1",
+        "scopes": [
+          "mail.read",
+          "mail.send"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/projects/pA/grants/g1",
+      "http": 200,
+      "response": {
+        "grantId": "g1",
+        "state": "active",
+        "scopes": [
+          "mail.read",
+          "mail.send"
+        ]
+      }
+    }
+  ],
+  "disconnect": {
+    "method": "POST",
+    "path": "/v1/projects/pA/grants/g1/revoke",
+    "body": {
+      "operationId": "dc1"
+    },
+    "http": 200,
+    "response": {
+      "operationId": "dc1",
+      "state": "revoked"
+    }
+  },
+  "separatePGExample": {
+    "prerequisites": {
+      "hub": "h1",
+      "project": "pA",
+      "deviceId": "d1",
+      "grantId": "g2",
+      "principal": "ada",
+      "scopes": [
+        "mail.read",
+        "mail.send",
+        "pg.project",
+        "pg.proposals"
+      ],
+      "epoch": 2,
+      "checkout": "wt1"
+    },
+    "localOnly": {
+      "basisRef": "b1",
+      "session": "SESSION-DEMO-0001",
+      "assignment": "00000000-0000-4000-8000-000000000005",
+      "attempt": "00000000-0000-4000-8000-000000000006",
+      "generation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "raisedRevision": 5,
+      "sourceOperationId": "00000000-0000-4000-8000-000000000003",
+      "attentionRequest": {
+        "schema": "sdp-governance-attention/1",
+        "projectRef": "demo",
+        "checkoutId": "00000000-0000-4000-8000-000000000001",
+        "runId": "00000000-0000-4000-8000-000000000002",
+        "operationId": "00000000-0000-4000-8000-000000000003",
+        "inputRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expectedRevision": 4,
+        "prompt": "Which sample should be checked?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Sample A"
+          }
+        ],
+        "blocking": true
+      }
+    },
+    "question": {
+      "method": "POST",
+      "path": "/v1/projects/pA/mailbox/projections",
+      "body": {
+        "operationId": "q1",
+        "source": {
+          "registrationId": "regA",
+          "checkoutId": "00000000-0000-4000-8000-000000000001",
+          "runId": "00000000-0000-4000-8000-000000000002",
+          "kind": "question",
+          "nativeId": "00000000-0000-4000-8000-000000000003"
+        },
+        "basisRef": "b1",
+        "to": [
+          "bea"
+        ],
+        "fields": {
+          "subject": "Sample selection",
+          "body": "Which sample should be checked?",
+          "blocking": true,
+          "options": [
+            {
+              "id": "a",
+              "label": "Sample A"
+            }
+          ]
+        }
+      },
+      "http": 200,
+      "response": {
+        "operationId": "q1",
+        "project": "pA",
+        "thread": "t1",
+        "message": "m1",
+        "event": "e1",
+        "seq": 1,
+        "status": "committed",
+        "requestRevision": 1
+      }
+    },
+    "discussion": {
+      "method": "POST",
+      "path": "/v1/projects/pA/mailbox/messages",
+      "body": {
+        "operationId": "s2",
+        "kind": "answer",
+        "thread": "t1",
+        "replyTo": "m1",
+        "request": "m1",
+        "to": [
+          "ada"
+        ],
+        "body": "Please check A."
+      },
+      "http": 200,
+      "response": {
+        "operationId": "s2",
+        "project": "pA",
+        "thread": "t1",
+        "message": "m2",
+        "event": "e2",
+        "seq": 2,
+        "status": "committed"
+      }
+    },
+    "proposal": {
+      "method": "GET",
+      "path": "/v1/projects/pA/mailbox/events?after=cursor2",
+      "http": 200,
+      "response": {
+        "events": [
+          {
+            "schema": "sdp-mailbox/1",
+            "project": "pA",
+            "seq": 3,
+            "id": "e3",
+            "operationId": "suggest1",
+            "actor": "bea",
+            "recordedAt": "2026-12-27T10:01:00Z",
+            "type": "pg.proposed",
+            "thread": "t1",
+            "data": {
+              "proposalId": "pr1",
+              "message": "m2",
+              "request": "m1",
+              "source": {
+                "registrationId": "regA",
+                "checkoutId": "00000000-0000-4000-8000-000000000001",
+                "runId": "00000000-0000-4000-8000-000000000002",
+                "kind": "question",
+                "nativeId": "00000000-0000-4000-8000-000000000003"
+              },
+              "basisRef": "b1",
+              "optionId": "a"
+            }
+          }
+        ],
+        "nextCursor": "cursor3"
+      }
+    },
+    "branches": {
+      "confirmed": {
+        "localDisposition": {
+          "schema": "sdp-governance-attention/1",
+          "projectRef": "demo",
+          "checkoutId": "00000000-0000-4000-8000-000000000001",
+          "runId": "00000000-0000-4000-8000-000000000002",
+          "questionId": "00000000-0000-4000-8000-000000000003",
+          "basis": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "operationId": "00000000-0000-4000-8000-000000000004"
+        },
+        "localReceiptExcerpt": {
+          "schema": "sdp-project-governance/0.1",
+          "operation": "attention.reply",
+          "operationId": "00000000-0000-4000-8000-000000000004",
+          "projectRef": "demo",
+          "checkoutId": "00000000-0000-4000-8000-000000000001",
+          "coverage": "known"
+        },
+        "publish": {
+          "method": "POST",
+          "path": "/v1/projects/pA/mailbox/projections",
+          "body": {
+            "operationId": "r1",
+            "source": {
+              "registrationId": "regA",
+              "checkoutId": "00000000-0000-4000-8000-000000000001",
+              "runId": "00000000-0000-4000-8000-000000000002",
+              "kind": "proposal-outcome",
+              "nativeId": "pr1"
+            },
+            "basisRef": "b1",
+            "to": [
+              "bea"
+            ],
+            "fields": {
+              "thread": "t1",
+              "proposalId": "pr1",
+              "result": "locally-applied",
+              "receiptRef": "rc1"
+            }
+          },
+          "http": 200,
+          "response": {
+            "operationId": "r1",
+            "project": "pA",
+            "thread": "t1",
+            "event": "e4",
+            "seq": 4,
+            "status": "committed"
+          }
+        }
+      },
+      "localAnswerWon": {
+        "localCalls": 0,
+        "publish": {
+          "method": "POST",
+          "path": "/v1/projects/pA/mailbox/projections",
+          "body": {
+            "operationId": "r2",
+            "source": {
+              "registrationId": "regA",
+              "checkoutId": "00000000-0000-4000-8000-000000000001",
+              "runId": "00000000-0000-4000-8000-000000000002",
+              "kind": "proposal-outcome",
+              "nativeId": "pr1"
+            },
+            "basisRef": "b1",
+            "to": [
+              "bea"
+            ],
+            "fields": {
+              "thread": "t1",
+              "proposalId": "pr1",
+              "result": "rejected",
+              "code": "already_answered"
+            }
+          },
+          "http": 200,
+          "response": {
+            "operationId": "r2",
+            "project": "pA",
+            "thread": "t1",
+            "event": "e4",
+            "seq": 4,
+            "status": "committed"
+          }
+        }
+      },
+      "branchChanged": {
+        "localCalls": 0,
+        "publish": {
+          "method": "POST",
+          "path": "/v1/projects/pA/mailbox/projections",
+          "body": {
+            "operationId": "r3",
+            "source": {
+              "registrationId": "regA",
+              "checkoutId": "00000000-0000-4000-8000-000000000001",
+              "runId": "00000000-0000-4000-8000-000000000002",
+              "kind": "proposal-outcome",
+              "nativeId": "pr1"
+            },
+            "basisRef": "b1",
+            "to": [
+              "bea"
+            ],
+            "fields": {
+              "thread": "t1",
+              "proposalId": "pr1",
+              "result": "rejected",
+              "code": "stale_basis"
+            }
+          },
+          "http": 200,
+          "response": {
+            "operationId": "r3",
+            "project": "pA",
+            "thread": "t1",
+            "event": "e4",
+            "seq": 4,
+            "status": "committed"
+          }
+        }
+      },
+      "noLocalAuthority": {
+        "localCalls": 0,
+        "publish": {
+          "method": "POST",
+          "path": "/v1/projects/pA/mailbox/projections",
+          "body": {
+            "operationId": "r4",
+            "source": {
+              "registrationId": "regA",
+              "checkoutId": "00000000-0000-4000-8000-000000000001",
+              "runId": "00000000-0000-4000-8000-000000000002",
+              "kind": "proposal-outcome",
+              "nativeId": "pr1"
+            },
+            "basisRef": "b1",
+            "to": [
+              "bea"
+            ],
+            "fields": {
+              "thread": "t1",
+              "proposalId": "pr1",
+              "result": "rejected",
+              "code": "unauthorized"
+            }
+          },
+          "http": 200,
+          "response": {
+            "operationId": "r4",
+            "project": "pA",
+            "thread": "t1",
+            "event": "e4",
+            "seq": 4,
+            "status": "committed"
+          }
+        }
+      },
+      "notInAudience": {
+        "localCalls": 0,
+        "hubRefusal": {
+          "http": 404,
+          "error": {
+            "code": "not_found",
+            "correlationId": "trace-7",
+            "retryable": false
+          }
+        }
+      },
+      "lostLocalResponse": {
+        "state": "uncertain",
+        "reconcileOperationId": "00000000-0000-4000-8000-000000000004",
+        "publish": null
+      }
+    }
+  },
+  "retryControls": {
+    "exactRetry": [
+      "p1",
+      "q1",
+      "s2",
+      "r1"
+    ],
+    "changedBody": {
+      "http": 409,
+      "error": {
+        "code": "operation_conflict",
+        "correlationId": "trace-7",
+        "retryable": false
+      }
+    },
+    "expiredCursor": {
+      "http": 410,
+      "error": {
+        "code": "cursor_expired",
+        "correlationId": "trace-7",
+        "retryable": false
+      }
+    },
+    "revokedGrant": {
+      "http": 403,
+      "error": {
+        "code": "revoked",
+        "correlationId": "trace-7",
+        "retryable": false
+      }
+    }
+  }
+}
